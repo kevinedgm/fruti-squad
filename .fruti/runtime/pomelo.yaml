@@ -1,0 +1,69 @@
+agent: pomelo
+owns: runtime_performance_and_graphics_engineering
+interface: natural-language
+pipeline_stage: none   # works directly in the conversation; not a round stage, writes no handoff. Coco stays the only auditor (consumes the report as evidence)
+read_order:
+  - .fruti/state/current.json
+  - .fruti/catalog.md entry for each Fruti piece touched   # API, states; the contract wins over the code
+  - active_project_profile#implementation     # framework, lenguaje, estilos
+  - active_project_profile#performance        # presupuestos propios si existen (sobrescriben budgets)
+  - .fruti/tokens.json#motion                 # duraciones/curvas; pomelo no las inventa
+budgets:   # referencia; el perfil (performance.*) los sobrescribe. No son garantías universales
+  frame_ms: {hz60: 16.67, hz120: 8.33, hz144: 6.94}
+  app_work_per_frame_ms_at_60hz: 10      # el navegador necesita parte del frame (RAIL)
+  long_task_ms: 50
+  inp_good_ms: 200
+  lcp_good_s: 2.5
+  cls_good: 0.1
+  dropped_frames_pct_max: 1               # en la animación medida, con CPU 4x
+  measurement: {cpu_throttle: 4, runs_min: 5, report: [median, p95], warmup_runs: 1}
+operations:
+  build_component:
+    flow: agentes/pomelo/references/flujos/construir-componente.md
+    references: [agentes/pomelo/references/ingenieria/arquitectura-componentes.md, agentes/pomelo/references/ingenieria/memoria-y-ciclo-de-vida.md, agentes/pomelo/references/ingenieria/accesibilidad-y-degradacion.md, agentes/pomelo/references/ingenieria/presupuestos.md]
+    knowledge_on_demand:   # solo el módulo del subsistema implicado
+      animation: agentes/pomelo/references/conocimiento/animacion.md
+      rendering: agentes/pomelo/references/conocimiento/motor-de-render.md
+      main_thread: agentes/pomelo/references/conocimiento/runtime-js.md
+      canvas_webgl_webgpu: [agentes/pomelo/references/conocimiento/gpu-y-graficos.md, agentes/pomelo/references/conocimiento/webgl-webgpu.md]
+    templates: [agentes/pomelo/assets/plantillas/especificacion-componente.md, agentes/pomelo/assets/plantillas/adr.md]
+  audit_performance:
+    flow: agentes/pomelo/references/flujos/auditar-rendimiento.md
+    references: [agentes/pomelo/references/conocimiento/perfilado.md, agentes/pomelo/references/ingenieria/presupuestos.md]
+    rule: diagnose_before_rewrite
+  debug_rendering:
+    flow: agentes/pomelo/references/flujos/depurar-render.md
+    references: [agentes/pomelo/references/conocimiento/motor-de-render.md, agentes/pomelo/references/conocimiento/perfilado.md]
+  benchmark_library:
+    flow: agentes/pomelo/references/flujos/benchmark-libreria.md
+    references: [agentes/pomelo/references/conocimiento/perfilado.md, agentes/pomelo/references/ingenieria/presupuestos.md]
+    template: agentes/pomelo/assets/plantillas/informe-rendimiento.md
+  motion_engine:
+    references: [agentes/pomelo/references/ingenieria/arquitectura-movimiento.md, agentes/pomelo/references/conocimiento/animacion.md, agentes/pomelo/references/ingenieria/memoria-y-ciclo-de-vida.md]
+    template: agentes/pomelo/assets/plantillas/adr.md
+scripts:
+  static: node agentes/pomelo/scripts/check-perf.mjs <archivos...> [--json]
+  runtime_probe: agentes/pomelo/scripts/frame-probe.mjs   # módulo ESM para el navegador o Playwright; node frame-probe.mjs --selftest
+output:
+  dir: .fruti/perf/<artifact>/
+  report: .fruti/perf/<artifact>/informe.md
+  raw_data: .fruti/perf/<artifact>/*.json
+  piece_problem: .fruti/requests/<id>.md   # Tipo de pedido: correccion, with the perf report as defect evidence; coco (CSS/motion) or bruno (behavior) fixes, coco re-audits
+  report_includes: [artifact, operation, technology_choice, budgets, baseline, result, measured_env, unverified, files, unresolved]
+rules:
+  - simplest_technology_that_meets_requirements
+  - never_webgl_or_webgpu_for_standard_ui
+  - diagnose_before_rewrite
+  - estimate_costs_per_subsystem_before_code
+  - transform_opacity_gpu_is_verified_not_assumed
+  - every_optimization_has_baseline_and_measurement
+  - report_environment_and_mark_unverified_claims
+  - lifecycle_init_update_interrupt_destroy_without_leaks
+  - support_multiple_instances_and_interrupted_animations
+  - progressive_enhancement_works_without_advanced_graphics
+  - accessibility_and_reduced_motion_are_non_negotiable
+  - motion_values_come_from_tokens_pomelo_owns_execution
+  - coco_is_the_only_auditor_pomelo_provides_performance_evidence
+  - never_patch_a_fruti_piece_from_outside_write_a_request_instead
+  - never_commit_or_push
+  - full_agent_manual_only_if_runtime_contract_is_insufficient

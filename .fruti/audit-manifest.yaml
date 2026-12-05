@@ -68,6 +68,18 @@ checks:
     kind: judgment
     check: composition-adapts-not-merely-scales
     severity: warning
+  - id: PERF-MOTION-001
+    category: performance
+    kind: deterministic
+    check: no-layout-property-animation-and-reduced-motion-present   # PERF-CSS-001 and PERF-A11Y-001 of check-perf
+    tool: agentes/pomelo/scripts/check-perf.mjs   # if pomelo is not installed: NOT RUN, never PASS
+    severity: error
+  - id: PERF-LIFECYCLE-001
+    category: performance
+    kind: deterministic
+    check: listeners-timers-raf-observers-released   # PERF-JS-001 of check-perf
+    tool: agentes/pomelo/scripts/check-perf.mjs
+    severity: warning
   - id: UX-DECEPTIVE-001
     category: ux
     kind: judgment
