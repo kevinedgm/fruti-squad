@@ -26,8 +26,8 @@
 //   --qa <runner>   (setup) passed to lima init, e.g. playwright | none
 //   --global        install user-wide (~ instead of the project root)
 //   --dest <dir>    target project root (default: current working directory)
-//   --only <names>  comma list (default: kiwi,lima,coco,bruno,mora). Extra: impeccable,
-//                   improve-animations, skill-architect
+//   --only <names>  comma list (default: kiwi,lima,coco,bruno,mora,mango). Extra: impeccable,
+//                   improve-animations, skill-architect, pomelo
 //   --force         overwrite existing destinations
 //   --dry-run       print actions, change nothing
 
@@ -50,11 +50,12 @@ const MEMBERS = {
   coco:                 { from: 'agentes/coco',              kind: 'agent', blurb: 'capa visual: alta fidelidad (F3) con el sistema real y su CSS; auditoría canónica (R0)' },
   bruno:                { from: 'agentes/bruno',             kind: 'agent', blurb: 'implementa el comportamiento (R3): API, eventos, estado, teclado, foco y ARIA' },
   mora:                 { from: 'agentes/mora',              kind: 'agent', blurb: 'documenta lo implementado y sincroniza el Design Hub (último paso del flujo)' },
+  pomelo:               { from: 'agentes/pomelo',            kind: 'agent', blurb: 'rendimiento y gráficos web: Main Thread, layout/paint/composite, GPU, Canvas/WebGL/WebGPU, motores de movimiento y medición (fuera de la ronda)' },
   mango:                { from: 'agentes/mango',             kind: 'agent', blurb: 'compone y corrige pantallas reales: alineación, ayudas, separadores, adaptación e integración de las piezas con lo que ya había (fuera de la ronda)' },
 };
 const DEFAULT = ['kiwi', 'lima', 'coco', 'bruno', 'mora', 'mango'];
 // Members that work directly in the conversation and are not stages of a design round.
-const OUTSIDE_ROUND = ['mango'];
+const OUTSIDE_ROUND = ['mango', 'pomelo'];
 const TARGETS = ['kiro', 'claude', 'codex'];
 
 const C = {
@@ -114,8 +115,8 @@ ${C.bold}Options${C.reset}
   --qa <runner>    (setup) playwright | none   (default: playwright)
   --global         Install user-wide (home dir instead of project root)
   --dest <dir>     Target project root (default: current directory)
-  --only <names>   Comma list (default: kiwi,lima,coco,bruno,mora). Extra: impeccable,
-                   improve-animations, skill-architect
+  --only <names>   Comma list (default: kiwi,lima,coco,bruno,mora,mango). Extra: impeccable,
+                   improve-animations, skill-architect, pomelo
   --force          Overwrite existing destinations
   --dry-run        Show actions without changing anything
 
@@ -275,7 +276,7 @@ function writeCodexAgentsMd(base, members, skillsRootRel, dryRun) {
 
 // Kiro reads .kiro/steering/*.md; `always` keeps it working in the CLI, which ignores inclusion modes.
 // The file is only a pointer so the always-on cost stays a few lines; custom agents get the policy via resources.
-function kiroSteering() {
+function kiroSteering(members = []) {
   return [
     '---',
     'inclusion: always',
@@ -286,6 +287,7 @@ function kiroSteering() {
     'Antes de la primera tarea de diseño/UI lee `.fruti/policy.md` (política de ruteo: rutea primero, lee después; fuentes aprobadas; handoffs compactos). Rutas reales de skills/agentes: `.fruti/paths.yaml`.',
     'Para una ronda completa usa el agente `fruti`, que lanza a cada miembro como subagente; para un solo paso, el agente del miembro.',
     'Para corregir o integrar una pantalla real del producto, usa el agente `mango` directamente (no es parte de la ronda).',
+    ...(members.includes('pomelo') ? ['Si algo va lento, da tirones, tiene fugas o necesita Canvas/WebGL/WebGPU o un motor de movimiento, usa el agente `pomelo` directamente (no es parte de la ronda).'] : []),
     '',
   ].join('\n');
 }
@@ -301,6 +303,7 @@ const KIRO_AGENTS = {
   lima: { description: 'Fruti Squad governance agent: classification, contracts, tokens, registry, gates and lifecycle.', welcome: 'Lima · Governance — I classify and set contracts, tokens, registry and gates.', extraSkills: ['impeccable'], tools: ['read', 'write', 'shell'], writes: ['.fruti/**', '.kiro/skills/lima/profiles/**', '**/registry.json', 'design-hub/**'], shell: [...KIRO_READ, 'npx fruti*', 'node *', 'bash *'] },
   coco: { description: 'Fruti Squad visual layer (F3/CSS) and canonical audit (R0) agent.', welcome: 'Coco · UI Audit — I build the visual layer and audit it against the contract.', tools: ['read', 'write', 'shell', 'web'], writes: ['**'], shell: [...KIRO_READ, ...KIRO_RUN] },
   bruno: { description: 'Fruti Squad frontend implementation agent (R3): API, events, state, keyboard, focus and functional ARIA.', welcome: 'Bruno · Implementation — I turn the approved piece into real frontend behavior.', tools: ['read', 'write', 'shell'], writes: ['**'], shell: [...KIRO_READ, ...KIRO_RUN] },
+  pomelo: { description: 'Fruti Squad performance and graphics engineer: diagnoses and measures runtime cost (Main Thread, layout/paint/composite, GPU), builds motion engines and Canvas/WebGL/WebGPU rendering. Works directly, outside the design round.', welcome: 'Pomelo · Performance — tell me what is slow or what you need to build; I find the cost and prove the fix with measurements.', tools: ['read', 'write', 'shell', 'web'], writes: ['**'], shell: [...KIRO_READ, ...KIRO_RUN] },
   mango: { description: 'Fruti Squad screen composer: integrates and corrects real product screens (alignment, helper text, separators, adaptation, integration with existing code). Works directly, outside the design round.', welcome: 'Mango · Composer — tell me the screen and what is wrong; I fix it in the code.', tools: ['read', 'write', 'shell', 'web'], writes: ['**'], shell: [...KIRO_READ, ...KIRO_RUN, 'date*', 'printf *', 'mkdir -p .fruti/logs*'] },
   mora: { description: 'Fruti Squad documentation agent; publishes implemented, verified truth.', welcome: 'Mora · Docs — I document only what is implemented and verified.', tools: ['read', 'write', 'shell'], writes: ['.fruti/**', 'design-hub/**', 'docs/**'], shell: [...KIRO_READ, 'npx fruti*', 'node *'] },
 };
@@ -522,7 +525,7 @@ function doInstall(args) {
   }
 
   if (target === 'kiro') {
-    trackedWrite(join(base, '.kiro', 'steering', 'fruti-squad.md'), kiroSteering(), args, 'steering');
+    trackedWrite(join(base, '.kiro', 'steering', 'fruti-squad.md'), kiroSteering(members), args, 'steering');
     writeKiroAgents(base, members, args);
     migrateKiro(base, members, args);
   }
@@ -735,7 +738,7 @@ async function doSetup(args) {
 function printUse(target) {
   log(`\n${C.bold}Usar:${C.reset}`);
   if (target === 'kiro')   log(`  En Kiro elige el agente ${C.bold}fruti${C.reset} para una ronda completa, o ${C.bold}kiwi${C.reset}, ${C.bold}lima${C.reset}, ${C.bold}coco${C.reset}, ${C.bold}bruno${C.reset} o ${C.bold}mora${C.reset} para un solo paso.`);
-  if (target === 'claude') log(`  En Claude Code aparecen como skills en ${C.bold}.claude/skills/${C.reset} y la política se carga vía ${C.bold}CLAUDE.md${C.reset}; pídele "usa kiwi/lima/coco/bruno/mora-docs/mango" o rediseña en lenguaje natural.`);
+  if (target === 'claude') log(`  En Claude Code aparecen como skills en ${C.bold}.claude/skills/${C.reset} y la política se carga vía ${C.bold}CLAUDE.md${C.reset}; pídele "usa kiwi/lima/coco/bruno/mora-docs/mango" (y pomelo si lo instalaste) o rediseña en lenguaje natural.`);
   if (target === 'codex')  log(`  Codex las conoce por el bloque en ${C.bold}AGENTS.md${C.reset}; pídele "usa kiwi/lima/coco/bruno/mora-docs/mango".`);
 }
 

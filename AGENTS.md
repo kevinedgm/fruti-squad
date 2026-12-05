@@ -129,8 +129,9 @@ A missing configured normative reference (including a project-specific interface
 - `.fruti/runtime/bruno.yaml`: route functional R3 implementation from approved Kiwi/Lima/Coco handoffs.
 - `.fruti/runtime/mora.yaml`: route documentation work from verified deltas.
 - `.fruti/runtime/mango.yaml`: route screen composition and integration (outside the round).
+- `.fruti/runtime/pomelo.yaml`: route runtime performance, rendering, GPU/graphics and motion-engine work (optional member, outside the round).
 
-Read one runtime contract for the active owner. Do not read all five just because a full squad pipeline may eventually run; each stage reads its own contract when control reaches it.
+Read one runtime contract for the active owner. Do not read them all just because a full squad pipeline may eventually run; each stage reads its own contract when control reaches it.
 
 ## Squad routing
 
@@ -139,6 +140,7 @@ Read one runtime contract for the active owner. Do not read all five just becaus
 - Coco: F3 visual construction/CSS and canonical R0 audit. Consume approved locks/contracts/tokens. Hand functional R3 to Bruno, then audit the implemented result. For audits, use `.fruti/audit-manifest.yaml` plus automated evidence first; open prose standards only for failed/ambiguous/non-deterministic checks.
 - Bruno: functional R3 implementation. Consume approved structure, contract/API and Coco F3/CSS; own script/template behavior, props/events/slots, state, keyboard/focus and functional accessibility. Do not redefine layout, tokens or CSS.
 - Mango: composition of real product screens, outside the round. Works directly in the conversation on the screen's code: content (titles, consequences, helper text, option effects), layout (alignment, hierarchy, separators), adaptation at the verification viewports, semantics, and integration of Fruti pieces with existing code (Vuetify, hand-built HTML/CSS). Reads each Fruti piece's entry in `.fruti/catalog.md` and never overrides its internals with screen CSS. A concrete request ("agrega separadores") is done without a full diagnosis or questions. When the problem belongs to a piece (breaks its contract, lacks a variant, does not exist, or a hand-built section should become one), it writes `.fruti/requests/<id>.md` and hands it to Kiwi (or to Coco/Bruno for a correction). Writes no handoff or round files.
+- Pomelo (optional): runtime performance and graphics engineering, outside the round. Diagnoses and measures runtime cost (JS/Main Thread, style/layout/paint/composite, GPU, memory) before rewriting, picks the simplest technology that meets the requirement (never WebGL/WebGPU for standard UI), and builds motion engines, overlay/toast/loader libraries and Canvas/WebGL/WebGPU rendering with full lifecycle cleanup. Every optimization is validated against a baseline with reproducible measurement (`check-perf` static lint, `frame-probe` runtime probe, budgets in `.fruti/runtime/pomelo.yaml`, overridable by the profile); evidence goes to `.fruti/perf/<artifact>/`. Motion values come from `motion.*` tokens (Lima); Pomelo owns how they execute. It never changes a Fruti piece's visual layer or functional behavior: when the cost lives in a piece, it writes a `correccion` request with the performance report as defect evidence. Writes no handoff or round files; Coco stays the only auditor and uses the report as evidence.
 - Mora: documentation of implemented/verified truth. Work from registry + approved contracts/tokens + Coco compliance report + targeted code/diff; document the delta. Do not reconstruct the whole design history or infer rules from the implementation.
 
 ## Handoff contract
@@ -187,9 +189,9 @@ Structural fidelity is deterministic, not a judgment Coco grades for itself. The
 
 `.fruti/contracts/documentation.yaml` is the single normative source for Design Hub page anatomy, section order and the neutral documentation shell. `skills/lima/reference/component-documentation.md` and `design-hub.md` contribute only guidance that does not conflict with it (golden rule, lifecycle-gated API, isolated previews); on any conflict the contract wins. Mora's read scope is in `.fruti/runtime/mora.yaml`.
 
-## Requests from Mango
+## Requests from Mango and Pomelo
 
-Mango writes `.fruti/requests/<id>.md` when a screen problem belongs to a piece. Treat it as the user's request for that piece and route it by its `Tipo de pedido`:
+Mango writes `.fruti/requests/<id>.md` when a screen problem belongs to a piece; Pomelo writes a `correccion` request when a measured performance problem belongs to a piece, attaching `.fruti/perf/<artifact>/informe.md` (scenario, metric, budget missed, located cause) as defect evidence. Treat it as the user's request for that piece and route it by its `Tipo de pedido`:
 - `nuevo`: a new piece; the normal round from Kiwi.
 - `variante`: Lima checks the variant keeps the piece's purpose; then the round on the existing piece, without changing its default behavior for other uses.
 - `correccion`: the piece breaks its own contract. Its `Código actual` section (file:line, viewport, observed vs. contract) is defect evidence. If the contract is right, the implementation owner fixes it (Coco for layout/CSS, Bruno for behavior) and Coco re-audits (R0); if the contract lacks the case, Kiwi/Lima revise it first.

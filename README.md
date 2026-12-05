@@ -43,6 +43,7 @@ Cinco especialistas. Cada uno es dueño de una sola clase de decisión y entrega
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/marca/bruno-oscuro.svg"><img src="assets/marca/bruno.svg" alt="Bruno" width="32"></picture> | **Bruno** · Frontend Implementation Engineer | Convierte la pieza aprobada en comportamiento frontend real. | Cómo funciona la pieza (R3): props, eventos, slots, estado, teclado, foco y ARIA | Componente funcional, build en verde y lo verificado y no verificado |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/marca/mora-oscuro.svg"><img src="assets/marca/mora.svg" alt="Mora" width="32"></picture> | **Mora** · Documentation & Knowledge Engineer | Documenta solo lo que existe y fue verificado. | Qué se publica en el Design Hub y cómo se conecta | Páginas del Design Hub, navegación y cobertura |
 | 🥭 | **Mango** · Screen Composer | Compone la pantalla real con las piezas que ya existen. | Cómo se compone una pantalla del producto: textos que guían, alineación, separadores, adaptación e integración con lo que ya había (Vuetify, HTML propio). Trabaja fuera de la ronda | La pantalla corregida en el código y su calificación antes y después |
+| 🍊 | **Pomelo** · Performance Engineer (opcional) | Interfaces fluidas con el mínimo trabajo de CPU, GPU, memoria y Main Thread. | Cuánto cuesta ejecutar la interfaz: hilo, layout/paint/composite, GPU, Canvas/WebGL/WebGPU, motores de movimiento. Trabaja fuera de la ronda | Diagnóstico con evidencia, código medido e informe de rendimiento frente a una línea base |
 
 Lo que ninguno hace:
 
@@ -515,6 +516,17 @@ No es una etapa de la ronda: trabaja directo en tu conversación sobre el códig
 
 Para cada pieza de Fruti que toca, lee su entrada en `.fruti/catalog.md` y la usa con las props de su contrato, sin sobrescribirla con CSS. Si el problema es de la pieza (no cumple su contrato, le falta una variante, no existe, o una sección hecha a mano debería ser pieza), escribe `.fruti/requests/<id>.md` y te da la frase para kiwi, coco o bruno.
 
+
+## Pomelo (opcional)
+
+No es una etapa de la ronda ni se instala por defecto: `--only kiwi,lima,coco,bruno,mora,mango,pomelo`. Trabaja directo en tu conversación cuando algo va lento, da tirones o tiene fugas, o cuando hay que construir un motor de movimiento, una librería de overlays/toasts/loaders o algo en Canvas, WebGL o WebGPU.
+
+- **Elige la tecnología más simple que cumple**: HTML/CSS → Web Animations API → `requestAnimationFrame` → Canvas 2D → WebGL → WebGPU. Nunca WebGL para un modal.
+- **Diagnostica antes de reescribir**: localiza el coste (JS, estilo, layout, paint, composite, GPU, GC, eventos) con evidencia.
+- **Mide** frente a una línea base y presupuestos (16,67 ms por frame a 60 Hz, sin long tasks de más de 50 ms, sin fugas tras N ciclos) con `agentes/pomelo/scripts/check-perf.mjs` (lint estático) y `agentes/pomelo/scripts/frame-probe.mjs` (frame time, long tasks y heap en el navegador). Deja el informe en `.fruti/perf/<artefacto>/`.
+- **No toca las piezas de Fruti desde fuera**: si el coste está en una pieza, escribe un pedido `correccion` con el informe como evidencia; lo corrige Coco (CSS o movimiento) o Bruno (comportamiento) y Coco reaudita.
+
+Conocimiento, ingeniería y flujos: `agentes/pomelo/references/`. Plantillas de especificación, informe y ADR: `agentes/pomelo/assets/plantillas/`.
 ---
 
 # Fuentes de verdad

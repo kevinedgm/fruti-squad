@@ -57,6 +57,26 @@ test('kiro: members as skills, one least-privilege agent per member, orchestrato
   assert.match(readFileSync(join(d, '.fruti', 'paths.yaml'), 'utf8'), /agentes\/kiwi: \.kiro\/skills\/kiwi/);
 });
 
+test('pomelo: optional, outside the round, own least-privilege agent when installed', () => {
+  const plain = fresh();
+  run('install', '--target', 'kiro', '--dest', plain);
+  assert.ok(!existsSync(join(plain, '.kiro', 'skills', 'pomelo')), 'pomelo is not installed by default');
+  assert.doesNotMatch(readFileSync(join(plain, '.kiro', 'steering', 'fruti-squad.md'), 'utf8'), /pomelo/, 'steering names pomelo only when installed');
+  const d = fresh();
+  run('install', '--target', 'kiro', '--only', 'kiwi,lima,coco,bruno,mora,mango,pomelo', '--dest', d);
+  has(d, '.kiro', 'skills', 'pomelo', 'SKILL.md'); has(d, '.kiro', 'skills', 'pomelo', 'scripts', 'check-perf.mjs');
+  has(d, '.fruti', 'runtime', 'pomelo.yaml');
+  const def = readFileSync(join(d, '.kiro', 'agents', 'pomelo.md'), 'utf8');
+  assert.match(def, /"git push\*"/, 'pomelo: git push denied');
+  for (const [, r] of def.matchAll(/^  - (?:file|skill):\/\/(.+)$/gm)) has(d, r);
+  assert.doesNotMatch(readFileSync(join(d, '.kiro', 'agents', 'fruti.md'), 'utf8'), /"pomelo"/, 'pomelo works outside the round');
+  assert.match(readFileSync(join(d, '.kiro', 'steering', 'fruti-squad.md'), 'utf8'), /`pomelo`/);
+  assert.match(readFileSync(join(d, '.fruti', 'paths.yaml'), 'utf8'), /agentes\/pomelo: \.kiro\/skills\/pomelo/);
+  const c = fresh();
+  run('install', '--target', 'claude', '--only', 'kiwi,lima,coco,bruno,mora,mango,pomelo', '--dest', c);
+  has(c, '.claude', 'skills', 'pomelo', 'SKILL.md');
+});
+
 test('update --dry-run: same after install, migrates old Kiro layout without deleting it', () => {
   const d = fresh();
   run('install', '--target', 'kiro', '--dest', d);
