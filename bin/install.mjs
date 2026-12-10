@@ -27,7 +27,7 @@
 //   --global        install user-wide (~ instead of the project root)
 //   --dest <dir>    target project root (default: current working directory)
 //   --only <names>  comma list (default: kiwi,lima,coco,bruno,mora,mango). Extra: impeccable,
-//                   improve-animations, skill-architect, pomelo
+//                   improve-animations, skill-architect, pomelo, humanize
 //   --force         overwrite existing destinations
 //   --dry-run       print actions, change nothing
 
@@ -46,6 +46,7 @@ const MEMBERS = {
   impeccable:           { from: 'skills/impeccable',         kind: 'skill', blurb: 'playbooks de refinamiento de UI' },
   'improve-animations': { from: 'skills/improve-animations', kind: 'skill', blurb: 'micro-interacciones y animación' },
   'skill-architect':    { from: 'skills/skill-architect',    kind: 'skill', blurb: 'creación de nuevas skills' },
+  humanize:             { from: 'skills/humanize',           kind: 'skill', blurb: 'humaniza textos y funciones con IA según el público: empatía, sin señales de IA y transparencia honesta' },
   kiwi:                 { from: 'agentes/kiwi',              kind: 'agent', blurb: 'estructura: brief, user flow y wireframes F0–F2 adaptativos con traspaso a lima' },
   coco:                 { from: 'agentes/coco',              kind: 'agent', blurb: 'capa visual: alta fidelidad (F3) con el sistema real y su CSS; auditoría canónica (R0)' },
   bruno:                { from: 'agentes/bruno',             kind: 'agent', blurb: 'implementa el comportamiento (R3): API, eventos, estado, teclado, foco y ARIA' },
@@ -116,7 +117,7 @@ ${C.bold}Options${C.reset}
   --global         Install user-wide (home dir instead of project root)
   --dest <dir>     Target project root (default: current directory)
   --only <names>   Comma list (default: kiwi,lima,coco,bruno,mora,mango). Extra: impeccable,
-                   improve-animations, skill-architect, pomelo
+                   improve-animations, skill-architect, pomelo, humanize
   --force          Overwrite existing destinations
   --dry-run        Show actions without changing anything
 
