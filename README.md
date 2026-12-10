@@ -527,6 +527,14 @@ No es una etapa de la ronda ni se instala por defecto: `--only kiwi,lima,coco,br
 - **No toca las piezas de Fruti desde fuera**: si el coste está en una pieza, escribe un pedido `correccion` con el informe como evidencia; lo corrige Coco (CSS o movimiento) o Bruno (comportamiento) y Coco reaudita.
 
 Conocimiento, ingeniería y flujos: `agentes/pomelo/references/`. Plantillas de especificación, informe y ADR: `agentes/pomelo/assets/plantillas/`.
+
+## Humanize (skill opcional)
+
+Skill extra, en el formato de [wondelai/skills](https://github.com/wondelai/skills): `--only …,humanize`. Primero arma una **tarjeta de público** a partir del proyecto (quién lo usa, sus palabras, su estado en cada momento) y después reescribe textos y funciones con IA para que se sientan escritos por personas: empáticos, concretos, sin frases de plantilla y con el tono que pide cada momento.
+
+- `skills/humanize/scripts/detectar-senales.mjs` marca señales deterministas de texto generado (vocabulario inflado, "no es solo X, es Y", entusiasmo de chatbot, mayúsculas de título, calcos, mezcla de tú y usted, asistente con nombre de persona).
+- La IA se integra con naturalidad (resultado antes que mecanismo, sugerencias editables, confianza calibrada), pero **nunca finge ser una persona**: se identifica donde la persona necesita saberlo o la ley lo exige.
+- Puntuación de 0 a 10 con su diagnóstico rápido, antes y después.
 ---
 
 # Fuentes de verdad

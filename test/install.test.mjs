@@ -77,6 +77,16 @@ test('pomelo: optional, outside the round, own least-privilege agent when instal
   has(c, '.claude', 'skills', 'pomelo', 'SKILL.md');
 });
 
+test('humanize: optional skill with its detector', () => {
+  const d = fresh();
+  run('install', '--target', 'claude', '--only', 'kiwi,lima,coco,bruno,mora,mango,humanize', '--dest', d);
+  has(d, '.claude', 'skills', 'humanize', 'SKILL.md'); has(d, '.claude', 'skills', 'humanize', 'scripts', 'detectar-senales.mjs');
+  for (const r of ['tarjeta-de-publico', 'senales-de-ia', 'voz-y-tono', 'ia-integrada', 'transparencia', 'ejemplos']) has(d, '.claude', 'skills', 'humanize', 'references', `${r}.md`);
+  const k = fresh();
+  run('install', '--target', 'kiro', '--only', 'kiwi,lima,coco,bruno,mora,mango,humanize', '--dest', k);
+  has(k, '.kiro', 'skills', 'humanize', 'SKILL.md');
+});
+
 test('update --dry-run: same after install, migrates old Kiro layout without deleting it', () => {
   const d = fresh();
   run('install', '--target', 'kiro', '--dest', d);
