@@ -1,0 +1,11 @@
+{ "titulo": "Apollo · ronda 6 · nueva era espacial",
+  "nota": "Cualidades de los cohetes actuales (cilindros limpios, sin ventanillas, aletas mínimas, reutilizables), sin copiar ninguna nave ni logo real. El acento sigue siendo la ignición. Color provisional.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "y-nave.svg", "titulo": "Y · Nave", "idea": "Una nave de cilindro limpio con alerones arriba y abajo: el lenguaje de la nueva generación, en reposo antes de despegar.", "riesgo": "Muy alargada: a 16 px pierde los alerones." },
+    { "archivo": "z-aterrizaje.svg", "titulo": "Z · Aterrizaje", "idea": "El cohete que vuelve y aterriza con las patas abiertas: lanzar, detener y volver a lanzar el mismo entorno.", "riesgo": "Las patas finas se pierden a 16 px; puede parecer un insecto." },
+    { "archivo": "aa-ascenso.svg", "titulo": "AA · Ascenso", "idea": "La nave en ascenso con la estela larga: el entorno ya en marcha.", "riesgo": "Inclinada se ve más pequeña." },
+    { "archivo": "ab-torre.svg", "titulo": "AB · Nave y torre", "idea": "La nave sostenida por su torre de lanzamiento: Apollo es la torre que la controla.", "riesgo": "Demasiadas piezas para tamaños chicos." },
+    { "archivo": "ac-monolito.svg", "titulo": "AC · Monolito", "idea": "Lo mínimo: un cuerpo con la punta inclinada, como un ala o una vela, y la ignición abajo. Innovación por reducción.", "riesgo": "Sin la llama puede no leerse como cohete." }
+  ] }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <g fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+    <rect x="5" y="6" width="5" height="39" rx="1"/>
+    <rect x="10" y="18" width="9" height="2.5"/>
+    <path d="M20 14C20 7 23 3 26.5 3C30 3 33 7 33 14V38H20Z"/>
+    <path d="M33 30 38 35V39L33 37.5Z"/>
+  </g>
+  <path fill="var(--sello-acento-a,#ff5a1f)" d="M21.5 40H31.5C31 43 29 45.5 26.5 46.5C24 45.5 22 43 21.5 40Z"/>
+</svg>
