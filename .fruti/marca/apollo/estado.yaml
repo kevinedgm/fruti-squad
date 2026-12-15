@@ -21,7 +21,16 @@ tipografia: { congelado: true, familia: Sora, mono: JetBrains Mono, ronda: t01 }
 finales: { generado: true, ruta: .fruti/marca/apollo/final/, revisado: "hoja de contacto: logotipos claro/oscuro, PWA, maskable, favicon, notificación" }
 manual: { generado: false, ruta: null, enlace: null }
 design_system: { generado: false, ruta: null, enlace: null }
-iconos: []
+iconos:
+  - id: servicios
+    estado: en_pausa
+    rondas:
+      - { id: r01, variantes: [a, b, c], rechazo: "se ven mal: manchas rellenas, concepto de lista, nave ilegible, no sigue la marca" }
+      - { id: r02-r03, variantes: [d, e, f, g, h, i], rechazo: "descartadas internamente: la nave en contorno se lee como campana o pino" }
+      - { id: r04, variantes: [k, s, t], rechazo: "no se entiende" }
+      - { id: r05, variantes: [u, u2, v, w], rechazo: "parecen palos y triángulos; no sigue la estética del logo" }
+    hallazgo: "r04-r05 usaron pendiente 4/6.5 (0.62); la cápsula del logo es 5.5/12 (0.46)"
+    pendiente: "decidir el estilo de la familia de iconos (sólido como el logo o contorno) antes de otra ronda"
 pendientes:
   - "Descriptor definitivo."
   - "Marca anterior (.fruti/icons/apollo/) queda como evidencia, no como referencia de forma."
