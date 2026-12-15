@@ -1,11 +1,11 @@
 marca: Apollo
 slug: apollo
-etapa: simbolo
-siguiente: "El usuario elige o combina conceptos de la ronda r08 (refinar AE) y congelar el símbolo de símbolo."
+etapa: color
+siguiente: "El usuario elige paleta en la ronda de color c01."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: null }   # descriptor provisional: «Lanzador de entornos»
 nombres_descartados: []
-simbolo: { congelado: false, ronda: null, archivo: null }
+simbolo: { congelado: true, ronda: r08, archivo: .fruti/marca/apollo/simbolo.svg, chico: simbolo-chico.svg, silueta: notificacion.svg, origen: "AH con la separación de AJ" }
 rondas:
   - { id: r01, etapa: simbolo, conceptos: [a, b, c, d, e], eleccion: null, rechazo: "quiero que sea un isotipo (formas de trazo, parecían iconos)" }
   - { id: r02, etapa: simbolo, conceptos: [f, g, h, i], eleccion: null, rechazo: "quiero geometría abstracta, única, formas nuevas, geometría distinta" }
@@ -14,9 +14,9 @@ rondas:
   - { id: r05, etapa: simbolo, conceptos: [t, u, v, w, x], eleccion: null, rechazo: "vamos mejor; quiero un cohete tipo SpaceX, estilo innovador", direccion: "figura reconocible estilizada: el despegue de la misión Apollo (decisión del usuario)" }
   - { id: r06, etapa: simbolo, conceptos: [y, z, aa, ab, ac], eleccion: "Y con la punta de la cápsula W", rechazo: null, direccion: "cohetes de nueva generación; cualidades, sin copiar naves ni logos reales" }
   - { id: r07, etapa: simbolo, conceptos: [ad, ae, af, ag], eleccion: ae, rechazo: null, direccion: "síntesis Y + punta de cápsula W" }
-  - { id: r08, etapa: simbolo, conceptos: [ah, ai, aj, ak], eleccion: null, rechazo: null, direccion: "refinar AE: ventanilla, separación, llama, versión 16 px" }
+  - { id: r08, etapa: simbolo, conceptos: [ah, ai, aj, ak], eleccion: "AH + separación de AJ; chico = misma figura sin ventanilla (AK descartada: parece campana)", rechazo: null, direccion: "refinar AE: ventanilla, separación, llama, versión 16 px" }
 rechazos_seguidos: 0   # se reinicia: la r05 parte de una dirección elegida por el usuario
-color: { congelado: false, regla: null }      # colores de r01 provisionales
+color: { congelado: false, regla: null, ronda: c01, ruta: .fruti/marca/apollo/color/c01/ }
 tipografia: { congelado: false, familia: null, mono: null }
 finales: { generado: false, ruta: null }
 manual: { generado: false, ruta: null, enlace: null }

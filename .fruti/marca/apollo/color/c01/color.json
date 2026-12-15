@@ -1,0 +1,20 @@
+{ "titulo": "Apollo · color · ronda 1", "nota": "Cuatro paletas aplicadas al símbolo congelado. El acento es la ignición (la llama); el cuerpo de la nave va en tinta. Contrastes calculados abajo de cada paleta.",
+  "simbolo": "../../simbolo.svg", "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "paletas": [
+    { "id": "a", "titulo": "A · Ignición naranja", "idea": "El color del fuego del despegue, plano. Cálido y enérgico sobre un negro casi azul.", "riesgo": "En claro, el naranja vivo no llega a 4.5:1 con texto blanco: el botón usa un naranja más oscuro.", "regla": "relleno",
+      "claro":  { "tinta": "#0B0D12", "papel": "#F7F6F2", "acento_a": "#F04E12", "acento_b": "#F04E12", "marca_ui": "#C2410C", "sobre_marca_ui": "#FFFFFF" },
+      "oscuro": { "tinta": "#F2F1EC", "papel": "#0B0D12", "acento_a": "#FF6A33", "acento_b": "#FF6A33", "marca_ui": "#FF6A33", "sobre_marca_ui": "#0B0D12" },
+      "icono_app": { "fondo": ["#1A1D26", "#0B0D12"], "tinta": "#F2F1EC" } },
+    { "id": "b", "titulo": "B · Degradado de ignición", "idea": "La llama pasa de ámbar a rojo como un motor encendido. El degradado solo vive en la llama y en superficies de marca; la interfaz va plana.", "riesgo": "Dos colores de marca exigen disciplina: el degradado nunca en botones.", "regla": "degradado",
+      "claro":  { "tinta": "#0B0D12", "papel": "#F7F6F2", "acento_a": "#E0301E", "acento_b": "#FFA41B", "marca_ui": "#B93A12", "sobre_marca_ui": "#FFFFFF" },
+      "oscuro": { "tinta": "#F2F1EC", "papel": "#0B0D12", "acento_a": "#FF4A2E", "acento_b": "#FFB547", "marca_ui": "#FF7A3D", "sobre_marca_ui": "#0B0D12" },
+      "icono_app": { "fondo": ["#1A1D26", "#0B0D12"], "tinta": "#F2F1EC" } },
+    { "id": "c", "titulo": "C · Plasma azul", "idea": "La ignición como plasma azul eléctrico: técnica, fría y precisa. Sin cian, para no volver a la marca anterior.", "riesgo": "El azul es el color más común en herramientas de desarrollo.", "regla": "relleno",
+      "claro":  { "tinta": "#0B0D12", "papel": "#F7F6F2", "acento_a": "#3550F0", "acento_b": "#3550F0", "marca_ui": "#3550F0", "sobre_marca_ui": "#FFFFFF" },
+      "oscuro": { "tinta": "#F2F1EC", "papel": "#0B0D12", "acento_a": "#6F86FF", "acento_b": "#6F86FF", "marca_ui": "#6F86FF", "sobre_marca_ui": "#0B0D12" },
+      "icono_app": { "fondo": ["#1A1D26", "#0B0D12"], "tinta": "#F2F1EC" } },
+    { "id": "d", "titulo": "D · Rojo misión", "idea": "El rojo de las señales de lanzamiento y de la cuenta regresiva: decidido, con autoridad.", "riesgo": "El rojo se asocia a error y peligro; en la interfaz habría que separar bien «marca» de «error».", "regla": "relleno",
+      "claro":  { "tinta": "#0B0D12", "papel": "#F7F6F2", "acento_a": "#DC2E26", "acento_b": "#DC2E26", "marca_ui": "#C42B23", "sobre_marca_ui": "#FFFFFF" },
+      "oscuro": { "tinta": "#F2F1EC", "papel": "#0B0D12", "acento_a": "#FF5247", "acento_b": "#FF5247", "marca_ui": "#FF5247", "sobre_marca_ui": "#0B0D12" },
+      "icono_app": { "fondo": ["#1A1D26", "#0B0D12"], "tinta": "#F2F1EC" } }
+  ] }
