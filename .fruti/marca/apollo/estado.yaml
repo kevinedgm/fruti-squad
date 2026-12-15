@@ -1,9 +1,9 @@
 marca: Apollo
 slug: apollo
 etapa: finales
-siguiente: "Decidir el descriptor definitivo (los logotipos llevan el provisional «Lanzador de entornos») y luego generar el manual."
+siguiente: "Icono de estado del servicio (activo, falló, despegando, apagado); luego el manual."
 brief: .fruti/marca/apollo/brief.md
-nombre: { congelado: true, valor: Apollo, descriptor: null }   # descriptor provisional: «Lanzador de entornos»
+nombre: { congelado: true, valor: Apollo, descriptor: "Centro de lanzamiento" }
 nombres_descartados: []
 simbolo: { congelado: true, ronda: r08, archivo: .fruti/marca/apollo/simbolo.svg, chico: simbolo-chico.svg, silueta: notificacion.svg, origen: "AH con la separación de AJ" }
 rondas:
@@ -36,5 +36,4 @@ iconos:
     hallazgo: "r04-r05 usaron pendiente 4/6.5 (0.62); la cápsula del logo es 5.5/12 (0.46)"
     familia: { estilo: solido, reglas: .fruti/marca/apollo/iconos/familia.md }
 pendientes:
-  - "Descriptor definitivo."
   - "Marca anterior (.fruti/icons/apollo/) queda como evidencia, no como referencia de forma."
