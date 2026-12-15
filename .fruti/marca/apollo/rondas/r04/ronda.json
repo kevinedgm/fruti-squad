@@ -1,0 +1,11 @@
+{ "titulo": "Apollo · ronda 4 · formas orgánicas",
+  "nota": "Sin geometría rígida: curvas libres, asimetría, figuras que parecen vivas. Color provisional.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "o-gota.svg", "titulo": "O · Gota", "idea": "Una gota que se inclina hacia arriba, como una llama: energía contenida; dentro, el entorno vivo.", "riesgo": "Puede leerse como agua o gas." },
+    { "archivo": "p-flujo.svg", "titulo": "P · Flujo", "idea": "Dos lóbulos que se pasan el movimiento: arrancar y detener como un mismo flujo.", "riesgo": "Cercano al yin-yang." },
+    { "archivo": "q-onda.svg", "titulo": "Q · Onda", "idea": "Una onda que sube y suelta un punto: el entorno que despega.", "riesgo": "Las ondas son comunes en marcas de datos y audio." },
+    { "archivo": "r-sol.svg", "titulo": "R · Sol vivo", "idea": "La luz de Apolo como un sol blando e irregular; cada lóbulo, un entorno alrededor del centro.", "riesgo": "Puede leerse como flor o nube." },
+    { "archivo": "s-brote.svg", "titulo": "S · Brote", "idea": "Una semilla que brota: un entorno que nace.", "riesgo": "Lectura ecológica o agrícola." }
+  ] }
