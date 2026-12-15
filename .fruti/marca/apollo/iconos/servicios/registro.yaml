@@ -1,0 +1,15 @@
+id: servicios
+significado: "Ver la lista de servicios que se pueden lanzar"
+metafora: "Torre de lanzamiento: torre de servicio, cápsula con ventana, ignición y plataforma"
+estilo: solido            # familia sólida como el logo (ver iconos/familia.md)
+archivos:
+  normal: servicios.svg         # 20 px en adelante
+  chico: servicios.small.svg    # 14-16 px: sin la ventana de la cápsula (R7)
+piezas: { macizo: "torre, brazo, cápsula y plataforma", acento: "llama (--icono-acento)" }
+accesibilidad: "aria-hidden; siempre con texto visible «Servicios»"
+confusiones_revisadas: [rocket, radio-tower, construction]
+riesgo_conocido: "con el brazo en la punta de la torre se leía como horca (X3); el brazo va a media cápsula"
+ronda_elegida: r06
+variante: x4
+verificacion: { icono_check: ok, captura: final.png }
+nota: "Como <img src> no hereda currentColor ni --icono-acento: inlínealo."

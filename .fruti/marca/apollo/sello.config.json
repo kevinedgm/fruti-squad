@@ -58,10 +58,15 @@
   },
   "superficie": "linear-gradient(118deg, transparent 44%, rgba(214,198,255,.5) 49.5%, transparent 55%), radial-gradient(circle at 50% 50%, #FFFFFF 0 2%, #C9B3FF 4%, #5B36D6 16%, #1A0F4A 36%, #07061A 68%)",
   "iconos": {
-    "trazo": 1.5,
+    "trazo": 1,
     "acento_claro": null,
     "acento_oscuro": null,
-    "decisiones": []
+    "decisiones": [
+      "Familia sólida como el logo: masas rellenas, cortes de 1.5, trazo 1 solo para redondear",
+      "Violeta solo en un elemento de energía",
+      "No mezclar con iconos de línea"
+    ],
+    "estilo": "solido"
   },
   "usos_incorrectos": [
     "Usar el degradado o el haz de luz en un botón o en texto.",

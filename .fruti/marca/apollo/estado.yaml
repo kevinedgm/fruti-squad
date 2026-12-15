@@ -23,14 +23,18 @@ manual: { generado: false, ruta: null, enlace: null }
 design_system: { generado: false, ruta: null, enlace: null }
 iconos:
   - id: servicios
-    estado: en_pausa
+    estado: congelado
+    archivo: .fruti/marca/apollo/iconos/servicios/servicios.svg
+    chico: .fruti/marca/apollo/iconos/servicios/servicios.small.svg
+    eleccion: "r06 X4, torre maciza con brazo bajo"
     rondas:
       - { id: r01, variantes: [a, b, c], rechazo: "se ven mal: manchas rellenas, concepto de lista, nave ilegible, no sigue la marca" }
       - { id: r02-r03, variantes: [d, e, f, g, h, i], rechazo: "descartadas internamente: la nave en contorno se lee como campana o pino" }
       - { id: r04, variantes: [k, s, t], rechazo: "no se entiende" }
       - { id: r05, variantes: [u, u2, v, w], rechazo: "parecen palos y triángulos; no sigue la estética del logo" }
+      - { id: r06, variantes: [x1, x2, x3, x4], eleccion: x4 }
     hallazgo: "r04-r05 usaron pendiente 4/6.5 (0.62); la cápsula del logo es 5.5/12 (0.46)"
-    pendiente: "decidir el estilo de la familia de iconos (sólido como el logo o contorno) antes de otra ronda"
+    familia: { estilo: solido, reglas: .fruti/marca/apollo/iconos/familia.md }
 pendientes:
   - "Descriptor definitivo."
   - "Marca anterior (.fruti/icons/apollo/) queda como evidencia, no como referencia de forma."
