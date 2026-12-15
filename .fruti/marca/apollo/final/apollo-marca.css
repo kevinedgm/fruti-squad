@@ -1,0 +1,37 @@
+/* Apollo · Lanzador de entornos · marca. Generado por sello/finales.py; no editar a mano. */
+/* Regla de color: Púlsar: el degradado violeta (del violeta eléctrico al blanco lila) y el haz de luz solo viven en la llama y en superficies de marca (icono de app, panel de acceso). En la interfaz el violeta es plano; en oscuro, con texto oscuro encima. */
+:root {
+  --g-color-brand: #6D28D9;
+  --g-color-on-brand: #FFFFFF;
+  --sello-acento-a: #6D28D9;
+  --sello-acento-b: #B794FF;
+  --sello-sobre-acento: #FFFFFF;
+  --apollo-tinta: #0B0A14;
+  --apollo-papel: #F4F3F8;
+  --icono-acento: #6D28D9;
+  --icono-trazo: 1.5;
+  --apollo-font: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --apollo-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --g-color-brand: #A585FF;
+  --g-color-on-brand: #07061A;
+  --sello-acento-a: #9B6BFF;
+  --sello-acento-b: #E6DBFF;
+  --sello-sobre-acento: #07061A;
+  --apollo-tinta: #EEEAF8;
+  --apollo-papel: #07061A;
+  --icono-acento: #A585FF;
+  }
+}
+:root[data-theme="dark"] {
+  --g-color-brand: #A585FF;
+  --g-color-on-brand: #07061A;
+  --sello-acento-a: #9B6BFF;
+  --sello-acento-b: #E6DBFF;
+  --sello-sobre-acento: #07061A;
+  --apollo-tinta: #EEEAF8;
+  --apollo-papel: #07061A;
+  --icono-acento: #A585FF;
+}

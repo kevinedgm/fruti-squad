@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Apollo">
+<title>Apollo</title>
+<style>:root{--sello-t:#0B0A14;--sello-acento-a:#6D28D9;--sello-acento-b:#B794FF;--sello-sobre-acento:#FFFFFF}@media (prefers-color-scheme:dark){:root{--sello-t:#EEEAF8;--sello-acento-a:#9B6BFF;--sello-acento-b:#E6DBFF;--sello-sobre-acento:#07061A}}</style><defs><linearGradient id="sello-acento" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sello-acento-b,#ff5a1f)"/><stop offset="1" stop-color="var(--sello-acento-a,#ff5a1f)"/></linearGradient></defs>
+  <g fill="var(--sello-t)" stroke="var(--sello-t)" stroke-width="1.4" stroke-linejoin="round"><path d="M22 3.5H26L31.5 15.5H16.5Z"/><rect x="16" y="19.5" width="16" height="18.5"/><path d="M16 30 11.5 34.5V39L16 37.5ZM32 30 36.5 34.5V39L32 37.5Z"/></g>
+  <path fill="url(#sello-acento)" d="M19 40.5H29C29 44 26.5 46.5 24 48C21.5 46.5 19 44 19 40.5Z"/>
+</svg>

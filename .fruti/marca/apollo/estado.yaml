@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
-etapa: tipografia
-siguiente: "El usuario elige familia en la ronda de tipografía t01."
+etapa: finales
+siguiente: "Decidir el descriptor definitivo (los logotipos llevan el provisional «Lanzador de entornos») y luego generar el manual."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: null }   # descriptor provisional: «Lanzador de entornos»
 nombres_descartados: []
@@ -17,8 +17,8 @@ rondas:
   - { id: r08, etapa: simbolo, conceptos: [ah, ai, aj, ak], eleccion: "AH + separación de AJ; chico = misma figura sin ventanilla (AK descartada: parece campana)", rechazo: null, direccion: "refinar AE: ventanilla, separación, llama, versión 16 px" }
 rechazos_seguidos: 0   # se reinicia: la r05 parte de una dirección elegida por el usuario
 color: { congelado: true, regla: degradado, paleta: "Púlsar (c02-b)", config: .fruti/marca/apollo/sello.config.json }
-tipografia: { congelado: false, familia: null, mono: null, ronda: t01 }
-finales: { generado: false, ruta: null }
+tipografia: { congelado: true, familia: Sora, mono: JetBrains Mono, ronda: t01 }
+finales: { generado: true, ruta: .fruti/marca/apollo/final/, revisado: "hoja de contacto: logotipos claro/oscuro, PWA, maskable, favicon, notificación" }
 manual: { generado: false, ruta: null, enlace: null }
 design_system: { generado: false, ruta: null, enlace: null }
 iconos: []
