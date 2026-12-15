@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <g transform="rotate(40 24 24) translate(0 -1)">
+    <g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path fill-rule="evenodd" d="M24 4C29 8 31 13 31 18V33H17V18C17 13 19 8 24 4ZM20.5 19a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0Z"/><path d="M17 24 10 32V37L17 33ZM31 24 38 32V37L31 33Z"/></g>
+    <path fill="var(--sello-acento-a,#ff5a1f)" d="M19.5 35H28.5C28.5 41 26 45 24 48.5C22 45 19.5 41 19.5 35Z"/>
+  </g>
+</svg>

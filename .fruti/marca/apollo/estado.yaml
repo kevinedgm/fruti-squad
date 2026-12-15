@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
 etapa: simbolo
-siguiente: "El usuario elige o combina conceptos de la ronda r04 (formas orgánicas); salida de bucle activa: pedir una referencia de símbolo de símbolo."
+siguiente: "El usuario elige o combina conceptos de la ronda r05 (el despegue) de símbolo."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: null }   # descriptor provisional: «Lanzador de entornos»
 nombres_descartados: []
@@ -10,8 +10,9 @@ rondas:
   - { id: r01, etapa: simbolo, conceptos: [a, b, c, d, e], eleccion: null, rechazo: "quiero que sea un isotipo (formas de trazo, parecían iconos)" }
   - { id: r02, etapa: simbolo, conceptos: [f, g, h, i], eleccion: null, rechazo: "quiero geometría abstracta, única, formas nuevas, geometría distinta" }
   - { id: r03, etapa: simbolo, conceptos: [j, k, l, m, n], eleccion: null, rechazo: "no me gusta; quiero geometría que refleje, no rígida, nuevas formas y figuras" }
-  - { id: r04, etapa: simbolo, conceptos: [o, p, q, r, s], eleccion: null, rechazo: null }
-rechazos_seguidos: 3
+  - { id: r04, etapa: simbolo, conceptos: [o, p, q, r, s], eleccion: null, rechazo: "muy abstracto, deforme, no hace sentido ni representa lo que es" }
+  - { id: r05, etapa: simbolo, conceptos: [t, u, v, w, x], eleccion: null, rechazo: null, direccion: "figura reconocible estilizada: el despegue de la misión Apollo (decisión del usuario)" }
+rechazos_seguidos: 0   # se reinicia: la r05 parte de una dirección elegida por el usuario
 color: { congelado: false, regla: null }      # colores de r01 provisionales
 tipografia: { congelado: false, familia: null, mono: null }
 finales: { generado: false, ruta: null }

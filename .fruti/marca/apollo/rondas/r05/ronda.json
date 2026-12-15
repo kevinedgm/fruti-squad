@@ -1,0 +1,11 @@
+{ "titulo": "Apollo · ronda 5 · el despegue",
+  "nota": "Figuras reconocibles de la misión Apollo, estilizadas y macizas. El acento es siempre la ignición: el momento en que un entorno arranca. Color provisional.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "t-cohete.svg", "titulo": "T · Cohete", "idea": "Un cohete propio: punta blanda, ventanilla en hueco, aletas cortas y la llama como acento.", "riesgo": "El más cercano al cohete genérico; la diferencia está en las proporciones." },
+    { "archivo": "u-saturno.svg", "titulo": "U · Saturno V", "idea": "El cohete real de las misiones Apollo: etapas apiladas y la torre de escape arriba. Cada etapa, un entorno.", "riesgo": "Delgado: a 16 px las etapas se juntan." },
+    { "archivo": "v-despegue.svg", "titulo": "V · Despegue", "idea": "El mismo cohete inclinado, ya en vuelo: movimiento en vez de reposo.", "riesgo": "Inclinado ocupa menos peso óptico; se ve más pequeño." },
+    { "archivo": "w-capsula.svg", "titulo": "W · Cápsula", "idea": "El módulo de mando de Apollo: el cono con su ventanilla; la base encendida es la ignición.", "riesgo": "Sin contexto puede leerse como campana o pantalla de lámpara." },
+    { "archivo": "x-sello.svg", "titulo": "X · Cohete en negativo", "idea": "El cohete recortado dentro de un bloque: un sello sólido que funciona como icono de app por sí solo.", "riesgo": "Depende del bloque; fuera de él es solo un cohete." }
+  ] }
