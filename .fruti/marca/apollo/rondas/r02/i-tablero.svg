@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect x="5" y="5" width="18" height="18" rx="5" fill="currentColor"/>
+  <rect x="25" y="5" width="18" height="18" rx="9" fill="var(--sello-acento-a,#ff5a1f)"/>
+  <rect x="5" y="25" width="18" height="18" rx="5" fill="currentColor"/>
+  <rect x="25" y="25" width="18" height="18" rx="5" fill="currentColor"/>
+</svg>

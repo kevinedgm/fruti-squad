@@ -1,0 +1,10 @@
+{ "titulo": "Apollo · ronda 2 · isotipo",
+  "nota": "Formas macizas, sin letras, que se reconozcan solas y en una tinta. El color sigue provisional.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "f-interruptor.svg", "titulo": "F · Interruptor macizo", "idea": "El interruptor encendido, ahora como bloque: el hueco es el lugar del entorno vivo.", "riesgo": "Sigue cerca del control «activar» de los ajustes del sistema." },
+    { "archivo": "g-sol.svg", "titulo": "G · Sol de Apolo", "idea": "La luz de Apolo: la parte de arriba encendida, las franjas son los entornos debajo.", "riesgo": "Las franjas recuerdan al sol retro de los 80 (synthwave)." },
+    { "archivo": "h-apice.svg", "titulo": "H · Ápice", "idea": "Una forma que apunta arriba, como algo que despega; el punto en la base es lo que sale. Sin letra, aunque evoca la A.", "riesgo": "Puede leerse como la flecha genérica de «subir»." },
+    { "archivo": "i-tablero.svg", "titulo": "I · Tablero vivo", "idea": "Tus entornos de un vistazo; el que está vivo se vuelve círculo.", "riesgo": "Cercano a iconos de cuadrícula y de suites de oficina." }
+  ] }
