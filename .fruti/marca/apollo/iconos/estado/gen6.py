@@ -61,3 +61,17 @@ svg('estado-c2','C · despegando',dd(nave()),llama(12,19.5,3.4,2))
 svg('estado-c3','C · activo',dd(nave()),llama(12,19.5,5.6,3.5))
 inclinada=[rotate(g,28,origin=(12,12)) for g in nave()]
 svg('estado-c4','C · falló',dd(inclinada[1:]),error=d(inclinada[0]))
+# ---- D: la nave del logo + posición (ronda 2)
+def nave_k(top,k=0.65,cx=12):
+    ch=6*k; cap=Polygon([(cx-1*k,top),(cx+1*k,top),(cx+3.75*k,top+ch),(cx-3.75*k,top+ch)])
+    bt=top+ch+2.5; bh=7*k; w=3.75*k; fy=bt+3.5*k; fd=2.25*k
+    cuerpo=Polygon([(cx-w,bt),(cx+w,bt),(cx+w,bt+bh),(cx-w,bt+bh)])
+    al=Polygon([(cx-w,fy),(cx-w-fd,fy+fd),(cx-w-fd,bt+bh+1.25*k),(cx-w,bt+bh+0.25*k)])
+    ar=Polygon([(cx+w,fy),(cx+w+fd,fy+fd),(cx+w+fd,bt+bh+1.25*k),(cx+w,bt+bh+0.25*k)])
+    return [cap,unary_union([cuerpo,al,ar])], bt+bh
+plat=rect(3,20.5,5,1.5)+rect(16,20.5,5,1.5)
+n,_=nave_k(6.3); svg('estado-d1','D · apagado',dd(n)+plat)
+n,b=nave_k(3.5); svg('estado-d2','D · despegando',dd(n)+plat,llama(12,b+2.5,3,21.6-(b+2.5)))
+n,b=nave_k(1.5); svg('estado-d3','D · activo',dd(n),llama(12,b+2.5,5,22-(b+2.5)))
+n,_=nave_k(6.3); inc=[rotate(g,28,origin=(12,17)) for g in n]
+svg('estado-d4','D · falló',d(inc[1])+plat,error=d(inc[0]))
