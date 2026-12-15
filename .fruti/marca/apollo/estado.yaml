@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
-etapa: color
-siguiente: "El usuario elige paleta en la ronda de color c01."
+etapa: tipografia
+siguiente: "El usuario elige familia en la ronda de tipografía t01."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: null }   # descriptor provisional: «Lanzador de entornos»
 nombres_descartados: []
@@ -16,8 +16,8 @@ rondas:
   - { id: r07, etapa: simbolo, conceptos: [ad, ae, af, ag], eleccion: ae, rechazo: null, direccion: "síntesis Y + punta de cápsula W" }
   - { id: r08, etapa: simbolo, conceptos: [ah, ai, aj, ak], eleccion: "AH + separación de AJ; chico = misma figura sin ventanilla (AK descartada: parece campana)", rechazo: null, direccion: "refinar AE: ventanilla, separación, llama, versión 16 px" }
 rechazos_seguidos: 0   # se reinicia: la r05 parte de una dirección elegida por el usuario
-color: { congelado: false, regla: null, ronda: c01, ruta: .fruti/marca/apollo/color/c01/ }
-tipografia: { congelado: false, familia: null, mono: null }
+color: { congelado: true, regla: degradado, paleta: "Púlsar (c02-b)", config: .fruti/marca/apollo/sello.config.json }
+tipografia: { congelado: false, familia: null, mono: null, ronda: t01 }
 finales: { generado: false, ruta: null }
 manual: { generado: false, ruta: null, enlace: null }
 design_system: { generado: false, ruta: null, enlace: null }

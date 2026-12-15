@@ -1,0 +1,19 @@
+{
+  "marca": { "nombre": "Apollo", "descriptor": "Lanzador de entornos", "slug": "apollo",
+             "idea": "La cápsula sobre la nave, en el instante de la ignición: cada entorno que lanzas despega.",
+             "descripcion": "La app de escritorio con la que un desarrollador lanza, vigila y detiene sus entornos de desarrollo." },
+  "simbolo": { "grande": "simbolo.svg", "chico": "simbolo-chico.svg", "silueta": "notificacion.svg",
+               "anatomia": ["Cápsula, en tinta: el módulo de mando; su ventanilla dibuja la A de Apollo.", "Nave, en tinta: el cuerpo con alerones cortos, separado de la cápsula por una línea.", "Llama, en el acento: la ignición, el momento en que un entorno arranca."] },
+  "tipografia": { "familia": null, "mono": null },
+  "color": {
+    "regla": "degradado",
+    "regla_texto": "Púlsar: el degradado violeta (del violeta eléctrico al blanco lila) y el haz de luz solo viven en la llama y en superficies de marca (icono de app, panel de acceso). En la interfaz el violeta es plano; en oscuro, con texto oscuro encima.",
+    "claro":  { "tinta": "#0B0A14", "papel": "#F4F3F8", "acento_a": "#6D28D9", "acento_b": "#B794FF", "sobre_acento": "#FFFFFF", "marca_ui": "#6D28D9", "sobre_marca_ui": "#FFFFFF" },
+    "oscuro": { "tinta": "#EEEAF8", "papel": "#07061A", "acento_a": "#9B6BFF", "acento_b": "#E6DBFF", "sobre_acento": "#07061A", "marca_ui": "#A585FF", "sobre_marca_ui": "#07061A" }
+  },
+  "icono_app": { "fondo": ["#1B1245", "#07061A"], "tinta": "#EEEAF8", "acento_a": "#9B6BFF", "acento_b": "#E6DBFF", "sobre_acento": "#07061A" },
+  "pwa": { "theme_color": "#07061A", "background_color": "#07061A" },
+  "superficie": "linear-gradient(118deg, transparent 44%, rgba(214,198,255,.5) 49.5%, transparent 55%), radial-gradient(circle at 50% 50%, #FFFFFF 0 2%, #C9B3FF 4%, #5B36D6 16%, #1A0F4A 36%, #07061A 68%)",
+  "iconos": { "trazo": 1.5, "acento_claro": null, "acento_oscuro": null, "decisiones": [] },
+  "usos_incorrectos": ["Usar el degradado o el haz de luz en un botón o en texto.", "Poner el violeta claro de oscuro sobre fondo claro.", "Pintar el cuerpo de la nave en violeta: el color es solo la ignición.", "Añadir estrellas, planetas u órbitas alrededor del símbolo.", "Volver al cian de la marca anterior."]
+}

@@ -1,0 +1,8 @@
+{ "titulo": "Apollo · tipografía · ronda 1", "nota": "Cada familia compone el logotipo real y un fragmento de la app con los colores Púlsar congelados. Se evalúa el carácter del nombre en 700, las cifras en tablas y la distinción entre Il1 y O0.",
+  "simbolo": "../../simbolo.svg",
+  "muestra": [["api-pagos", "localhost:8080 · 2h 14m", "En marcha"], ["web-cliente", "localhost:3000 · —", "En tierra"], ["worker-colas", "localhost:5173 · —", "En tierra"]],
+  "opciones": [
+    { "titulo": "A · Sora", "familia": "Sora", "mono": "JetBrains Mono", "pesos": [500, 700], "idea": "Geométrica y técnica, con terminaciones limpias: precisa como un tablero de control, sin ser fría.", "riesgo": "Menos personalidad en el nombre que B o C." },
+    { "titulo": "B · Syne", "familia": "Syne", "mono": "IBM Plex Mono", "pesos": [500, 700], "idea": "Ancha y con carácter editorial en el peso 700: el nombre se vuelve reconocible por sí solo.", "riesgo": "En tamaños chicos y tablas densas es menos legible que A." },
+    { "titulo": "C · Chakra Petch", "familia": "Chakra Petch", "mono": "JetBrains Mono", "pesos": [500, 700], "idea": "Esquinas cortadas, como la rotulación de la ingeniería aeroespacial: técnica e innovadora.", "riesgo": "Puede leerse como estética de videojuego si se usa en todo." }
+  ] }
