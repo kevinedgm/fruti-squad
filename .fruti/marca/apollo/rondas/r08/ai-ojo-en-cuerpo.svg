@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <g fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M22 4H26L32 17H16Z"/><path fill-rule="evenodd" d="M16 19H32V38H16ZM20.5 27a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0Z"/><path d="M16 30 11.5 34.5V39L16 37.5ZM32 30 36.5 34.5V39L32 37.5Z"/></g>
+  <path fill="var(--sello-acento-a,#ff5a1f)" d="M18.5 40.5H29.5C29 43.5 26.5 46 24 47C21.5 46 19 43.5 18.5 40.5Z"/>
+</svg>

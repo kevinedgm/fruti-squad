@@ -1,0 +1,10 @@
+{ "titulo": "Apollo · ronda 8 · refinar la cápsula sobre cuerpo",
+  "nota": "Misma figura (AE). Cada variante cambia un detalle; AK es la versión para 16 px. Color provisional.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "ah-ventanilla.svg", "titulo": "AH · Ventanilla grande", "idea": "La ventanilla de la cápsula crece hasta casi el doble: sobrevive en tamaños chicos y la A se lee mejor.", "riesgo": "Con la ventanilla grande la punta puede parecer una cara." },
+    { "archivo": "ai-ojo-en-cuerpo.svg", "titulo": "AI · Ventanilla en el cuerpo", "idea": "La cápsula queda maciza y la ventanilla baja al cuerpo, donde hay espacio.", "riesgo": "Se pierde la A escondida en la punta." },
+    { "archivo": "aj-separacion.svg", "titulo": "AJ · Separación marcada", "idea": "Más aire entre cápsula y cuerpo y llama más afilada: las dos piezas se leen con más claridad.", "riesgo": "Demasiada separación puede hacer que parezcan dos objetos." },
+    { "archivo": "ak-chico.svg", "titulo": "AK · Versión 16 px", "idea": "Para favicon y tamaños mínimos: sin ventanilla, cuerpo y alerones más anchos, llama más grande.", "riesgo": "Solo para tamaños chicos; en grande se ve tosca." }
+  ] }
