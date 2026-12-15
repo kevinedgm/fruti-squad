@@ -1,0 +1,11 @@
+{ "titulo": "Apollo · ronda 1 · símbolo",
+  "nota": "Cinco metáforas distintas para «lanzar, vigilar y detener entornos». Colores provisionales (naranja neutro para no anclar la ronda de color); el cian y la estética espacial quedan fuera a propósito.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "a-interruptor.svg", "titulo": "A · Interruptor", "idea": "Apollo enciende y apaga entornos con un gesto: el interruptor encendido es el estado que más se mira.", "riesgo": "Se puede leer como el ajuste genérico de «activar» de cualquier app." },
+    { "archivo": "b-capas.svg", "titulo": "B · Capas", "idea": "Varios entornos apilados; el de arriba, el que está vivo, es el acento.", "riesgo": "Muy cerca del icono genérico de capas y de logos de infraestructura." },
+    { "archivo": "c-torre.svg", "titulo": "C · Torre", "idea": "La A de Apollo como torre de lanzamiento; el punto es lo que despega.", "riesgo": "Los monogramas en A abundan; el punto puede leerse como un ojo." },
+    { "archivo": "d-amanecer.svg", "titulo": "D · Amanecer", "idea": "Apolo es el dios de la luz: un entorno que se levanta sobre la línea. Sin estrellas ni cohetes.", "riesgo": "Recuerda a apps de clima o de meditación." },
+    { "archivo": "e-tablero.svg", "titulo": "E · Tablero", "idea": "Tus entornos de un vistazo; uno está vivo.", "riesgo": "Cercano a iconos de cuadrícula y de suites de oficina." }
+  ] }
