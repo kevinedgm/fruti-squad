@@ -4,14 +4,15 @@
     "descriptor": "Centro de lanzamiento",
     "slug": "apollo",
     "idea": "La cápsula sobre la nave, en el instante de la ignición: cada entorno que lanzas despega.",
-    "descripcion": "La app de escritorio con la que un desarrollador lanza, vigila y detiene sus entornos de desarrollo."
+    "descripcion": "La app de escritorio con la que un desarrollador lanza, vigila y detiene sus entornos de desarrollo.",
+    "significado": "El nombre viene del programa Apollo, el que llevó a las primeras tripulaciones a la Luna: misiones preparadas al detalle antes de despegar. En la app, cada entorno es una misión pequeña: se prepara, despega y se vigila desde el Centro de lanzamiento."
   },
   "simbolo": {
     "grande": "simbolo.svg",
     "chico": "simbolo-chico.svg",
     "silueta": "notificacion.svg",
     "anatomia": [
-      "Cápsula, en tinta: el módulo de mando; su ventanilla dibuja la A de Apollo.",
+      "Cápsula, en tinta: el módulo de mando, con su ventanilla.",
       "Nave, en tinta: el cuerpo con alerones cortos, separado de la cápsula por una línea.",
       "Llama, en el acento: la ignición, el momento en que un entorno arranca."
     ]
@@ -73,6 +74,7 @@
     "Poner el violeta claro de oscuro sobre fondo claro.",
     "Pintar el cuerpo de la nave en violeta: el color es solo la ignición.",
     "Añadir estrellas, planetas u órbitas alrededor del símbolo.",
-    "Volver al cian de la marca anterior."
+    "Volver al cian de la marca anterior.",
+    "Mezclar los iconos sólidos de Apollo con iconos de línea en la misma barra o menú."
   ]
 }

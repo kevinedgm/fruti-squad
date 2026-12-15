@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
-etapa: finales
-siguiente: "Generar el manual de marca (manual.py) y después el sistema de diseño."
+etapa: manual
+siguiente: "Publicar el manual y luego la capa de sistema de diseño (referencia 09), con los colores semánticos de éxito y error pendientes."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: "Centro de lanzamiento" }
 nombres_descartados: []
