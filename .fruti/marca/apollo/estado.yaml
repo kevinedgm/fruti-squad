@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
-etapa: manual
-siguiente: "Publicar el manual y luego la capa de sistema de diseño (referencia 09), con los colores semánticos de éxito y error pendientes."
+etapa: design_system
+siguiente: "DS r01: elegir colores de estado (A semáforo / B ignición); luego escala, espaciado, radios y componentes."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: "Centro de lanzamiento" }
 nombres_descartados: []
