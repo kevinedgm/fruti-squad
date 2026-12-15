@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
 etapa: design_system
-siguiente: "DS r01: elegir colores de estado (A semáforo / B ignición); luego escala, espaciado, radios y componentes."
+siguiente: "DS publicado. Pendiente: confirmar el sistema de componentes del proyecto (mapa a Grana es supuesto) e iconos de Registros y Ajustes."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: "Centro de lanzamiento" }
 nombres_descartados: []

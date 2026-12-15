@@ -1,0 +1,499 @@
+{
+ "cumple_todo": true,
+ "pares": [
+  {
+   "tema": "claro",
+   "par": "texto sobre papel",
+   "a": "#0B0A14",
+   "b": "#F4F3F8",
+   "ratio": 17.82,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "texto_2 sobre papel",
+   "a": "#565468",
+   "b": "#F4F3F8",
+   "ratio": 6.64,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "marca (enlace, foco) sobre papel",
+   "a": "#6D28D9",
+   "b": "#F4F3F8",
+   "ratio": 6.44,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "borde de control sobre papel",
+   "a": "#858199",
+   "b": "#F4F3F8",
+   "ratio": 3.4,
+   "minimo": 3.0,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "texto sobre superficie",
+   "a": "#0B0A14",
+   "b": "#FFFFFF",
+   "ratio": 19.67,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "texto_2 sobre superficie",
+   "a": "#565468",
+   "b": "#FFFFFF",
+   "ratio": 7.33,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "marca (enlace, foco) sobre superficie",
+   "a": "#6D28D9",
+   "b": "#FFFFFF",
+   "ratio": 7.1,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "borde de control sobre superficie",
+   "a": "#858199",
+   "b": "#FFFFFF",
+   "ratio": 3.75,
+   "minimo": 3.0,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "texto sobre superficie_2",
+   "a": "#0B0A14",
+   "b": "#ECEAF3",
+   "ratio": 16.51,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "texto_2 sobre superficie_2",
+   "a": "#565468",
+   "b": "#ECEAF3",
+   "ratio": 6.16,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "marca (enlace, foco) sobre superficie_2",
+   "a": "#6D28D9",
+   "b": "#ECEAF3",
+   "ratio": 5.96,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "borde de control sobre superficie_2",
+   "a": "#858199",
+   "b": "#ECEAF3",
+   "ratio": 3.15,
+   "minimo": 3.0,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "texto del botón primario",
+   "a": "#FFFFFF",
+   "b": "#6D28D9",
+   "ratio": 7.1,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "texto del botón primario (hover)",
+   "a": "#FFFFFF",
+   "b": "#5B21B6",
+   "ratio": 8.98,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "exito sobre su fondo suave",
+   "a": "#15703A",
+   "b": "#E8F1EB",
+   "ratio": 5.34,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "exito sobre superficie",
+   "a": "#15703A",
+   "b": "#FFFFFF",
+   "ratio": 6.16,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "exito sobre papel",
+   "a": "#15703A",
+   "b": "#F4F3F8",
+   "ratio": 5.58,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "error sobre su fondo suave",
+   "a": "#B33A0C",
+   "b": "#F7EBE7",
+   "ratio": 5.1,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "error sobre superficie",
+   "a": "#B33A0C",
+   "b": "#FFFFFF",
+   "ratio": 5.95,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "error sobre papel",
+   "a": "#B33A0C",
+   "b": "#F4F3F8",
+   "ratio": 5.39,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "aviso sobre su fondo suave",
+   "a": "#8A5300",
+   "b": "#F3EEE6",
+   "ratio": 5.48,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "aviso sobre superficie",
+   "a": "#8A5300",
+   "b": "#FFFFFF",
+   "ratio": 6.33,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "aviso sobre papel",
+   "a": "#8A5300",
+   "b": "#F4F3F8",
+   "ratio": 5.73,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "apagado (texto_2) sobre su fondo suave",
+   "a": "#565468",
+   "b": "#EEEEF0",
+   "ratio": 6.33,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "claro",
+   "par": "despegando (marca) sobre su fondo suave",
+   "a": "#6D28D9",
+   "b": "#F0EAFB",
+   "ratio": 6.04,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto sobre papel",
+   "a": "#EEEAF8",
+   "b": "#07061A",
+   "ratio": 16.91,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto_2 sobre papel",
+   "a": "#A9A6BC",
+   "b": "#07061A",
+   "ratio": 8.45,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "marca (enlace, foco) sobre papel",
+   "a": "#A585FF",
+   "b": "#07061A",
+   "ratio": 7.05,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "borde de control sobre papel",
+   "a": "#706A92",
+   "b": "#07061A",
+   "ratio": 3.97,
+   "minimo": 3.0,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto sobre superficie",
+   "a": "#EEEAF8",
+   "b": "#120F2A",
+   "ratio": 15.75,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto_2 sobre superficie",
+   "a": "#A9A6BC",
+   "b": "#120F2A",
+   "ratio": 7.87,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "marca (enlace, foco) sobre superficie",
+   "a": "#A585FF",
+   "b": "#120F2A",
+   "ratio": 6.56,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "borde de control sobre superficie",
+   "a": "#706A92",
+   "b": "#120F2A",
+   "ratio": 3.69,
+   "minimo": 3.0,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto sobre superficie_2",
+   "a": "#EEEAF8",
+   "b": "#1B1738",
+   "ratio": 14.48,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto_2 sobre superficie_2",
+   "a": "#A9A6BC",
+   "b": "#1B1738",
+   "ratio": 7.23,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "marca (enlace, foco) sobre superficie_2",
+   "a": "#A585FF",
+   "b": "#1B1738",
+   "ratio": 6.03,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "borde de control sobre superficie_2",
+   "a": "#706A92",
+   "b": "#1B1738",
+   "ratio": 3.4,
+   "minimo": 3.0,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto del botón primario",
+   "a": "#07061A",
+   "b": "#A585FF",
+   "ratio": 7.05,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "texto del botón primario (hover)",
+   "a": "#07061A",
+   "b": "#BBA3FF",
+   "ratio": 9.33,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "exito sobre su fondo suave",
+   "a": "#4ADE80",
+   "b": "#1B3038",
+   "ratio": 7.89,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "exito sobre superficie",
+   "a": "#4ADE80",
+   "b": "#120F2A",
+   "ratio": 10.69,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "exito sobre papel",
+   "a": "#4ADE80",
+   "b": "#07061A",
+   "ratio": 11.48,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "error sobre su fondo suave",
+   "a": "#FF8A5C",
+   "b": "#382332",
+   "ratio": 6.22,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "error sobre superficie",
+   "a": "#FF8A5C",
+   "b": "#120F2A",
+   "ratio": 8.02,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "error sobre papel",
+   "a": "#FF8A5C",
+   "b": "#07061A",
+   "ratio": 8.61,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "aviso sobre su fondo suave",
+   "a": "#FBBF24",
+   "b": "#372B29",
+   "ratio": 8.17,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "aviso sobre superficie",
+   "a": "#FBBF24",
+   "b": "#120F2A",
+   "ratio": 11.16,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "aviso sobre papel",
+   "a": "#FBBF24",
+   "b": "#07061A",
+   "ratio": 11.98,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "apagado (texto_2) sobre su fondo suave",
+   "a": "#A9A6BC",
+   "b": "#2A2741",
+   "ratio": 6.05,
+   "minimo": 4.5,
+   "cumple": true
+  },
+  {
+   "tema": "oscuro",
+   "par": "despegando (marca) sobre su fondo suave",
+   "a": "#A585FF",
+   "b": "#2A224C",
+   "ratio": 5.17,
+   "minimo": 4.5,
+   "cumple": true
+  }
+ ],
+ "tokens": {
+  "claro": {
+   "papel": "#F4F3F8",
+   "superficie": "#FFFFFF",
+   "superficie_2": "#ECEAF3",
+   "linea": "#DEDCE8",
+   "borde_control": "#858199",
+   "texto": "#0B0A14",
+   "texto_2": "#565468",
+   "marca": "#6D28D9",
+   "sobre_marca": "#FFFFFF",
+   "marca_hover": "#5B21B6",
+   "exito": "#15703A",
+   "error": "#B33A0C",
+   "aviso": "#8A5300",
+   "suave": 0.1,
+   "exito_suave": "#E8F1EB",
+   "error_suave": "#F7EBE7",
+   "aviso_suave": "#F3EEE6",
+   "neutro_suave": "#EEEEF0",
+   "marca_suave": "#F0EAFB"
+  },
+  "oscuro": {
+   "papel": "#07061A",
+   "superficie": "#120F2A",
+   "superficie_2": "#1B1738",
+   "linea": "#2A2547",
+   "borde_control": "#706A92",
+   "texto": "#EEEAF8",
+   "texto_2": "#A9A6BC",
+   "marca": "#A585FF",
+   "sobre_marca": "#07061A",
+   "marca_hover": "#BBA3FF",
+   "exito": "#4ADE80",
+   "error": "#FF8A5C",
+   "aviso": "#FBBF24",
+   "suave": 0.16,
+   "exito_suave": "#1B3038",
+   "error_suave": "#382332",
+   "aviso_suave": "#372B29",
+   "neutro_suave": "#2A2741",
+   "marca_suave": "#2A224C"
+  }
+ }
+}

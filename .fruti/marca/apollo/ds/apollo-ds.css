@@ -1,0 +1,88 @@
+/* Apollo · capa de sistema de diseño. Generado por ds/tokens.py; no editar a mano.
+   Se carga después de final/apollo-marca.css. Colores de estado: semáforo (activo = verde; el violeta es la ignición). */
+:root {
+  --ap-font: var(--apollo-font, "Sora", ui-sans-serif, system-ui, sans-serif);
+  --ap-mono: var(--apollo-font-mono, "JetBrains Mono", ui-monospace, monospace);
+  /* Escala tipográfica (app de escritorio, densa) */
+  --ap-t-meta: 500 12px/1.4 var(--ap-mono);
+  --ap-t-pequena: 400 13px/1.45 var(--ap-font);
+  --ap-t-ui: 400 14px/1.45 var(--ap-font);
+  --ap-t-texto: 400 16px/1.55 var(--ap-font);
+  --ap-t-seccion: 600 20px/1.25 var(--ap-font);
+  --ap-t-pantalla: 700 24px/1.2 var(--ap-font);
+  --ap-t-display: 700 32px/1.1 var(--ap-font);
+  /* Espaciado (base 4) */
+  --ap-e-1: 4px; --ap-e-2: 8px; --ap-e-3: 12px; --ap-e-4: 16px; --ap-e-5: 24px; --ap-e-6: 32px; --ap-e-7: 48px;
+  /* Radios: casi rectos, como el símbolo */
+  --ap-r-insignia: 4px; --ap-r-control: 6px; --ap-r-tarjeta: 10px;
+  /* Foco visible (WCAG 2.4.7 / 2.4.13): 2 px en el color de marca, separado 2 px */
+  --ap-foco: 2px solid var(--ap-marca); --ap-foco-sep: 2px;
+  /* Altura de controles: 32 px (≥24 px, WCAG 2.5.8) */
+  --ap-alto-control: 32px;
+  --ap-mov-rapido: 120ms; --ap-mov-base: 200ms;
+  /* Mapa a Grana (supuesto: el proyecto usa Grana) */
+  --g-color-success: var(--ap-exito); --g-color-danger: var(--ap-error); --g-color-warning: var(--ap-aviso);
+  --ap-fondo: #F4F3F8;
+  --ap-superficie: #FFFFFF;
+  --ap-superficie-2: #ECEAF3;
+  --ap-linea: #DEDCE8;
+  --ap-borde-control: #858199;
+  --ap-texto: #0B0A14;
+  --ap-texto-2: #565468;
+  --ap-marca: #6D28D9;
+  --ap-sobre-marca: #FFFFFF;
+  --ap-marca-hover: #5B21B6;
+  --ap-marca-suave: #F0EAFB;
+  --ap-exito: #15703A;
+  --ap-exito-suave: #E8F1EB;
+  --ap-error: #B33A0C;
+  --ap-error-suave: #F7EBE7;
+  --ap-aviso: #8A5300;
+  --ap-aviso-suave: #F3EEE6;
+  --ap-neutro-suave: #EEEEF0;
+  --ap-sombra: 0 1px 2px rgba(11,10,20,.06), 0 4px 12px rgba(11,10,20,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --ap-fondo: #07061A;
+  --ap-superficie: #120F2A;
+  --ap-superficie-2: #1B1738;
+  --ap-linea: #2A2547;
+  --ap-borde-control: #706A92;
+  --ap-texto: #EEEAF8;
+  --ap-texto-2: #A9A6BC;
+  --ap-marca: #A585FF;
+  --ap-sobre-marca: #07061A;
+  --ap-marca-hover: #BBA3FF;
+  --ap-marca-suave: #2A224C;
+  --ap-exito: #4ADE80;
+  --ap-exito-suave: #1B3038;
+  --ap-error: #FF8A5C;
+  --ap-error-suave: #382332;
+  --ap-aviso: #FBBF24;
+  --ap-aviso-suave: #372B29;
+  --ap-neutro-suave: #2A2741;
+  --ap-sombra: none;
+  }
+}
+:root[data-theme="dark"] {
+  --ap-fondo: #07061A;
+  --ap-superficie: #120F2A;
+  --ap-superficie-2: #1B1738;
+  --ap-linea: #2A2547;
+  --ap-borde-control: #706A92;
+  --ap-texto: #EEEAF8;
+  --ap-texto-2: #A9A6BC;
+  --ap-marca: #A585FF;
+  --ap-sobre-marca: #07061A;
+  --ap-marca-hover: #BBA3FF;
+  --ap-marca-suave: #2A224C;
+  --ap-exito: #4ADE80;
+  --ap-exito-suave: #1B3038;
+  --ap-error: #FF8A5C;
+  --ap-error-suave: #382332;
+  --ap-aviso: #FBBF24;
+  --ap-aviso-suave: #372B29;
+  --ap-neutro-suave: #2A2741;
+  --ap-sombra: none;
+}
