@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
 etapa: finales
-siguiente: "Icono de estado del servicio (activo, falló, despegando, apagado); luego el manual."
+siguiente: "Generar el manual de marca (manual.py) y después el sistema de diseño."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: "Centro de lanzamiento" }
 nombres_descartados: []
@@ -35,5 +35,13 @@ iconos:
       - { id: r06, variantes: [x1, x2, x3, x4], eleccion: x4 }
     hallazgo: "r04-r05 usaron pendiente 4/6.5 (0.62); la cápsula del logo es 5.5/12 (0.46)"
     familia: { estilo: solido, reglas: .fruti/marca/apollo/iconos/familia.md }
+  - id: estado
+    estado: congelado
+    archivos: .fruti/marca/apollo/iconos/estado/estado-{apagado,despegando,activo,fallo}.svg
+    eleccion: "r02 D, nave del logo con posición; parpadeo en despegando"
+    rondas:
+      - { id: r01, variantes: [a, b, c], eleccion: null, nota: "el usuario pidió C con la posición de A" }
+      - { id: r02, variantes: [d], eleccion: d }
+    unresolved: "colores semánticos de éxito y error (dueño Lima)"
 pendientes:
   - "Marca anterior (.fruti/icons/apollo/) queda como evidencia, no como referencia de forma."

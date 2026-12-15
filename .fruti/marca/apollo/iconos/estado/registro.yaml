@@ -1,0 +1,21 @@
+id: estado
+significado: "Estado de un servicio lanzable"
+estilo: solido
+metafora: "La nave del logo (silueta chica, sin ventana) cambia de posición respecto a su plataforma"
+archivos:
+  apagado: estado-apagado.svg        # nave posada en la plataforma, sin llama
+  despegando: estado-despegando.svg  # nave a media altura, llama corta entre las mitades de la plataforma; parpadea
+  activo: estado-activo.svg          # nave arriba con llama completa, sin plataforma
+  fallo: estado-fallo.svg            # nave caída de lado sobre la plataforma
+piezas: { macizo: "nave y plataforma", acento: "llama (--icono-acento)", error: "cápsula caída (--icono-error, respaldo currentColor)" }
+movimiento:
+  pieza: llama de «despegando»
+  ciclo: "1.6 s × 3 = 4.8 s (≤5 s, WCAG 2.2.2); termina en el fotograma estático"
+  movimiento_reducido: "sin animación (verificado con reducedMotion: reduce)"
+  nota: "Si «despegando» dura más de 5 s, el componente debe reiniciar la animación solo al cambiar de estado, no en bucle."
+accesibilidad: "aria-hidden; el estado siempre va con texto visible. La forma distingue los cuatro estados sin color (WCAG 1.4.1)."
+unresolved:
+  - { tema: "color de error para «falló» y de éxito para «activo»", dueño: Lima, nota: "la marca solo define el violeta; hoy usa --icono-error con respaldo currentColor" }
+riesgo_conocido: "a 14-16 px apagado y despegando se parecen; los separan la altura de la nave, la chispa violeta y el parpadeo"
+rondas: { r01: "A posición, B llenado (triángulo hueco = advertencia), C nave del logo", r02: "D = C + posición, elegida" }
+verificacion: { icono_check: ok, capturas: [r02/banco-estados.png] }
