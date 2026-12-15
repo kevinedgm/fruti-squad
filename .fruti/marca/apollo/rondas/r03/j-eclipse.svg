@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><mask id="ecl"><rect width="48" height="48" fill="#fff"/><circle cx="31" cy="17" r="12" fill="#000"/></mask></defs>
+  <circle cx="21" cy="27" r="17" fill="currentColor" mask="url(#ecl)"/>
+  <circle cx="33" cy="15" r="6.5" fill="var(--sello-acento-a,#ff5a1f)"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><clipPath id="f1"><polygon points="-102,-100 98,100 -200,100 -200,-100"/></clipPath><clipPath id="f2"><polygon points="-99,-100 101,100 109,100 -91,-100"/></clipPath><clipPath id="f3"><polygon points="-88,-100 112,100 300,100 300,-100"/></clipPath></defs>
+  <circle cx="24" cy="24" r="18" fill="currentColor" clip-path="url(#f1)"/>
+  <circle cx="24" cy="24" r="18" fill="currentColor" clip-path="url(#f2)"/>
+  <g transform="translate(2.5 -2.5)"><circle cx="24" cy="24" r="18" fill="var(--sello-acento-a,#ff5a1f)" clip-path="url(#f3)"/></g>
+</svg>

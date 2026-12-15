@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <path fill="currentColor" d="M24 24C24 15 29 7 39 6C40 15 34 22 24 24Z"/>
+  <path fill="currentColor" d="M24 24C24 15 29 7 39 6C40 15 34 22 24 24Z" transform="rotate(120 24 24)"/>
+  <path fill="currentColor" d="M24 24C24 15 29 7 39 6C40 15 34 22 24 24Z" transform="rotate(240 24 24)"/>
+  <circle cx="24" cy="24" r="4.5" fill="var(--sello-acento-a,#ff5a1f)"/>
+</svg>

@@ -1,15 +1,16 @@
 marca: Apollo
 slug: apollo
 etapa: simbolo
-siguiente: "El usuario elige o combina conceptos de la ronda r02 (isotipos macizos) de símbolo."
+siguiente: "El usuario elige o combina conceptos de la ronda r03 (geometría abstracta) de símbolo."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: null }   # descriptor provisional: «Lanzador de entornos»
 nombres_descartados: []
 simbolo: { congelado: false, ronda: null, archivo: null }
 rondas:
   - { id: r01, etapa: simbolo, conceptos: [a, b, c, d, e], eleccion: null, rechazo: "quiero que sea un isotipo (formas de trazo, parecían iconos)" }
-  - { id: r02, etapa: simbolo, conceptos: [f, g, h, i], eleccion: null, rechazo: null }
-rechazos_seguidos: 1
+  - { id: r02, etapa: simbolo, conceptos: [f, g, h, i], eleccion: null, rechazo: "quiero geometría abstracta, única, formas nuevas, geometría distinta" }
+  - { id: r03, etapa: simbolo, conceptos: [j, k, l, m, n], eleccion: null, rechazo: null }
+rechazos_seguidos: 2
 color: { congelado: false, regla: null }      # colores de r01 provisionales
 tipografia: { congelado: false, familia: null, mono: null }
 finales: { generado: false, ruta: null }

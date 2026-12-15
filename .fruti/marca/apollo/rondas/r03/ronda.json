@@ -1,0 +1,11 @@
+{ "titulo": "Apollo · ronda 3 · geometría abstracta",
+  "nota": "Construcciones nuevas: cortes, máscaras, rotación y desplazamiento en vez de figuras básicas. Cada una guarda un significado de Apollo. Color provisional.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "j-eclipse.svg", "titulo": "J · Eclipse", "idea": "Un disco mordido por otro; en el hueco aparece el entorno vivo. La luz de Apolo que sale de la sombra.", "riesgo": "La media luna puede leerse como «modo noche»." },
+    { "archivo": "k-helice.svg", "titulo": "K · Hélice", "idea": "Tres aspas en rotación: entornos que arrancan y giran alrededor de un centro que los controla.", "riesgo": "Cercano a ventiladores y a logos de energía." },
+    { "archivo": "l-escalon.svg", "titulo": "L · Escalón", "idea": "Tres barras que suben en diagonal: un despegue por fases; la de arriba es la que ya está en marcha.", "riesgo": "Puede leerse como gráfica de crecimiento." },
+    { "archivo": "m-fragmentos.svg", "titulo": "M · Fragmento", "idea": "Un disco cortado en diagonal; un fragmento se separa y despega del conjunto.", "riesgo": "Los cortes finos se cierran a 16 px." },
+    { "archivo": "n-rombo.svg", "titulo": "N · Rombo partido", "idea": "Un rombo en cuatro piezas; una se desprende hacia arriba: el entorno que lanzas.", "riesgo": "Sin el acento queda un rombo incompleto." }
+  ] }

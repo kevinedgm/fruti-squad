@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <g stroke-width="2" stroke-linejoin="round">
+    <path fill="currentColor" stroke="currentColor" d="M21.7 6.7 4.7 23.7H21.7Z"/>
+    <path fill="currentColor" stroke="currentColor" d="M4.7 26.3 21.7 43.3V26.3Z"/>
+    <path fill="currentColor" stroke="currentColor" d="M41.3 26.3 24.3 43.3V26.3Z"/>
+    <path fill="var(--sello-acento-a,#ff5a1f)" stroke="var(--sello-acento-a,#ff5a1f)" d="M26.5 4.5 43.5 21.5H26.5Z"/>
+  </g>
+</svg>
