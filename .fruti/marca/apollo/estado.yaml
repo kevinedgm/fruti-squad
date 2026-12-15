@@ -1,7 +1,7 @@
 marca: Apollo
 slug: apollo
 etapa: simbolo
-siguiente: "El usuario elige o combina conceptos de la ronda r06 (nueva era espacial) de símbolo."
+siguiente: "El usuario elige o combina conceptos de la ronda r07 (síntesis Y + cápsula W) de símbolo."
 brief: .fruti/marca/apollo/brief.md
 nombre: { congelado: true, valor: Apollo, descriptor: null }   # descriptor provisional: «Lanzador de entornos»
 nombres_descartados: []
@@ -12,7 +12,8 @@ rondas:
   - { id: r03, etapa: simbolo, conceptos: [j, k, l, m, n], eleccion: null, rechazo: "no me gusta; quiero geometría que refleje, no rígida, nuevas formas y figuras" }
   - { id: r04, etapa: simbolo, conceptos: [o, p, q, r, s], eleccion: null, rechazo: "muy abstracto, deforme, no hace sentido ni representa lo que es" }
   - { id: r05, etapa: simbolo, conceptos: [t, u, v, w, x], eleccion: null, rechazo: "vamos mejor; quiero un cohete tipo SpaceX, estilo innovador", direccion: "figura reconocible estilizada: el despegue de la misión Apollo (decisión del usuario)" }
-  - { id: r06, etapa: simbolo, conceptos: [y, z, aa, ab, ac], eleccion: null, rechazo: null, direccion: "cohetes de nueva generación; cualidades, sin copiar naves ni logos reales" }
+  - { id: r06, etapa: simbolo, conceptos: [y, z, aa, ab, ac], eleccion: "Y con la punta de la cápsula W", rechazo: null, direccion: "cohetes de nueva generación; cualidades, sin copiar naves ni logos reales" }
+  - { id: r07, etapa: simbolo, conceptos: [ad, ae, af, ag], eleccion: null, rechazo: null, direccion: "síntesis Y + punta de cápsula W" }
 rechazos_seguidos: 0   # se reinicia: la r05 parte de una dirección elegida por el usuario
 color: { congelado: false, regla: null }      # colores de r01 provisionales
 tipografia: { congelado: false, familia: null, mono: null }

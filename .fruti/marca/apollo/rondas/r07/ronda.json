@@ -1,0 +1,10 @@
+{ "titulo": "Apollo · ronda 7 · nave con punta de cápsula",
+  "nota": "Síntesis elegida: el cuerpo de la nave Y con la punta cónica de la cápsula W (la ventanilla evoca la A). Cada variante cambia una sola decisión. Color provisional.",
+  "nombre": "Apollo", "descriptor": "Lanzador de entornos", "fuente": "Onest",
+  "acento_a": "#ff5a1f", "acento_b": "#ff5a1f", "sobre_acento": "#0a0a0b",
+  "conceptos": [
+    { "archivo": "ad-esbelta.svg", "titulo": "AD · Esbelta", "idea": "La proporción de Y con punta cónica continua y ventanilla: la fusión más directa.", "riesgo": "Delgada: poca presencia en el cuadrado." },
+    { "archivo": "ae-capsula.svg", "titulo": "AE · Cápsula sobre cuerpo", "idea": "Más ancha; la cápsula se separa del cuerpo con una línea, como el módulo de mando sobre el resto de la nave.", "riesgo": "La ventanilla pequeña desaparece a 16 px." },
+    { "archivo": "af-estela.svg", "titulo": "AF · En ascenso", "idea": "La esbelta en vuelo, con una estela larga que llena el cuadrado.", "riesgo": "Inclinada pierde algo de solidez." },
+    { "archivo": "ag-pura.svg", "titulo": "AG · Pura", "idea": "Cápsula y cuerpo sin alerones: la forma más limpia y la más propia.", "riesgo": "Sin alerones puede leerse como lápiz o bala." }
+  ] }
