@@ -36,12 +36,14 @@ def svg(id,nombre,cuerpo,css=''):
     st=f".icono-{id}{{stroke-width:var(--icono-trazo,1.5)}}.icono-{id}__impacto{{stroke:var(--icono-acento,currentColor)}}"+css
     open(f"{out}/{id}.svg",'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icono icono-{id}" aria-hidden="true" data-nombre="{nombre}"><style>{st}</style>{cuerpo}</svg>\n')
 def anim(id,o_atras,o_frente):
-    return (f".icono-{id}__atras{{transform-box:view-box;transform-origin:{o_atras};animation:icono-{id}-atras .26s cubic-bezier(.3,.7,.4,1) both}}"
-            f".icono-{id}__frente{{transform-box:view-box;transform-origin:{o_frente};animation:icono-{id}-frente .26s cubic-bezier(.3,.7,.4,1) both}}"
-            f".icono-{id}__impacto{{transform-box:fill-box;transform-origin:50% 100%;animation:icono-{id}-impacto .24s ease-out .22s both}}"
-            f"@keyframes icono-{id}-atras{{from{{transform:rotate(-16deg)}}to{{transform:none}}}}"
-            f"@keyframes icono-{id}-frente{{from{{transform:rotate(16deg)}}to{{transform:none}}}}"
-            f"@keyframes icono-{id}-impacto{{from{{opacity:0;transform:scale(.3)}}to{{opacity:1;transform:none}}}}"
+    # Dos aplausos seguidos: abrir-chocar-abrir-chocar (0.9 s) y el impacto destella en cada choque. Una vez por clic.
+    D='.9s'
+    return (f".icono-{id}__atras{{transform-box:view-box;transform-origin:{o_atras};animation:icono-{id}-atras {D} ease-in-out both}}"
+            f".icono-{id}__frente{{transform-box:view-box;transform-origin:{o_frente};animation:icono-{id}-frente {D} ease-in-out both}}"
+            f".icono-{id}__impacto{{transform-box:fill-box;transform-origin:50% 100%;animation:icono-{id}-impacto {D} ease-out both}}"
+            f"@keyframes icono-{id}-atras{{0%{{transform:rotate(-16deg)}}30%{{transform:none}}55%{{transform:rotate(-14deg)}}82%,100%{{transform:none}}}}"
+            f"@keyframes icono-{id}-frente{{0%{{transform:rotate(16deg)}}30%{{transform:none}}55%{{transform:rotate(14deg)}}82%,100%{{transform:none}}}}"
+            f"@keyframes icono-{id}-impacto{{0%,26%{{opacity:0;transform:scale(.3)}}36%{{opacity:1;transform:scale(.8)}}52%,78%{{opacity:0;transform:scale(.5)}}90%{{opacity:1;transform:scale(1.08)}}100%{{opacity:1;transform:none}}}}"
             f"@media (prefers-reduced-motion:reduce){{.icono-{id}__atras,.icono-{id}__frente,.icono-{id}__impacto{{animation:none}}}}")
 def pieza(c,ls,cls): return f'<g class="{cls}"><path d="{d(ls)}"/></g>' if ls else ''
 variantes=[]
