@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Uva · verificador determinista del contrato técnico de un icono SVG (fase E3).
+// Picto · verificador determinista del contrato técnico de un icono SVG (fase E3).
 // Uso: node check-icon.mjs <icono.svg> [más.svg…] [--json]
 // Los iconos de librería (clase "lucide" o atributo data-referencia) se verifican como referencia: solo
-// construcción, color y accesibilidad; no se les exigen las convenciones propias de Uva (uva-<id>, --uva-stroke).
+// construcción, color y accesibilidad; no se les exigen las convenciones propias de Picto (picto-<id>, --picto-stroke).
 // Sale con código 1 si algún criterio bloqueante falla. Las comprobaciones visuales
 // (reconocimiento, confusiones, peso óptico, separación) se hacen en el banco de prueba.
 
@@ -79,7 +79,7 @@ function check(file) {
   const css = styleText(src);
   const body = src.replace(/<style[\s\S]*?<\/style>/g, '');
   const cls = attr(root, 'class') || '';
-  const id = (cls.match(/\buva-(?!icon(?![\w-]))([\w-]+)/) || [])[1];   // excluye la clase base «uva-icon», no un id que empiece por «icon-»
+  const id = (cls.match(/\bpicto-(?!icon(?![\w-]))([\w-]+)/) || [])[1];   // excluye la clase base «picto-icon», no un id que empiece por «icon-»
   const referencia = /\blucide\b/.test(cls) || attr(root, 'data-referencia') !== null;
   const motion = motionTotals(css);
   const r = [];
@@ -100,7 +100,7 @@ function check(file) {
   const fixedStyle = [...body.matchAll(/\sstyle\s*=\s*"([^"]*)"/g)].flatMap((m) => [...m[1].matchAll(/(?:^|;)\s*(?:fill|stroke|stop-color|color)\s*:\s*([^;]+)/g)].map((x) => x[1].trim()))
     .filter((v) => !/^(none|currentColor|inherit|transparent)$/i.test(v) && !/^var\(/.test(v));
   add('COL2', fixedAttr.length === 0 && fixedCss.length === 0 && fixedStyle.length === 0, 'bloqueante', `sin colores fijos${fixedAttr.length + fixedCss.length + fixedStyle.length ? ` (encontrados: ${[...new Set([...fixedAttr, ...fixedCss, ...fixedStyle])].join(', ')})` : ''}`);
-  if (!referencia) add('COL3', /var\(--uva-stroke/.test(css), 'recomendado', 'grosor ajustable con --uva-stroke');
+  if (!referencia) add('COL3', /var\(--picto-stroke/.test(css), 'recomendado', 'grosor ajustable con --picto-stroke');
   // Lucide: oculto por defecto; nombre accesible solo si el icono informa por sí solo.
   const named = !!attr(root, 'aria-label') || /<title\b[^>]*>[^<]+<\/title>/.test(body);
   const labelled = attr(root, 'role') === 'img' && named;
@@ -109,15 +109,15 @@ function check(file) {
     hidden && named ? 'aria-hidden="true" y nombre accesible a la vez: elige uno'
       : 'oculto (aria-hidden="true") o, si informa solo, role="img" + aria-label/<title>');
   if (labelled && !hidden) add('C2b', false, 'recomendado', 'expuesto con nombre: confirma que comunica algo esencial sin etiqueta (si no, aria-hidden="true")');
-  if (referencia) add('REF', true, 'info', 'icono de librería verificado como referencia (sin convenciones uva-*)');
-  else add('ID', !!id && /\buva-icon\b/.test(cls), 'bloqueante', 'clases "uva-icon uva-<id>"');
+  if (referencia) add('REF', true, 'info', 'icono de librería verificado como referencia (sin convenciones picto-*)');
+  else add('ID', !!id && /\bpicto-icon\b/.test(cls), 'bloqueante', 'clases "picto-icon picto-<id>"');
   if (!referencia) {
     const comp = compoundSelectors(css);
     add('SEL', comp.length === 0, 'bloqueante', `una clase por regla, sin combinadores${comp.length ? ` (encontrados: ${comp.join(' | ')})` : ''}`);
   }
   if (id && !referencia) {
-    const unprefixed = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]).filter((k) => !k.startsWith(`uva-${id}-`));
-    add('ID2', unprefixed.length === 0, 'bloqueante', `@keyframes con prefijo uva-${id}-${unprefixed.length ? ` (sin prefijo: ${unprefixed.join(', ')})` : ''}`);
+    const unprefixed = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]).filter((k) => !k.startsWith(`picto-${id}-`));
+    add('ID2', unprefixed.length === 0, 'bloqueante', `@keyframes con prefijo picto-${id}-${unprefixed.length ? ` (sin prefijo: ${unprefixed.join(', ')})` : ''}`);
   }
   if (motion.animated) {
     add('D1', !motion.infinite && motion.total <= MAX_MOTION_S, 'bloqueante',
@@ -138,7 +138,7 @@ if (!files.length) { console.error('Uso: node check-icon.mjs <icono.svg> [...] [
 const reports = files.map(check);
 if (json) console.log(JSON.stringify(reports, null, 2));
 else for (const rep of reports) {
-  console.log(`\n${rep.ok ? '✅' : '❌'} ${rep.file}${rep.id ? ` (uva-${rep.id})` : ''}${rep.referencia ? ' (referencia de librería)' : ''}`);
+  console.log(`\n${rep.ok ? '✅' : '❌'} ${rep.file}${rep.id ? ` (picto-${rep.id})` : ''}${rep.referencia ? ' (referencia de librería)' : ''}`);
   for (const x of rep.results) console.log(`  ${x.ok ? '✅' : x.level === 'bloqueante' ? '❌' : '⚠️ '} ${x.code.padEnd(4)} ${x.msg}${x.ok || x.level === 'bloqueante' ? '' : ' (recomendado)'}`);
 }
 process.exit(reports.every((x) => x.ok) ? 0 : 1);

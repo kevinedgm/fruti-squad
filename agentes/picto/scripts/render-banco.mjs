@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Uva · renderiza las capturas del banco de prueba (etapa E3) sin escribir el comando de Chromium a mano.
+// Picto · renderiza las capturas del banco de prueba (etapa E3) sin escribir el comando de Chromium a mano.
 // Uso: node render-banco.mjs <banco.html> [--modo final|medio|reducido|todos] [--salida <dir>]
 //   Genera banco-<modo>.png junto al banco (o en --salida), escala 2, ventana 900×1100, virtual-time-budget 1500.
 //   Modos: final (fotograma tras la animación) · medio (instante común a mitad del ciclo, R4) · reducido (D2).

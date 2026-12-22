@@ -1,6 +1,6 @@
-# Norma de Uva · uso en la interfaz
+# Norma de Picto · uso en la interfaz
 
-> Parte de la *Guía y estándar de iconografía accesible* v1.0 (secciones §11–26). Índice y notas: `README.md` de esta carpeta. Se carga solo en E5: Uva no implementa estas secciones, las convierte en recomendaciones de uso.
+> Parte de la *Guía y estándar de iconografía accesible* v1.0 (secciones §11–26). Índice y notas: `README.md` de esta carpeta. Se carga solo en E5: Picto no implementa estas secciones, las convierte en recomendaciones de uso.
 
 ## 11. Icono visual vs área interactiva
 

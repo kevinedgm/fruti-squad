@@ -1,6 +1,6 @@
 # Estándares para evaluar iconos (E3)
 
-Rúbrica que aplica la norma de Uva (`norma/`, citada como §n: §2–10 en `norma/01-seleccion.md`, §11–26 en `norma/02-uso-interfaz.md`, §27–34 en `norma/03-movimiento.md`) a cada prototipo. Si esta rúbrica y la norma discrepan, gana la norma.
+Rúbrica que aplica la norma de Picto (`norma/`, citada como §n: §2–10 en `norma/01-seleccion.md`, §11–26 en `norma/02-uso-interfaz.md`, §27–34 en `norma/03-movimiento.md`) a cada prototipo. Si esta rúbrica y la norma discrepan, gana la norma.
 
 Cada criterio indica **fuente**, **qué se mide** y **cómo se comprueba**. Un criterio `bloqueante` que falla descarta la variante o obliga a iterarla; uno `recomendado` se reporta y se justifica si no se cumple.
 
@@ -8,7 +8,7 @@ Fuentes consultadas (2026-10): guía de diseño de iconos de Lucide, iconos de s
 
 ## S · Selección y semántica (E1)
 
-Nota: el ejemplo de la norma §2.1 usa `category: destructive-action`, que no figura en la taxonomía de §3; Uva lo trata como `action` (subtipo destructivo) y lo señala como pendiente de aclarar en la norma.
+Nota: el ejemplo de la norma §2.1 usa `category: destructive-action`, que no figura en la taxonomía de §3; Picto lo trata como `action` (subtipo destructivo) y lo señala como pendiente de aclarar en la norma.
 
 | # | Criterio | Fuente | Nivel | Cómo comprobar |
 |---|---|---|---|---|
@@ -26,13 +26,13 @@ Nota: el ejemplo de la norma §2.1 usa `category: destructive-action`, que no fi
 | A3 | Grosor uniforme en todo el icono (curvas, rectas, interiores y exteriores) | Material, Lucide, Apple | bloqueante | `check-icon` (un solo `stroke-width` raíz, sin sobrescrituras) |
 | A4 | Uniones redondas; extremos abiertos con terminación redonda | Lucide | bloqueante (ADN base) | `check-icon` |
 | A5 | Esquinas de 90°: radio 2 si el elemento mide ≥8, radio 1 si mide <8 | Lucide; Material (radio 2 por defecto) | recomendado | inspección en el banco a 96px |
-| A6 | Separación visible (medida entre los **bordes** de los trazos, no entre sus ejes) entre elementos distintos y huecos interiores ≥ el grosor de la familia (Lucide: 2 con trazo 2; con trazo 1.5, ≥1.5; ver `decisions` en `uva.yaml`) | Lucide, norma §6 | bloqueante | banco a 20–24px: ¿se tocan o empastan? |
+| A6 | Separación visible (medida entre los **bordes** de los trazos, no entre sus ejes) entre elementos distintos y huecos interiores ≥ el grosor de la familia (Lucide: 2 con trazo 2; con trazo 1.5, ≥1.5; ver `decisions` en `picto.yaml`) | Lucide, norma §6 | bloqueante | banco a 20–24px: ¿se tocan o empastan? |
 | A7 | Formas basadas en las figuras clave (círculo, cuadrado, rectángulos) para proporciones coherentes con la familia | Material (keylines) | recomendado | comparar masa con vecinos (R6) |
 | A8 | Centrado óptico, no geométrico, en iconos asimétricos | Apple HIG | recomendado | banco: ¿se ve descentrado junto a sus vecinos? |
 | A9 | A 16px: trazo y margen se reducen proporcionalmente (Carbon: 1px de trazo y 1px de margen a 16px; 2 y 2 a 32px) | IBM Carbon | recomendado si se usa a 16px | variante `.small` (R7) |
-| A10 | El trazo no aumenta al reducir el tamaño | Norma §10 | bloqueante | `--uva-stroke` único en la familia |
+| A10 | El trazo no aumenta al reducir el tamaño | Norma §10 | bloqueante | `--picto-stroke` único en la familia |
 
-**Nota sobre el grosor:** Lucide usa 2 y el ADN base de Uva usa 1.5, por preferencia de estilo. Si el icono convive con una librería, `--uva-stroke` debe igualar el grosor de esa librería (Lucide acepta `strokeWidth`).
+**Nota sobre el grosor:** Lucide usa 2 y el ADN base de Picto usa 1.5, por preferencia de estilo. Si el icono convive con una librería, `--picto-stroke` debe igualar el grosor de esa librería (Lucide acepta `strokeWidth`).
 
 ## B · Reconocimiento y significado
 
@@ -41,7 +41,7 @@ Nota: el ejemplo de la norma §2.1 usa `category: destructive-action`, que no fi
 | B1 | **Reconocible:** a su tamaño real se identifica qué objeto es | NN/g (reconocibilidad) | bloqueante | banco a 20–24px; prueba de 5 segundos con una persona sin contexto si la hay; si no, se anota «sin prueba con personas» y el veredicto sale del banco |
 | B2 | **Interpretable:** en su contexto se entiende qué *significa* (estado, acción) | NN/g (interpretación ≠ reconocimiento) | bloqueante | E1 define el significado; el movimiento o el modificador lo refuerzan |
 | B3 | Silueta clara con la menor información gráfica necesaria: sin microdetalles, texturas, formas redundantes ni sombras internas | Apple HIG, norma §9 | bloqueante | R1: tapar el detalle; ¿la silueta sola basta? |
-| B4 | No se confunde con iconos del mismo dominio | Regla R5 de Uva | bloqueante | banco con las confusiones declaradas en E1 y las que aparecieron al renderizar |
+| B4 | No se confunde con iconos del mismo dominio | Regla R5 de Picto | bloqueante | banco con las confusiones declaradas en E1 y las que aparecieron al renderizar |
 | B5 | Lleva **etiqueta de texto** visible salvo que sea universal (solo casa, imprimir y lupa lo son) | NN/g | recomendado (decisión del producto) | E1 pregunta si habrá etiqueta; la propuesta lo indica |
 | B6 | Coherente con la familia: mismo trazo, terminaciones, radios y peso óptico | Apple, Lucide, R6 | bloqueante | banco: fila de familia |
 
@@ -64,11 +64,11 @@ Nota: el ejemplo de la norma §2.1 usa `category: destructive-action`, que no fi
 | D2 | Respeta `prefers-reduced-motion` con cambio instantáneo o de opacidad sutil, nunca la misma animación más lenta; el fotograma estático sigue comunicando | WCAG 2.3.3 (AAA), técnica C39, norma §31 | bloqueante | `check-icon` + `banco.html#reducido` |
 | D3 | Sin destellos: nada parpadea más de 3 veces por segundo | WCAG 2.3.1 (A) | bloqueante | revisar keyframes de opacidad |
 | D4 | El movimiento pertenece a una categoría: state transition, feedback, progress o attention; nunca decorative | Norma §27–28 | bloqueante | brief / E4 |
-| D5 | Los trazos animados con `stroke-dashoffset` llevan `pathLength` explícito | Política de Uva | bloqueante | `check-icon` (D5) |
+| D5 | Los trazos animados con `stroke-dashoffset` llevan `pathLength` explícito | Política de Picto | bloqueante | `check-icon` (D5) |
 | D6 | Duraciones dentro de los tokens de movimiento (fast 100–160 ms, base 160–240, slow 240–400; loop solo para progreso real) | Norma §29 | recomendado | revisar `animation` |
 | D7 | Con propósito, breve, predecible, sin rebote excesivo, zoom grande, sacudida continua ni varios movimientos simultáneos (dos movimientos **distintos** a la vez; el mismo movimiento en varias partículas, o dos encadenados, cuentan como uno) | Norma §30 | bloqueante | revisión en el banco (`#medio`) |
 
-## U · Recomendaciones de uso (Uva las indica; no las implementa)
+## U · Recomendaciones de uso (Picto las indica; no las implementa)
 
 | # | Recomendación | Fuente |
 |---|---|---|
@@ -85,7 +85,7 @@ En la propuesta, cada variante lleva una tabla corta: criterio, ✅/❌/➖ (no 
 
 ## Fuentes
 
-- Norma de Uva — Guía y estándar de iconografía accesible v1.0: `references/norma/`
+- Norma de Picto — Guía y estándar de iconografía accesible v1.0: `references/norma/`
 
 - Lucide — Icon design guide / specification: https://lucide.dev/contribute/icons/specification
 - Material Design — System icons: https://material.io/design/iconography/system-icons.html

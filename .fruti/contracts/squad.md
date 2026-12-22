@@ -9,11 +9,11 @@ Fuente única de los roles del squad. Cada miembro describe en su manual solo su
 🟢 lima  → gobierno: clasifica, reutiliza, registra, fija contrato y decide estados
 🥥 coco  → construcción: alta fidelidad con el sistema real (F3), implementación (R3), auditoría (R0)
 🫐 mora  → documentación: publica lo implementado y verificado
-🍇 uva   → lateral: iconos SVG a medida; entrega SVG verificados a coco
+🔣 picto   → lateral: iconos SVG a medida; entrega SVG verificados a coco
 🥭 mango → lateral: ilustraciones doodle (Vector Illustrator Skill); entrega SVG auditados a coco
 ```
 
-Orden: **kiwi estructura → lima gobierna → coco construye/verifica → mora documenta.** Uva no forma parte de la cadena: se invoca cuando hace falta un icono que no existe. Entrega SVG verificados a coco, que los consume sin redibujarlos; lima decide si su ADN base se vuelve token (`icon.*`) y registra el icono si el proyecto lleva registry de iconos; mora lo documenta si el proyecto documenta iconos.
+Orden: **kiwi estructura → lima gobierna → coco construye/verifica → mora documenta.** Picto no forma parte de la cadena: se invoca cuando hace falta un icono que no existe. Entrega SVG verificados a coco, que los consume sin redibujarlos; lima decide si su ADN base se vuelve token (`icon.*`) y registra el icono si el proyecto lleva registry de iconos; mora lo documenta si el proyecto documenta iconos.
 
 Mango tampoco forma parte de la cadena: se invoca cuando una sección necesita una ilustración. Normaliza el pedido a un brief, dibuja el SVG con la familia visual de su skill, lo audita renderizado (quality gates ≥4/5) y lo entrega a coco, que los coloca sin redibujarlos; lima decide si sus roles de color se vuelven tokens (`illustration.*`); mora los documenta si el proyecto documenta ilustraciones.
 
@@ -39,7 +39,7 @@ Mango tampoco forma parte de la cadena: se invoca cuando una sección necesita u
 | Patrón reutilizable → registro y estado | 🟢 lima | Ciclo de vida |
 | Documentar lo implementado | 🫐 mora | Solo lo que existe |
 | Estructura nueva del Design Hub | 🥝 kiwi con el **encargo documental** de mora | mora es dueña del contenido y del estándar |
-| Icono que no existe en la librería, icono animado | 🍇 uva | Iconografía a medida |
+| Icono que no existe en la librería, icono animado | 🔣 picto | Iconografía a medida |
 | Ilustración para una sección (personas, escenas, objetos, estados vacíos) | 🥭 mango | SVG de la familia doodle + metadata del activo |
 
 ## Qué hace lima con un traspaso de kiwi
@@ -52,7 +52,7 @@ Cuando el usuario aprueba una estructura, la ronda pasa a lima, no directo a coc
 |---|---|---|
 | Defecto de estructura o de flujo | lima, coco o mora | 🥝 kiwi, que abre `rNN+1` |
 | Rechazo de un F2 en el contrato | lima (indica reglas fallidas, restricciones a conservar y qué reconsiderar; no reescribe geometría, no mueve acciones ni reagrupa regiones) | 🥝 kiwi, que crea la siguiente revisión estructural |
-| Hueco de gobierno, contrato o tokens | kiwi, coco, mora, uva o mango | 🟢 lima |
+| Hueco de gobierno, contrato o tokens | kiwi, coco, mora, picto o mango | 🟢 lima |
 | Decisión de estado, versión o taxonomía | mora (u otro) | 🟢 lima |
 | Decisión solo de implementación dentro de un contrato aprobado | cualquiera | 🥥 coco |
 | Hueco de documentación | cualquiera | 🫐 mora |

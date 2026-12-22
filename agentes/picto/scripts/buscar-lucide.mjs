@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Uva · busca en el catálogo de Lucide antes de diseñar un icono nuevo (estándar §4, etapa E1).
+// Picto · busca en el catálogo de Lucide antes de diseñar un icono nuevo (estándar §4, etapa E1).
 // Uso:
 //   node buscar-lucide.mjs <término> [término…]   → iconos que coinciden por nombre o etiqueta (etiquetas en inglés)
 //   node buscar-lucide.mjs --svg <nombre> [--stroke 1.5]   → SVG real del icono (para banco de prueba / propuesta)
-// Catálogo (primera ruta que exista): --catalog <dir> · $UVA_LUCIDE_DIR · node_modules/lucide-static del proyecto
-//   · caché ~/.cache/fruti-uva/lucide-static (si falta, se descarga con `npm pack lucide-static`).
+// Catálogo (primera ruta que exista): --catalog <dir> · $PICTO_LUCIDE_DIR · node_modules/lucide-static del proyecto
+//   · caché ~/.cache/fruti-picto/lucide-static (si falta, se descarga con `npm pack lucide-static`).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -18,9 +18,9 @@ const svgName = opt('--svg');
 const stroke = opt('--stroke');
 
 function catalogDir() {
-  const candidates = [catalogArg, process.env.UVA_LUCIDE_DIR, resolve('node_modules/lucide-static')].filter(Boolean);
+  const candidates = [catalogArg, process.env.PICTO_LUCIDE_DIR, resolve('node_modules/lucide-static')].filter(Boolean);
   for (const c of candidates) if (existsSync(join(c, 'tags.json'))) return c;
-  const cache = join(homedir(), '.cache', 'fruti-uva');
+  const cache = join(homedir(), '.cache', 'fruti-picto');
   const dir = join(cache, 'package');
   if (existsSync(join(dir, 'tags.json'))) return dir;
   mkdirSync(cache, { recursive: true });
@@ -43,8 +43,8 @@ if (svgName) {
   const file = join(dir, 'icons', `${svgName}.svg`);
   if (!existsSync(file)) { console.error(`No existe el icono "${svgName}" en lucide-static ${version}.`); process.exit(1); }
   let svg = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->\s*/g, '').replace(/\s+(width|height)="24"/g, '');
-  // Con --stroke, el grosor sigue además a --uva-stroke (misma variable que los iconos de Uva).
-  if (stroke) svg = svg.replace(/stroke-width="[^"]*"/, `stroke-width="${stroke}" style="stroke-width:var(--uva-stroke,${stroke})"`);
+  // Con --stroke, el grosor sigue además a --picto-stroke (misma variable que los iconos de Picto).
+  if (stroke) svg = svg.replace(/stroke-width="[^"]*"/, `stroke-width="${stroke}" style="stroke-width:var(--picto-stroke,${stroke})"`);
   svg = svg.replace('<svg', `<svg data-nombre="${svgName}" aria-hidden="true"`);
   console.log(svg.replace(/\n\s*/g, ' ').replace(/\s+>/g, '>').trim());
   process.exit(0);

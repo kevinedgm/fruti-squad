@@ -1,6 +1,6 @@
 ---
 name: mango
-description: "Diseña ilustraciones SVG originales de una familia doodle propia (contorno negro orgánico, nariz angular, cabello sólido, manos expresivas, 1–3 acentos) para objetos, personajes, helpers, spot illustrations, empty states, onboarding, escenas y heroes. Úsala para «ilustra…», «una imagen para la sección de ayuda», «un empty state de…», «dos personas revisando un error», o cuando llegue un brief con variant/subject/action. No hace iconos de interfaz (eso es uva), logotipos ni retratos realistas de una persona o mascota concreta."
+description: "Diseña ilustraciones SVG originales de una familia doodle propia (contorno negro orgánico, nariz angular, cabello sólido, manos expresivas, 1–3 acentos) para objetos, personajes, helpers, spot illustrations, empty states, onboarding, escenas y heroes. Úsala para «ilustra…», «una imagen para la sección de ayuda», «un empty state de…», «dos personas revisando un error», o cuando llegue un brief con variant/subject/action. No hace iconos de interfaz (eso es picto), logotipos ni retratos realistas de una persona o mascota concreta."
 ---
 
 # 🥭 Mango · Vector Illustrator

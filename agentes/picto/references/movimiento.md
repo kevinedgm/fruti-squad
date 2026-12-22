@@ -14,11 +14,11 @@ El movimiento existe para comunicar **estado o proceso** (cargando, sincronizand
 
 La categoría se decide por el **significado**, no por el disparador: un proceso real en curso es *progress* aunque solo se anime al entrar en el estado.
 
-Los tokens `fast`, `base` y `slow` (§29) rigen transiciones y feedback; el progreso usa `motion.loop`, cuya duración la norma deja variable. Para progreso, Uva usa ciclos de 1.6–2.4 s.
+Los tokens `fast`, `base` y `slow` (§29) rigen transiciones y feedback; el progreso usa `motion.loop`, cuya duración la norma deja variable. Para progreso, Picto usa ciclos de 1.6–2.4 s.
 
 Principios (§30): con propósito, breve, predecible, reversible, interrumpible, sin bloquear. Evitar rebote excesivo, zoom grande, sacudida continua, oscilación y varios movimientos simultáneos.
 
-**Qué cuenta como "varios movimientos simultáneos" (interpretación de Uva):** dos movimientos **distintos** a la vez (algo gira mientras otra cosa rebota). El **mismo** movimiento repetido en varias partículas escalonadas (varias burbujas que suben igual) es un solo movimiento. Un efecto encadenado (un flujo que recorre un camino y, al terminar, cae una gota) también cuenta como uno, porque no se superponen en el tiempo.
+**Qué cuenta como "varios movimientos simultáneos" (interpretación de Picto):** dos movimientos **distintos** a la vez (algo gira mientras otra cosa rebota). El **mismo** movimiento repetido en varias partículas escalonadas (varias burbujas que suben igual) es un solo movimiento. Un efecto encadenado (un flujo que recorre un camino y, al terminar, cae una gota) también cuenta como uno, porque no se superponen en el tiempo.
 
 ## Límites (WCAG, bloqueantes)
 
@@ -36,7 +36,7 @@ Un proceso real puede durar mucho más que 5 s. El icono **no** acompaña todo e
 2. **El movimiento se reproduce al entrar en el estado** (el lote pasa a "en proceso") y, si el producto lo necesita, al volver a mostrarlo (al abrir la vista, o al pasar el puntero o el foco por la fila). Para repetirlo, el componente vuelve a montar el icono o le cambia la clase.
 3. Si la interfaz necesita indicar actividad continua (un proceso que el usuario está esperando), eso es un indicador de progreso con control para pausar, y le corresponde al componente, no al icono.
 
-Uva lo indica en las recomendaciones de uso del handoff.
+Picto lo indica en las recomendaciones de uso del handoff.
 
 ## Dos tipos
 
@@ -47,40 +47,40 @@ Uva lo indica en las recomendaciones de uso del handoff.
 
 ## Patrones
 
-Convención: cada pieza animada lleva su propia clase con prefijo (`uva-x__pieza`) y cada regla usa una sola clase.
+Convención: cada pieza animada lleva su propia clase con prefijo (`picto-x__pieza`) y cada regla usa una sola clase.
 
 ### Rotación de una pieza
 ```css
-.uva-x__aspas{transform-box:fill-box;transform-origin:center;animation:uva-x-girar 2s linear 0s 2}
-@keyframes uva-x-girar{to{transform:rotate(360deg)}}
+.picto-x__aspas{transform-box:fill-box;transform-origin:center;animation:picto-x-girar 2s linear 0s 2}
+@keyframes picto-x-girar{to{transform:rotate(360deg)}}
 ```
 `transform-box: fill-box` hace que `center` sea el centro de la pieza, no del SVG.
 
 ### Trazo que se dibuja
 ```html
-<path class="uva-x__linea" pathLength="1" d="…"/>
+<path class="picto-x__linea" pathLength="1" d="…"/>
 ```
 ```css
-.uva-x__linea{stroke-dasharray:1;stroke-dashoffset:1;animation:uva-x-dibujar .6s cubic-bezier(.2,.6,.3,1) forwards}
-@keyframes uva-x-dibujar{to{stroke-dashoffset:0}}
+.picto-x__linea{stroke-dasharray:1;stroke-dashoffset:1;animation:picto-x-dibujar .6s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes picto-x-dibujar{to{stroke-dashoffset:0}}
 ```
 
 ### Flujo a lo largo de un camino
 Duplica el camino, dale un guion corto y desplázalo. `pathLength` hace que los números no dependan de la longitud real; el guion se oculta al terminar.
 ```html
-<path class="uva-x__flujo" pathLength="33" d="(mismo d que el camino)"/>
+<path class="picto-x__flujo" pathLength="33" d="(mismo d que el camino)"/>
 ```
 ```css
-.uva-x__flujo{opacity:0;stroke:var(--uva-accent,currentColor);stroke-dasharray:3 30;animation:uva-x-fluir 2.2s linear 0s 2}
-@keyframes uva-x-fluir{from{opacity:1;stroke-dashoffset:33}to{opacity:1;stroke-dashoffset:0}}
+.picto-x__flujo{opacity:0;stroke:var(--picto-accent,currentColor);stroke-dasharray:3 30;animation:picto-x-fluir 2.2s linear 0s 2}
+@keyframes picto-x-fluir{from{opacity:1;stroke-dashoffset:33}to{opacity:1;stroke-dashoffset:0}}
 ```
 
 ### Partículas que aparecen, se desplazan y se asientan
 ```css
-.uva-x__particula{opacity:0;animation:uva-x-subir 1.6s cubic-bezier(.2,.6,.3,1) 0s 2,uva-x-asentar .4s ease-out 3.2s forwards}
-.uva-x__particula:nth-of-type(2){animation:uva-x-subir 1.6s cubic-bezier(.2,.6,.3,1) .6s 2,uva-x-asentar .4s ease-out 3.8s forwards}
-@keyframes uva-x-subir{0%{transform:translateY(2px);opacity:0}30%{opacity:1}100%{transform:translateY(-3px);opacity:0}}
-@keyframes uva-x-asentar{to{opacity:1}}
+.picto-x__particula{opacity:0;animation:picto-x-subir 1.6s cubic-bezier(.2,.6,.3,1) 0s 2,picto-x-asentar .4s ease-out 3.2s forwards}
+.picto-x__particula:nth-of-type(2){animation:picto-x-subir 1.6s cubic-bezier(.2,.6,.3,1) .6s 2,picto-x-asentar .4s ease-out 3.8s forwards}
+@keyframes picto-x-subir{0%{transform:translateY(2px);opacity:0}30%{opacity:1}100%{transform:translateY(-3px);opacity:0}}
+@keyframes picto-x-asentar{to{opacity:1}}
 ```
 Dos animaciones encadenadas: la segunda empieza cuando termina la primera (retraso = retraso + duración × repeticiones) y con `forwards` deja la pieza visible. El escalonado va en el shorthand de cada regla para que `check-icon` calcule el total exacto.
 
@@ -104,8 +104,8 @@ Movimiento reducido **no** es la misma animación más lenta (prolonga la exposi
 
 ```css
 @media (prefers-reduced-motion:reduce){
-  .uva-x__particula,.uva-x__particula:nth-of-type(n){animation:none;opacity:1}  /* queda el fotograma que explica el estado */
-  .uva-x__flujo{animation:none;opacity:0}                                      /* lo que solo tiene sentido en movimiento, se oculta */
+  .picto-x__particula,.picto-x__particula:nth-of-type(n){animation:none;opacity:1}  /* queda el fotograma que explica el estado */
+  .picto-x__flujo{animation:none;opacity:0}                                      /* lo que solo tiene sentido en movimiento, se oculta */
 }
 ```
 `:nth-of-type(n)` iguala la especificidad de las reglas escalonadas. Comprueba en `banco.html#reducido` que el fotograma estático **sigue comunicando** el estado; es el mismo que queda al terminar la animación normal (`banco.html#final`).

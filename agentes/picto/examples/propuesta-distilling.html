@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Uva · propuesta</title>
+<title>Picto · propuesta distilling</title>
 <!--
-  Propuesta de Uva (fase E5). El usuario compara variantes y prueba la que quiera.
+  Propuesta de Picto (fase E5). El usuario compara variantes y prueba la que quiera.
   1. Rellena el JSON del script con id "meta". Los colores *Oscuro (opcionales) se usan con fondo oscuro:
      un mismo color rara vez cumple 3:1 sobre blanco y sobre negro a la vez.
-  2. Sustituye el comentario UVA:VARIANTES (dentro de main) por una plantilla de variante por opción:
+  2. Sustituye el comentario PICTO:VARIANTES (dentro de main) por una plantilla de variante por opción:
      elemento template con clase "variante" y atributos data-id, data-nombre y data-recomendada (opcional), que contiene:
-     - el <svg> (clases uva-icon uva-<id>-<variante>, para que las variantes no compartan estilos),
+     - el <svg> (clases picto-icon picto-<id>-<variante>, para que las variantes no compartan estilos),
      - <p class="hipotesis"> por qué podría funcionar,
      - <table class="evaluacion"> con la rúbrica de references/estandares.md (criterio · ✅/❌/➖ · evidencia).
   Cada icono se monta en su propio shadow root: los <style> internos no se pisan entre copias.
@@ -15,7 +15,6 @@
 <style>
   :root{--fondo:#fafaf9;--panel:#fff;--texto:#1a1a1a;--tenue:#6b6b6b;--linea:#e5e4e2;--marca:#7c5cd6}
   *{box-sizing:border-box}
-  [hidden]{display:none !important}
   body{margin:0;background:var(--fondo);color:var(--texto);font:14px/1.5 system-ui,sans-serif}
   main{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
   h1{font-size:20px;margin:0 0 4px}
@@ -29,9 +28,6 @@
   .elegir:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
   .tarjeta .cab{display:flex;gap:12px;align-items:center}
   .tarjeta .nom{font-weight:600}
-  .supuestos{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 16px}
-  .supuestos:empty{display:none}
-  .supuestos ul{margin:4px 0 0;padding-left:18px}
   .badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:#efeafd;color:#5b3fc0;margin-left:6px}
   .hipotesis{color:var(--tenue);margin:8px 0}
   table{border-collapse:collapse;width:100%;font-size:12px}
@@ -56,27 +52,96 @@
   .btn-icono.foco,.btn-icono:focus-visible{outline:2px solid #7c5cd6;outline-offset:2px}
   .btn-etiqueta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .vecino{fill:none;stroke:currentColor;stroke-width:var(--uva-stroke,1.5);stroke-linecap:round;stroke-linejoin:round;display:block}
+  .vecino{fill:none;stroke:currentColor;stroke-width:var(--picto-stroke,1.5);stroke-linecap:round;stroke-linejoin:round;display:block}
 </style></head><body>
 <main>
 <script type="application/json" id="meta">
 {
-  "concepto": "CONCEPTO",
-  "significado": "qué debe comunicar",
-  "etiqueta": "Etiqueta",
-  "colorTrazo": "#1a1a1a",
+  "concepto": "Alambique de cobre (distilling)",
+  "significado": "destilando (proceso en curso)",
+  "etiqueta": "Destilando",
+  "colorTrazo": "#c8743a",
   "colorAcento": "#b07400",
-  "colorTrazoOscuro": "#e8e8e8",
-  "colorAcentoOscuro": "#d99a3c",
-  "supuestos": []
+  "colorTrazoOscuro": "#c8743a",
+  "colorAcentoOscuro": "#d99a3c"
 }
 </script>
 
-<!-- UVA:VARIANTES -->
+<template class="variante" data-id="A" data-nombre="A · Contorno único, hombro en escalón" data-recomendada>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="picto-icon picto-distilling-a" aria-hidden="true">
+  <style>
+    .picto-distilling-a{stroke-width:var(--picto-stroke,1.5)}
+    .picto-distilling-a__acento{fill:var(--picto-accent,currentColor);stroke:none}
+    /* progress: 2 ciclos; el vapor recorre el cuello y cae la gota; la gota queda visible. Total 4.8 s (WCAG 2.2.2) */
+    .picto-distilling-a__vapor{opacity:0;stroke:var(--picto-accent,currentColor);stroke-dasharray:3 30;animation:picto-distilling-a-fluir 2.2s linear 0s 2}
+    .picto-distilling-a__gota{opacity:0;animation:picto-distilling-a-caer 2.2s cubic-bezier(.5,0,.9,.6) 0s 2,picto-distilling-a-asentar .4s ease-out 4.4s forwards}
+    @keyframes picto-distilling-a-fluir{from{opacity:1;stroke-dashoffset:33}to{opacity:1;stroke-dashoffset:0}}
+    @keyframes picto-distilling-a-caer{0%,60%{transform:translateY(0);opacity:0}68%{opacity:1}100%{transform:translateY(1.5px);opacity:0}}
+    @keyframes picto-distilling-a-asentar{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.picto-distilling-a__vapor{animation:none;opacity:0}.picto-distilling-a__gota{animation:none;opacity:1}}
+  </style>
+  <path d="M10.5 20v-5a2 2 0 0 1 2-2h1V8a2.5 2.5 0 0 1 5 0v5h.5a2 2 0 0 1 2 2v5q0 1.5-1.5 1.5h-7.5q-1.5 0-1.5-1.5z"/>
+  <path d="M16 5.5V4a1.5 1.5 0 0 0-1.5-1.5h-8A1.5 1.5 0 0 0 5 4v4"/>
+  <path class="picto-distilling-a__vapor" pathLength="33" d="M16 5.5V4a1.5 1.5 0 0 0-1.5-1.5h-8A1.5 1.5 0 0 0 5 4v4"/>
+  <path d="M5 8 7.5 9.5 2.5 12.8 7.5 16.1 2.5 19.4 5 20.5"/>
+  <circle class="picto-distilling-a__gota picto-distilling-a__acento" cx="5" cy="21.6" r=".8"/>
+</svg>
+<p class="hipotesis">El escalón entre olla y columna copia la foto y rompe la lectura de botella; 3 trazos y 2 vueltas de serpentín.</p>
+<table class="evaluacion"><tr><td>A1–A4 contrato</td><td>✅</td><td>check-icon sin bloqueantes</td></tr><tr><td>A6 separación ≥2</td><td>✅</td><td>serpentín y olla separados ~3 unidades</td></tr><tr><td>B1 reconocible a 24px</td><td>✅</td><td>olla + cuello + serpentín se distinguen</td></tr><tr><td>B4 confusiones</td><td>✅</td><td>no se lee como botella ni como surtidor</td></tr><tr><td>C1 contraste</td><td>✅</td><td>cobre ≥3:1 en claro (3.49) y oscuro (5.64)</td></tr><tr><td>C1 acento</td><td>✅</td><td>gotas y vapor en #b07400: 3.93 claro / 5.01 oscuro (el ámbar #d99a3c daba 2.43 y no cumplía)</td></tr><tr><td>C1b objetivo 4.5:1</td><td>⚠️</td><td>en fondo claro queda en 3.49: usar un cobre más oscuro si el icono va solo</td></tr><tr><td>D1 ≤5 s</td><td>✅</td><td>2 ciclos, 4.8 s; termina con la gota visible</td></tr></table>
+</template>
+<template class="variante" data-id="B" data-nombre="B · Contorno único, hombro curvo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="picto-icon picto-distilling-b" aria-hidden="true">
+  <style>
+    .picto-distilling-b{stroke-width:var(--picto-stroke,1.5)}
+    .picto-distilling-b__acento{fill:var(--picto-accent,currentColor);stroke:none}
+    /* progress: 2 ciclos; el vapor recorre el cuello y cae la gota; la gota queda visible. Total 4.8 s (WCAG 2.2.2) */
+    .picto-distilling-b__vapor{opacity:0;stroke:var(--picto-accent,currentColor);stroke-dasharray:3 30;animation:picto-distilling-b-fluir 2.2s linear 0s 2}
+    .picto-distilling-b__gota{opacity:0;animation:picto-distilling-b-caer 2.2s cubic-bezier(.5,0,.9,.6) 0s 2,picto-distilling-b-asentar .4s ease-out 4.4s forwards}
+    @keyframes picto-distilling-b-fluir{from{opacity:1;stroke-dashoffset:33}to{opacity:1;stroke-dashoffset:0}}
+    @keyframes picto-distilling-b-caer{0%,60%{transform:translateY(0);opacity:0}68%{opacity:1}100%{transform:translateY(1.5px);opacity:0}}
+    @keyframes picto-distilling-b-asentar{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.picto-distilling-b__vapor{animation:none;opacity:0}.picto-distilling-b__gota{animation:none;opacity:1}}
+  </style>
+  <path d="M11 20v-4q0-3 2.5-3.5V8a2.5 2.5 0 0 1 5 0v4.5Q21 13 21 16v4q0 1.5-1.5 1.5h-7Q11 21.5 11 20z"/>
+  <path d="M16 5.5V4a1.5 1.5 0 0 0-1.5-1.5h-8A1.5 1.5 0 0 0 5 4v4"/>
+  <path class="picto-distilling-b__vapor" pathLength="33" d="M16 5.5V4a1.5 1.5 0 0 0-1.5-1.5h-8A1.5 1.5 0 0 0 5 4v4"/>
+  <path d="M5 8 7.5 9.5 2.5 12.8 7.5 16.1 2.5 19.4 5 20.5"/>
+  <circle class="picto-distilling-b__gota picto-distilling-b__acento" cx="5" cy="21.6" r=".8"/>
+</svg>
+<p class="hipotesis">Misma estructura con transición suave entre olla y columna.</p>
+<table class="evaluacion"><tr><td>A1–A4 contrato</td><td>✅</td><td>check-icon sin bloqueantes</td></tr><tr><td>B1 reconocible a 24px</td><td>✅</td><td>se lee limpio</td></tr><tr><td>B4 confusiones</td><td>❌</td><td>el contorno suave se lee como botella (R5); riesgo alto en dominio mezcal</td></tr><tr><td>D1 ≤5 s</td><td>✅</td><td>4.8 s</td></tr></table>
+</template>
+<template class="variante" data-id="C" data-nombre="C · Olla y columna separadas, 3 vueltas">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="picto-icon picto-distilling-c" aria-hidden="true">
+  <style>
+    .picto-distilling-c{stroke-width:var(--picto-stroke,1.5)}
+    .picto-distilling-c__acento{fill:var(--picto-accent,currentColor);stroke:none}
+    /* progress: 2 ciclos; el vapor recorre el cuello y cae la gota; la gota queda visible. Total 4.8 s (WCAG 2.2.2) */
+    .picto-distilling-c__vapor{opacity:0;stroke:var(--picto-accent,currentColor);stroke-dasharray:3 30;animation:picto-distilling-c-fluir 2.2s linear 0s 2}
+    .picto-distilling-c__gota{opacity:0;animation:picto-distilling-c-caer 2.2s cubic-bezier(.5,0,.9,.6) 0s 2,picto-distilling-c-asentar .4s ease-out 4.4s forwards}
+    @keyframes picto-distilling-c-fluir{from{opacity:1;stroke-dashoffset:33}to{opacity:1;stroke-dashoffset:0}}
+    @keyframes picto-distilling-c-caer{0%,60%{transform:translateY(0);opacity:0}68%{opacity:1}100%{transform:translateY(1.5px);opacity:0}}
+    @keyframes picto-distilling-c-asentar{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.picto-distilling-c__vapor{animation:none;opacity:0}.picto-distilling-c__gota{animation:none;opacity:1}}
+  </style>
+  <path d="M10 20v-4.5Q10 12 15.5 12T21 15.5V20q0 1.5-1.5 1.5h-8Q10 21.5 10 20z"/>
+  <path d="M13.5 12V7.5a2 2 0 0 1 4 0V12"/>
+  <path d="M15.5 5.5V4A1.5 1.5 0 0 0 14 2.5H7A1.5 1.5 0 0 0 5.5 4v4.5"/>
+  <path class="picto-distilling-c__vapor" pathLength="33" d="M15.5 5.5V4A1.5 1.5 0 0 0 14 2.5H7A1.5 1.5 0 0 0 5.5 4v4.5"/>
+  <path d="M5.5 8.5 8 10 3 12.2 8 14.4 3 16.6 8 18.8 5.5 20"/>
+  <circle class="picto-distilling-c__gota picto-distilling-c__acento" cx="5.5" cy="21.4" r=".8"/>
+</svg>
+<p class="hipotesis">Más fiel al detalle: dos piezas y serpentín de 3 vueltas.</p>
+<table class="evaluacion"><tr><td>A1–A4 contrato</td><td>✅</td><td>check-icon sin bloqueantes</td></tr><tr><td>A6 separación ≥2</td><td>❌</td><td>a 22px el serpentín de 3 vueltas empasta (R7)</td></tr><tr><td>B1 reconocible a 24px</td><td>➖</td><td>se reconoce a 44px; apretado a 22px</td></tr><tr><td>B6 coherencia de familia</td><td>❌</td><td>4 trazos + 3 vueltas: más denso que sus vecinos</td></tr></table>
+</template>
+<template class="variante" data-id="L" data-nombre="L · Lucide existente: barrel">
+<svg data-nombre="barrel" aria-hidden="true" class="lucide lucide-barrel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="stroke-width:var(--picto-stroke,1.5)" stroke-linecap="round" stroke-linejoin="round"> <path d="M10 3a41 41 0 000 18" /> <path d="M14 3a41 41 0 010 18" /> <path d="M16.997 21a2 2 0 001.68-.92 15.25 15.25 0 000-16.16 2 2 0 00-1.68-.92h-10a2 2 0 00-1.681.92 15.25 15.25 0 000 16.16 2 2 0 001.681.92z" /> <path d="M3.54 16h16.914" /> <path d="M3.54 8h16.914" /> </svg>
+<p class="hipotesis">Resultado de la búsqueda en Lucide (§4): es el único icono con la etiqueta «distillery». Usarlo evitaría un icono propio (§2.2).</p>
+<table class="evaluacion"><tr><td>S2 búsqueda en Lucide</td><td>✅</td><td>«distill, still, distillery, copper» → solo barrel</td></tr><tr><td>B1 reconocible</td><td>✅</td><td>se reconoce como barril</td></tr><tr><td>B2 interpretable</td><td>❌</td><td>un barril dice «añejamiento / almacén», no «destilando»</td></tr><tr><td>S3 consistencia</td><td>❌</td><td>conviene reservarlo para «barrica / añejamiento»</td></tr></table>
+</template>
 
 <h1 id="titulo"></h1>
 <p class="sub" id="subtitulo"></p>
-<div class="supuestos" id="supuestos"></div>
 
 <h2>Variantes evaluadas</h2>
 <div class="variantes" id="variantes"></div>
@@ -94,9 +159,8 @@
     <label>Color <input type="color" id="col"></label>
     <label>Acento <input type="color" id="acc"></label>
     <label>Fondo oscuro <input type="checkbox" id="osc"></label>
-    <label id="redLabel">Simular movimiento reducido <input type="checkbox" id="red"></label>
+    <label>Simular movimiento reducido <input type="checkbox" id="red"></label>
     <button class="accion" id="play" type="button">▶ Reproducir animación</button>
-    <div class="medida" id="sinMovimiento" hidden>Esta variante es estática: no tiene animación.</div>
     <div class="medida" id="contraste"></div>
     <div class="medida" id="contrasteAcento"></div>
     <div class="medida" id="margen"></div>
@@ -116,12 +180,6 @@
   const $ = id => document.getElementById(id);
   $('titulo').textContent = `Icono: ${meta.concepto}`;
   $('subtitulo').textContent = `Debe comunicar: ${meta.significado}`;
-  // Supuestos de E1 que el usuario debe confirmar (p. ej. el significado, si no lo dijo).
-  if (meta.supuestos && meta.supuestos.length) {
-    const ul = document.createElement('ul');
-    meta.supuestos.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
-    $('supuestos').append(Object.assign(document.createElement('strong'), {textContent: 'Supuestos que conviene confirmar:'}), ul);
-  }
   const colores = oscuro => oscuro
     ? [meta.colorTrazoOscuro || meta.colorTrazo || '#e8e8e8', meta.colorAcentoOscuro || meta.colorAcento || meta.colorTrazoOscuro || '#e8e8e8']
     : [meta.colorTrazo || '#1a1a1a', meta.colorAcento || meta.colorTrazo || '#1a1a1a'];
@@ -187,7 +245,7 @@
     return m;
   }
   function margenMinimo(svgText, grosor) {
-    medidor.style.setProperty('--uva-stroke', grosor);
+    medidor.style.setProperty('--picto-stroke', grosor);
     const estatico = margenEn(montar(medidor, svgText, 96, true));
     const svg = montar(medidor, svgText, 96, false);
     const anims = svg.getAnimations ? svg.getAnimations({subtree: true}) : [];
@@ -201,15 +259,13 @@
 
   function pintar() {
     vars.forEach(v => { v.boton.setAttribute('aria-pressed', v === actual); v.tarjeta.classList.toggle('activa', v === actual); });
-    const anima = /@keyframes/.test(actual.svg);
-    $('play').hidden = !anima; $('redLabel').hidden = !anima; $('sinMovimiento').hidden = anima;
     const px = +$('tam').value, g = $('gro').value, oscuro = $('osc').checked, red = $('red').checked;
     if (oscuro !== pintar.oscuro) { [$('col').value, $('acc').value] = colores(oscuro); pintar.oscuro = oscuro; }
     $('tamV').textContent = px; $('groV').textContent = g;
     const esc = $('escena');
     esc.className = 'escena ' + (oscuro ? 'oscuro' : 'claro');
-    esc.style.setProperty('--uva-stroke', g);
-    esc.style.setProperty('--uva-accent', $('acc').value);
+    esc.style.setProperty('--picto-stroke', g);
+    esc.style.setProperty('--picto-accent', $('acc').value);
     const color = $('col').value;
     const grande = $('grande'); grande.style.color = color;
     const svg = montar(grande, actual.svg, px, red);
@@ -239,7 +295,7 @@
     const linea = (txt, cr) => { const n = nivel(cr); return `${txt}: <b class="${n[0]}">${cr.toFixed(2)}:1</b> ${n[1]} ${n[2]}`; };
     $('contraste').innerHTML = linea('Contraste del trazo', contraste(color, fondo));
     // El acento cuenta si la variante lo usa: a menudo es la pieza que lleva el significado (burbujas, gotas, flujo).
-    $('contrasteAcento').innerHTML = actual.svg.includes('--uva-accent') ? linea('Contraste del acento', contraste($('acc').value, fondo)) : 'Esta variante no usa acento (C1 se evalúa solo con el trazo).';
+    $('contrasteAcento').innerHTML = actual.svg.includes('--picto-accent') ? linea('Contraste del acento', contraste($('acc').value, fondo)) : 'Esta variante no usa acento.';
     requestAnimationFrame(() => {
       const m = margenMinimo(actual.svg, g);
       const f = v => `<b class="${v >= 1 ? 'ok' : 'mal'}">${v.toFixed(2)}</b> ${v >= 1 ? '✅' : '❌'}`;

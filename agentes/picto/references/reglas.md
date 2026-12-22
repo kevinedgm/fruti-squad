@@ -1,4 +1,4 @@
-# Reglas de Uva (R1–R7) y trampas técnicas
+# Reglas de Picto (R1–R7) y trampas técnicas
 
 Principios de dibujo y evaluación. Cada uno se formula como **regla → mecanismo → cómo comprobarlo**, con ejemplos genéricos. Los casos concretos de los que salieron están en `examples/casos.md` (no se cargan durante un encargo: describen soluciones de otros iconos y sesgarían el diseño).
 
@@ -44,8 +44,8 @@ Principios de dibujo y evaluación. Cada uno se formula como **regla → mecanis
 
 ## Trampas técnicas
 
-- **Selectores con descendencia:** reglas como `.contenedor .pieza{…}` no alcanzan el contenido clonado por `<use>` ni sobreviven a ciertos empaquetados. Cada pieza estilada lleva su propia clase con prefijo (`uva-<id>__pieza`) y cada regla usa **una sola clase**; los valores externos llegan por variables CSS (`--uva-accent`, `--uva-stroke`) y `currentColor`, que sí se heredan.
-- **Especificidad en el bloque reducido:** si una pieza tiene reglas escalonadas con `:nth-of-type(…)`, el bloque `prefers-reduced-motion` debe igualar esa especificidad (`.uva-<id>__p,.uva-<id>__p:nth-of-type(n)`).
+- **Selectores con descendencia:** reglas como `.contenedor .pieza{…}` no alcanzan el contenido clonado por `<use>` ni sobreviven a ciertos empaquetados. Cada pieza estilada lleva su propia clase con prefijo (`picto-<id>__pieza`) y cada regla usa **una sola clase**; los valores externos llegan por variables CSS (`--picto-accent`, `--picto-stroke`) y `currentColor`, que sí se heredan.
+- **Especificidad en el bloque reducido:** si una pieza tiene reglas escalonadas con `:nth-of-type(…)`, el bloque `prefers-reduced-motion` debe igualar esa especificidad (`.picto-<id>__p,.picto-<id>__p:nth-of-type(n)`).
 - **Rellenos y grosor:** al bajar el trazo, los puntos rellenos se vuelven pesados; escala su radio con el grosor.
 - **Pares alineados se leen como ojos:** dos círculos a la misma altura dentro o sobre una forma redondeada forman una cara. Desalinéalos en diagonal o cambia sus tamaños.
 - **Curvas repetidas apretadas:** espirales o vueltas curvas a 24px se enredan; un zigzag con uniones redondeadas suele leerse mejor.

@@ -1,4 +1,4 @@
-# Norma de Uva · movimiento
+# Norma de Picto · movimiento
 
 > Parte de la *Guía y estándar de iconografía accesible* v1.0 (secciones §27–34). Índice y notas: `README.md` de esta carpeta. Se carga en E4 (y `references/movimiento.md` da los patrones CSS).
 

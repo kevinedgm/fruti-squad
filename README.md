@@ -35,7 +35,7 @@ El Squad resuelve internamente quién debe actuar, qué contexto necesita y qué
 | 2 | 🟢 Lima | Gobernanza: clasificación, reutilización, contratos, registry y lifecycle |
 | 3 | 🥥 Coco | Construcción: F3, implementación y auditoría canónica |
 | 4 | 🫐 Mora | Documentación: publica únicamente lo implementado y verificado |
-| — | 🍇 Uva (opcional) | Iconos SVG a medida desde una foto o descripción, con movimiento CSS opcional |
+| — | 🔣 Picto (opcional) | Iconos SVG a medida desde una foto o descripción, con movimiento CSS opcional |
 | — | 🥭 Mango (opcional) | Ilustraciones SVG de una familia doodle propia: escenas, personajes, helpers, empty states, heroes |
 
 Regla principal:
@@ -46,7 +46,7 @@ Kiwi estructura → Lima gobierna → Coco construye/verifica → Mora documenta
 
 No hay dos auditores ni dos propietarios del lifecycle.
 
-Uva y Mango no forman parte de la cadena: son miembros laterales que entregan iconos e ilustraciones auditados a Coco.
+Picto y Mango no forman parte de la cadena: son miembros laterales que entregan iconos e ilustraciones auditados a Coco.
 
 ---
 
@@ -94,12 +94,12 @@ Con `--target claude` el instalador deja:
 
 Después basta con pedir en lenguaje natural ("rediseña este formulario") o invocar `kiwi`, `lima`, `coco` o `mora-docs`.
 
-### Uva y Mango (opcionales)
+### Picto y Mango (opcionales)
 
-Uva y Mango no se instalan por defecto. `--only` reemplaza la lista por defecto, así que nombra a todo el Squad:
+Picto y Mango no se instalan por defecto. `--only` reemplaza la lista por defecto, así que nombra a todo el Squad:
 
 ```bash
-npx github:kevinedgm/fruti-squad install --target claude --only kiwi,lima,coco,mora,uva,mango
+npx github:kevinedgm/fruti-squad install --target claude --only kiwi,lima,coco,mora,picto,mango
 ```
 
 Luego: "hazme un icono de esta tina de fermentación" (con la foto adjunta), "anima este icono" o "hazme una ilustración de una persona dando información para la sección de ayuda".
@@ -330,7 +330,7 @@ La capa runtime se organiza así:
 │   ├── lima.yaml
 │   ├── coco.yaml
 │   ├── mora.yaml
-│   ├── uva.yaml
+│   ├── picto.yaml
 │   └── mango.yaml
 ├── state/
 │   └── current.json
@@ -414,7 +414,7 @@ Parte de registry + compliance report + código/API real + diff afectado.
 
 Documenta el delta implementado y verificado. No reconstruye todo el historial de diseño para escribir una ficha.
 
-## 🍇 Uva
+## 🔣 Picto
 
 Parte de una foto o descripción y del estilo de iconos del proyecto (tokens `icon.*`, la librería del perfil o su estilo base: 24×24, trazo 1.5, terminaciones redondeadas, `currentColor`).
 
@@ -422,12 +422,12 @@ Trabaja por etapas:
 
 1. **Entender** qué representa y qué debe significar (concepto, uso, rasgos distintivos, confusiones del dominio).
 2. **Prototipar** varias variantes que difieren en una decisión de fondo. Redibuja con primitivas; nunca vectoriza la foto.
-3. **Evaluar** con un script (`agentes/uva/scripts/check-icon.mjs`), un banco renderizado y una rúbrica basada en Lucide, Material, Carbon, Apple HIG, NN/g y WCAG.
+3. **Evaluar** con un script (`agentes/picto/scripts/check-icon.mjs`), un banco renderizado y una rúbrica basada en Lucide, Material, Carbon, Apple HIG, NN/g y WCAG.
 4. **Animar** si el significado es un estado o proceso: ≤5 s, termina en un fotograma con significado y respeta el movimiento reducido.
 5. **Proponer**: una página donde comparas las variantes evaluadas y pruebas la recomendada (tamaño, grosor, color, fondo, animación, contraste).
 6. **Entregar** la elegida.
 
-Reglas, estándares y patrones: `agentes/uva/references/`. Ejemplo de propuesta: `agentes/uva/examples/propuesta-distilling.html`.
+Reglas, estándares y patrones: `agentes/picto/references/`. Ejemplo de propuesta: `agentes/picto/examples/propuesta-distilling.html`.
 
 ## 🥭 Mango
 

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>Uva · banco de prueba</title>
+<html lang="es"><head><meta charset="utf-8"><title>Picto · banco de prueba</title>
 <!--
-  Banco de prueba de Uva (etapa E3). Compara todas las variantes a la vez.
-  1. Sustituye el comentario UVA:ICONOS por los SVG de las variantes (uno por variante; data-nombre="A · …").
-  2. Sustituye el comentario UVA:CONFUSIONES por 2–4 confusiones del dominio (data-nombre). Para iconos reales de Lucide:
+  Banco de prueba de Picto (etapa E3). Compara todas las variantes a la vez.
+  1. Sustituye el comentario PICTO:ICONOS por los SVG de las variantes (uno por variante; data-nombre="A · …").
+  2. Sustituye el comentario PICTO:CONFUSIONES por 2–4 confusiones del dominio (data-nombre). Para iconos reales de Lucide:
        node scripts/buscar-lucide.mjs --svg <nombre> --stroke <grosor de la familia>
   3. Renderiza y mira cada captura (Chromium headless; añade #final, #medio o #reducido a la URL):
        chromium --headless --no-sandbox --hide-scrollbars --force-device-scale-factor=2 \
@@ -26,18 +26,18 @@
   .celda{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--tenue)}
   .oscuro{background:var(--oscuro);padding:10px 16px;border-radius:10px}
   .oscuro .nombre{color:#9a9a9a}
-  .vecino{display:block;fill:none;stroke:currentColor;stroke-width:var(--uva-stroke,1.5);stroke-linecap:round;stroke-linejoin:round}
+  .vecino{display:block;fill:none;stroke:currentColor;stroke-width:var(--picto-stroke,1.5);stroke-linecap:round;stroke-linejoin:round}
   svg{display:block}
   .celda > svg,.fila > svg{color:var(--texto)}
   .oscuro .fila > svg{color:inherit}
 </style></head><body>
 
 <template id="iconos">
-  <!-- UVA:ICONOS -->
+  <!-- PICTO:ICONOS -->
 </template>
 
 <template id="confusiones">
-  <!-- UVA:CONFUSIONES -->
+  <!-- PICTO:CONFUSIONES -->
 </template>
 
 <p class="modo" id="modo"></p>
@@ -54,7 +54,7 @@
 <h2>Contexto oscuro con color por estado (22 y 44px)</h2>
 <div class="oscuro" id="oscuro"></div>
 
-<h2>Grosor del trazo (--uva-stroke 2 · 1.5 · 1.25 · 1) a 48 y 24px</h2>
+<h2>Grosor del trazo (--picto-stroke 2 · 1.5 · 1.25 · 1) a 48 y 24px</h2>
 <div id="grosores"></div>
 
 <script>
@@ -106,7 +106,7 @@
   }
 
   if (!iconos.length) {
-    document.body.insertAdjacentHTML('afterbegin', '<p style="color:#b4541a">Faltan los SVG: sustituye el comentario UVA:ICONOS.</p>');
+    document.body.insertAdjacentHTML('afterbegin', '<p style="color:#b4541a">Faltan los SVG: sustituye el comentario PICTO:ICONOS.</p>');
   } else {
     for (const px of [24, 20]) {
       fila('comparacion', `${px}px`, [
@@ -124,7 +124,7 @@
       ]);
       fila('grosores', nombre(s, i), [2, 1.5, 1.25, 1].map(g => {
         const d = document.createElement('div'); d.className = 'celda';
-        d.append(tam(s, 48, null, {'--uva-stroke': g}), tam(s, 24, null, {'--uva-stroke': g}), g);
+        d.append(tam(s, 48, null, {'--picto-stroke': g}), tam(s, 24, null, {'--picto-stroke': g}), g);
         return d;
       }));
     });

@@ -1,12 +1,12 @@
 # Guía y estándar de iconografía accesible
 
-> **Norma de Uva.** Este documento es la fuente normativa de Uva para iconografía; `../estandares.md` es la rúbrica operativa que lo aplica. Si discrepan, gana este documento, salvo las decisiones del usuario registradas en `.fruti/runtime/uva.yaml` (`decisions`).
+> **Norma de Picto.** Este documento es la fuente normativa de Picto para iconografía; `../estandares.md` es la rúbrica operativa que lo aplica. Si discrepan, gana este documento, salvo las decisiones del usuario registradas en `.fruti/runtime/picto.yaml` (`decisions`).
 >
-> **Alcance en el squad:** solo Uva lo adopta. Las secciones de implementación (botones, teclado, foco, tooltips, toggles, disclosure) Uva las aplica a sus **recomendaciones de uso** en la propuesta y el handoff; no implementa componentes.
+> **Alcance en el squad:** solo Picto lo adopta. Las secciones de implementación (botones, teclado, foco, tooltips, toggles, disclosure) Picto las aplica a sus **recomendaciones de uso** en la propuesta y el handoff; no implementa componentes.
 >
 > **Texto incompleto:** se recibió hasta la sección 34, interrumpida. Las secciones posteriores, si existen, están pendientes.
 >
-> **Observación (sin modificar el texto):** el ejemplo de §2.1 usa `category: destructive-action`, que no aparece en la taxonomía de §3. Uva lo trata como `action`; pendiente de aclarar por el autor de la norma.
+> **Observación (sin modificar el texto):** el ejemplo de §2.1 usa `category: destructive-action`, que no aparece en la taxonomía de §3. Picto lo trata como `action`; pendiente de aclarar por el autor de la norma.
 
 Estándar de diseño, semántica, interacción, movimiento, accesibilidad y gobierno de iconografía para Design Systems.
 

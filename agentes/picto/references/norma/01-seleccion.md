@@ -1,4 +1,4 @@
-# Norma de Uva · selección, semántica y lenguaje visual
+# Norma de Picto · selección, semántica y lenguaje visual
 
 > Parte de la *Guía y estándar de iconografía accesible* v1.0 (secciones §2–10). Índice y notas: `README.md` de esta carpeta. Se carga en E1 y E2.
 
