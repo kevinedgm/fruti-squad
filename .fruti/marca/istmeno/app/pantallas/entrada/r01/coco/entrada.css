@@ -1,24 +1,6 @@
 /* ISTMEÑO · Entrada. Solo composición; colores, letra, medida y movimiento salen de istmeno-tokens.css */
-*{box-sizing:border-box}
-html{background:var(--ist-s-superficie);-webkit-text-size-adjust:100%}
-body{margin:0;font:var(--ist-letra-texto);color:var(--ist-t-texto)}
-[hidden]{display:none!important}
-.entrada{min-height:100vh;min-height:100svh;display:grid;grid-template:minmax(150px,1fr) auto/minmax(0,1fr)}
-
-/* marca: la pantalla repite la Jícara. Disco arriba, hoja blanca como cuenco, la misma onda entre los dos */
-.marca{position:relative;overflow:hidden;background:var(--ist-s-marca);container-type:size}
-.nombre{position:absolute;z-index:1;left:var(--ist-esp-5);top:calc(var(--ist-esp-5) + env(safe-area-inset-top));height:28px;color:var(--ist-t-sobre-marca)}
-.nombre svg{display:block;height:100%;width:auto}
-.franja{display:none}
-.jicara{position:absolute;--d:min(68cqw,calc((100cqh - 64px)*1.2),340px);width:var(--d);height:calc(var(--d)*5/6);left:calc(50% - var(--d)/2);bottom:-1px;overflow:visible}
-.disco{fill:var(--ist-a-marca)}
-.hoja{fill:var(--ist-s-superficie);stroke:var(--ist-s-marca);stroke-width:5.2;paint-order:stroke}
-.disco{animation:subir var(--ist-mov-entrada) var(--ist-mov-curva) both}
-.hoja{animation:mecer var(--ist-mov-entrada) ease-out both}
 .entrada[data-estado=enviando] .hoja{animation:fluir 2.4s linear infinite}
 .entrada[data-estado=listo] .disco{animation:none;transform:translateY(-7px);transition:transform var(--ist-mov-medio) var(--ist-mov-curva)}
-@keyframes subir{0%{transform:translateY(46px)}55%{transform:translateY(-3px)}80%{transform:translateY(1px)}100%{transform:none}}
-@keyframes mecer{0%{transform:translateX(-22px)}45%{transform:translateX(-14px) translateY(1px)}72%{transform:translateX(3px)}100%{transform:none}}
 @keyframes fluir{to{transform:translateX(-60px)}}
 
 /* formulario */
@@ -45,20 +27,13 @@ h1:focus{outline:0}
 .aviso[data-tono=aviso] .i{color:var(--ist-aviso-icono)}.aviso[data-tono=aviso] b{color:var(--ist-aviso)}
 
 /* teclado abierto o pantalla muy baja: la marca se reduce a una franja */
-.teclado .entrada{min-height:0;grid-template-rows:56px auto}
-.teclado :is(.jicara,.nombre){display:none}
-.teclado .franja{display:grid;place-items:center;height:100%}
 .teclado .panel{padding-block:var(--ist-esp-4)}
-.franja svg{display:block;height:24px;width:auto}
 .teclado .forma{gap:var(--ist-esp-3)}
 
 /* mediano */
-@media (min-width:600px){.panel{padding-block:var(--ist-esp-4) 12vh}.nombre{left:var(--ist-esp-6);top:var(--ist-esp-6)}}
+@media (min-width:600px){.panel{padding-block:var(--ist-esp-4) 12vh}}
 /* amplio: la onda gira y separa marca y formulario de lado a lado */
 @media (min-width:1024px){
-.entrada{grid-template:100svh/minmax(0,1.15fr) minmax(0,1fr)}
-.jicara{--d:min(58cqw,62cqh,520px);left:auto;right:calc(var(--d)*-1/12 - 1px);top:calc(50% - var(--d)*5/12);bottom:auto;transform:rotate(-90deg)}
-.panel{align-items:center;overflow:auto;padding-block:var(--ist-esp-6)}
-.teclado .entrada{min-height:100svh}}
+.panel{align-items:center;overflow:auto;padding-block:var(--ist-esp-6)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (forced-colors:active){.boton,.caja{border:1.5px solid ButtonText}.disco{fill:CanvasText}}

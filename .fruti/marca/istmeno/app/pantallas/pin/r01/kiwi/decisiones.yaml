@@ -1,0 +1,47 @@
+artefacto: pin
+ronda: r01
+agente: kiwi
+fidelidad: F2
+brief:
+  enunciado: "Quien trabaja en la destilería necesita abrir la app muchas veces al día, con una mano y a veces mojada, sin escribir la contraseña cada vez."
+  pregunta_de_diseno: "¿Se abre en cuatro toques, y quien se equivoca o lo olvida siempre tiene salida?"
+  verbo: abrir
+  resultado_verificable: "Se abre Producción"
+  dominante: "el teclado; después, cuántos números van"
+hechos:
+  - "El usuario pidió la pantalla de PIN"
+  - "Cada quien usa su propio celular (usuario)"
+  - "Celular primero, solo tema claro (usuario)"
+supuestos:
+  - "La primera vez se entra con correo y contraseña; el PIN abre después la app en ese celular"
+  - "El PIN vale solo en ese celular"
+incognitas:
+  - {id: P1, pregunta: "¿Cuándo se vuelve a pedir?", propuesta: "al abrir la app y tras 5 minutos sin usarla", cambia: "cuántas veces al día se ve"}
+  - {id: P2, pregunta: "¿Se comprueba en el teléfono o en el servidor?", propuesta: "en el teléfono, para abrir sin señal", cambia: "si es en el servidor, falta el estado sin señal"}
+  - {id: P3, pregunta: "¿Se agrega huella o rostro?", cambia: "ocupa el hueco a la izquierda del 0"}
+  - {id: P4, pregunta: "¿El PIN es obligatorio?", propuesta: "no; existe «Ahora no»", cambia: "quita esa salida"}
+riesgo: {abrir: reversible, fallar_5_veces: "reversible con la contraseña", crear: reversible}
+decisiones:
+  - {id: D1, choice: "4 números y 5 intentos", source: inference, because: "cuatro toques son rápidos; el límite de intentos compensa que haya solo 10 000 combinaciones", alternatives_rejected: ["6 números: más seguro, 50 % más toques; cambiar un solo valor en el código"], status: proposed}
+  - {id: D2, choice: "sin botón Entrar: se comprueba al cuarto número", source: inference, because: "el largo es conocido; el botón sería un toque de más", status: proposed}
+  - {id: D3, choice: "teclado propio, en orden fijo", source: product-context, because: "teclas grandes para mano mojada; el orden revuelto obliga a buscar", status: proposed}
+  - {id: D4, choice: "instrucción y error ocupan el mismo lugar", source: inference, because: "el teclado no se mueve entre un intento y otro", status: proposed}
+  - {id: D5, choice: "al quinto fallo el teclado se cambia por «Usar mi contraseña»", source: inference, because: "dejar teclas que no sirven confunde", status: proposed}
+  - {id: D6, choice: "también se escribe con teclado físico y se puede pegar; siempre queda la contraseña", source: rule, because: "WCAG 3.3.8: recordar un código no puede ser el único camino", status: proposed}
+  - {id: D7, choice: "crear pide escribirlo dos veces y rechaza repetidos y seguidos", source: inference, because: "nadie ve lo que teclea; 1234 y 0000 se adivinan primero", status: proposed}
+geometria:
+  marco_referencia: "390×844; mínimo 320×568"
+  tecla: {alto: "7.6 % del alto, entre 48 y 68", ancho: "un tercio de 320 menos separación", separacion: 8}
+  bloque_compact: "título 34 + mensaje 40 + casillas 20 + teclado ~280 + enlaces 44 + separaciones"
+  marca_compact: "lo que sobra; mínimo 80"
+piezas:
+  - {id: marca, disposicion: reuse, nota: "compartida con Entrada"}
+  - {id: casillas_pin, dominante: "cuántos van", estados: [vacia, llena, error], disposicion: new}
+  - {id: teclado_numerico, dominante: numero, estados: [reposo, presionada, foco, ocupado], disposicion: new}
+  - {id: mensaje, estados: [instruccion, error], desborde: "dos líneas reservadas", disposicion: local}
+matriz:
+  - {elemento: marca, compact: "arriba, lo que sobra", bajo: "franja de 56", expanded: "mitad izquierda"}
+  - {elemento: contenido, compact: "abajo, centrado", bajo: "dos columnas: texto y teclado", expanded: "mitad derecha, centrado"}
+estados: [reposo, escribiendo, incorrecto, bloqueado, crear, facil, confirmar, no_coincide, abriendo, contenido_largo, letra_200]
+cambios: ['cabecera con el logo completo, símbolo y nombre (usuario)']
+siguiente: lima

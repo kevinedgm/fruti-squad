@@ -1,0 +1,20 @@
+artefacto: pin
+ronda: r01
+agente: lima
+tipo: template
+veredicto_f2: aprobado
+clasificacion:
+  - {pieza: marca, disposicion: extend, donde: app/componentes/marca, motivo: "segunda pantalla que la usa; se extrajo de Entrada sin cambio visual. El disco acepta un nivel"}
+  - {pieza: Boton y Enlace, disposicion: reuse, donde: app/componentes/base.css}
+  - {pieza: Cargador, disposicion: reuse, donde: app/componentes/cargador, nota: "fondo opaco, enjambre completo"}
+  - {pieza: TecladoNumerico, disposicion: new, motivo: "candidato a compartirse con las mediciones de Producción", api: {emits: [numero, borrar], props: [ocupado]}}
+  - {pieza: CasillasPin, disposicion: local, api: {props: [largo, llenas, error]}}
+tokens: {reutiliza: final/istmeno-tokens.css, agregados: [], medida_y_movimiento: "propuestos en entrada r01, siguen por aprobar"}
+ley_de_color:
+  - "cobre claro solo sobre grafito, salvo la tecla presionada: fondo cobre claro con número en grafito"
+  - "error con icono y texto; nunca solo color"
+accesibilidad: {norma: "WCAG 2.2 AA", objetivo_min: 44, criterios: [1.4.3, 1.4.4, 1.4.10, 1.4.11, 2.1.1, 2.4.7, 2.5.8, 3.3.1, 3.3.8, 4.1.3], movimiento_reducido: "todo estático"}
+privacidad: "el número escrito no se muestra ni se anuncia; solo cuántos van"
+verificar_en: [320, 390, 834, 1440, 844x390]
+sin_resolver: [P1, P2, P3, P4, marco_de_produccion, "guardado seguro del PIN (llavero del sistema): lo define desarrollo"]
+siguiente: coco

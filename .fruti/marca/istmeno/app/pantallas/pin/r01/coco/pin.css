@@ -1,0 +1,45 @@
+/* ISTMEÑO · PIN. Solo composición; la cabecera viene de componentes/marca */
+.pin{--tecla:clamp(48px,7.6vh,68px);--nivel:0;grid-template-rows:minmax(80px,1fr) auto}
+.pin .jicara{--d:max(96px,min(68cqw,calc((100cqh - 92px)*1.2),340px))}
+@supports (height:1svh){.pin{--tecla:clamp(48px,7.6svh,68px)}}
+/* el disco sube un cuarto con cada número: la jícara se llena */
+.pin .disco{animation:none;transform:translateY(calc(22px - var(--nivel)*22px));transition:transform var(--ist-mov-medio) var(--ist-mov-curva)}
+.pin[data-estado=mal] .hoja{animation:agitar var(--ist-mov-medio) ease-in-out}
+@keyframes agitar{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+
+.panel{background:var(--ist-s-superficie);padding:var(--ist-esp-3) var(--ist-esp-5) calc(var(--ist-esp-4) + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.forma{width:100%;max-width:400px;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ist-esp-4);justify-items:center;text-align:center}
+h1{font:var(--ist-letra-titulo);letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1:focus{outline:0}
+/* instrucción y error comparten lugar, con dos líneas reservadas: el teclado no se mueve */
+.mensaje{text-wrap:balance;min-height:2.5rem;margin:var(--ist-esp-1) 0 0;font:var(--ist-letra-chica);color:var(--ist-t-texto-2)}
+.mensaje .i{display:none}
+.mensaje[data-tono=error]{color:var(--ist-error)}
+.mensaje[data-tono=error] .i{display:inline-block;width:1rem;height:1rem;vertical-align:-.15em;margin-right:var(--ist-esp-1);color:var(--ist-error-icono)}
+.casillas{display:flex;gap:var(--ist-esp-5);margin-bottom:var(--ist-esp-2)}
+.casillas i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ist-t-borde-control);transition:background-color var(--ist-mov-rapido),transform var(--ist-mov-rapido) var(--ist-mov-curva)}
+.casillas .llena{background:var(--ist-accion);border-color:var(--ist-accion);transform:scale(1.15)}
+[data-estado=mal] .casillas{animation:negar var(--ist-mov-medio) ease-in-out}
+[data-estado=mal] .casillas i{border-color:var(--ist-error-icono)}
+@keyframes negar{20%{transform:translateX(-10px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}}
+.teclas{width:100%;max-width:320px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ist-esp-2)}
+.tecla{display:grid;place-items:center;min-height:var(--tecla);padding:0;border:0;border-radius:var(--ist-radio-control);background:var(--ist-s-hundida);color:var(--ist-t-texto);font:var(--ist-letra-titulo);font-variant-numeric:var(--ist-cifras);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color var(--ist-mov-medio)}
+.tecla:nth-child(10){grid-column:2}
+@media (hover:hover){.tecla:hover{background:var(--ist-t-linea)}}
+.tecla:is(:active,.toque){background:var(--ist-a-marca);transition-duration:0s}
+.borrar{background:none}
+.borrar svg{width:1.75rem;height:1.75rem}
+.salidas{display:flex;flex-wrap:wrap;justify-content:center;column-gap:var(--ist-esp-6)}
+
+@media (max-height:640px){.pin .logo{top:calc(var(--ist-esp-4) + env(safe-area-inset-top));height:32px}.forma{gap:var(--ist-esp-3)}.panel{padding-bottom:calc(var(--ist-esp-2) + env(safe-area-inset-bottom))}}
+@media (min-width:600px) and (min-height:521px){.panel{padding-block:var(--ist-esp-4) 8vh}}
+@media (min-width:1024px){.pin .jicara{--d:min(58cqw,62cqh,520px)}.panel{align-items:center;overflow:auto;padding-block:var(--ist-esp-6)}}
+/* bajo y ancho (teléfono acostado): texto a un lado, teclado al otro */
+@media (min-width:600px) and (max-width:1023px) and (max-height:520px){
+.pin{grid-template-rows:56px 1fr}
+.pin :is(.jicara,.logo){display:none}.pin .franja{display:grid;place-items:center;height:100%}
+.panel{align-items:center}
+.forma{max-width:640px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--ist-esp-6)}
+.teclas{grid-area:1/2/4/3}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (forced-colors:active){.tecla,.boton{border:1.5px solid ButtonText}.casillas .llena{background:CanvasText;forced-color-adjust:none}.disco{fill:CanvasText}}

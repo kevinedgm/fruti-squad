@@ -17,7 +17,9 @@ decisiones:
   app_estados: "aviso amarillo (91°), error carmesí (15°), info azul, terminado en grafito sólido con ✓ (sin verde); siempre icono y texto"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
-  cargador_r02: {carpeta: "app/componentes/cargador", cambio: "isotipo animado al centro con enjambre completo al abrir la app y discreto al guardar (usuario) (usuario)", estado: "propuesto"}
+  pantalla_pin_r01: {proceso: [kiwi, lima, coco], idea: "el disco de la Jícara sube con cada número", carpeta: "app/pantallas/pin/r01", reglas_propuestas: "4 números, 5 intentos, contraseña como salida", estado: "propuesta, falta aprobación"}
+  cabecera_marca: {carpeta: "app/componentes/marca", cambio: "logo completo, símbolo y nombre, en Entrada y PIN (usuario)"}
+  cargador_r02: {carpeta: "app/componentes/cargador", cambio: "isotipo animado al centro con enjambre completo al abrir la app y discreto al guardar (usuario)", estado: "propuesto"}
   isotipo_i05b: "corregido: la separación entre piezas se cerraba en movimiento; la holgura va en capa aparte"
   cargador_r01: {carpeta: "app/componentes/cargador", estados: [espera, cargando, lento, listo, fallo], estado: "propuesto, falta aprobación"}
   pantalla_produccion: {estado: "en pausa por el usuario antes de dibujar", flujo: "maguey, horneado, molienda, fermentación, destilación, lote (fuente: skill pulz)"}
@@ -44,3 +46,4 @@ unresolved:
   - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
   - "Supuesto: Istmo de Tehuantepec y huipil como origen del calado (confirmar)"
   - "Entrada: recuperación de contraseña; bloqueo por intentos; tokens de medida y movimiento por aprobar"
+  - "PIN: cuándo se vuelve a pedir; comprobación en teléfono o servidor; huella o rostro; si es obligatorio"
