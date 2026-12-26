@@ -9,24 +9,27 @@ const Cargador=(()=>{
     const en=x=>{let k=1;while(k<400&&X[k]<x)k++;return Y[k-1]+(Y[k]-Y[k-1])*(x-X[k-1])/((X[k]-X[k-1])||1)};for(let i=0;i<N;i++)v.push(en((i+1)/N)-en(i/N));const m=Math.max(...v);return v.map(x=>x/m)})();
   const vel=ms=>VEL[Math.floor(((ms%2400+2400)%2400)/25)];
   function enjambre(d){const lienzo=d.querySelector('.cargador__enjambre'),simbolo=d.querySelector('.cargador__simbolo'),cx=lienzo.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const total=(navigator.hardwareConcurrency||4)<=4?750:1100,P=[];
-    for(let i=0;i<total;i++)P.push({a:Math.random()*6.283,o:Math.random()**1.9*92,f:Math.random()*6.283,g:.6+Math.random()*.9,c:i%9,x:null,y:null});
+    const zonas=[d.querySelector('[role=status]'),d.querySelector('.cargador__acciones')],debil=(navigator.hardwareConcurrency||4)<=4,total=Math.round(Math.min(debil?2400:6500,Math.max(1200,innerWidth*innerHeight/(debil?160:120)))),P=[];
+    for(let i=0;i<total;i++)P.push({a:Math.random()*6.283,k:Math.random()**1.15,o:0,f:Math.random()*6.283,g:.6+Math.random()*.9,c:i%9,x:null,y:null});
     let n=total,W=0,H=0,dpr=1,vivo=true,antes=0,t0=0,modo='gira',desde=0,lentos=0,color='';
-    const medir=()=>{dpr=Math.min(devicePixelRatio||1,innerWidth>900?1.5:2);W=innerWidth;H=innerHeight;lienzo.width=W*dpr;lienzo.height=H*dpr;P.forEach(p=>p.x=null)};
+    const medir=()=>{dpr=Math.min(devicePixelRatio||1,innerWidth>900?1.5:2);W=innerWidth;H=innerHeight;lienzo.width=W*dpr;lienzo.height=H*dpr;const r=simbolo.getBoundingClientRect(),lejos=Math.hypot(Math.max(r.left+r.width/2,W-r.left-r.width/2),Math.max(r.top+r.height/2,H-r.top-r.height/2))/(simbolo.offsetWidth/100);
+      // hasta la esquina más lejana
+      P.forEach(p=>{p.x=null;p.o=p.k*(lejos-20);p.b=1-.72*p.k})};
     function cuadro(ahora){if(!vivo)return;const dt=Math.min(ahora-antes||16,50)/1000;
       // si el teléfono no alcanza, usa menos partículas
       if(ahora-antes>42&&antes)lentos++;else lentos=Math.max(0,lentos-1);if(lentos>12&&n>300){n=Math.floor(n*.7);lentos=0}antes=ahora;
-      const r=simbolo.getBoundingClientRect(),u=simbolo.offsetWidth/100,ox=r.left+r.width*.49,oy=r.top+r.height*.417,t=ahora-t0,s=modo==='gira'?0:Math.min(1,(ahora-desde)/460),e=s*s*(3-2*s);
-      const nace=quieto?1:Math.min(1,t/900),L=Array.from({length:9},()=>[[],[]]);
-      for(let i=0;i<n;i++){const p=P[i],v=quieto?0:vel(t-p.o*5);
-        p.a+=(.12+4.6*v)*(1-p.o/190)*p.g*dt;const sen=Math.sin(p.a),abajo=Math.max(0,sen+.25)/1.25;
+      const r=simbolo.getBoundingClientRect(),u=simbolo.offsetWidth/100,ox=r.left+r.width*.49,oy=r.top+r.height*.417,t=ahora-t0,s=modo==='gira'?0:Math.min(1,(ahora-desde)/600),e=s*s*(3-2*s);
+      const nace=quieto?1:Math.min(1,t/900),L=Array.from({length:9},()=>[[],[],[]]),Z=zonas.filter(z=>!z.hidden).map(z=>z.getBoundingClientRect());
+      for(let i=0;i<n;i++){const p=P[i],v=quieto?0:vel(t-p.o*3);
+        p.a+=(.12+4.6*v)/(1+p.o/70)*p.g*dt;const sen=Math.sin(p.a),abajo=Math.max(0,sen+.25)/1.25;
         let R=35+17*Math.min(1,abajo*1.6)+p.o*(.55+.45*nace)+7*v+3.2*Math.sin(p.f+t*.0013*p.g+p.a*2);
         if(modo==='absorbe')R*=1-e;if(modo==='dispersa')R*=1+e*.7;
-        const X=ox+R*u*Math.cos(p.a),Y=oy+R*u*sen,dy=(Y-oy)/u,borde=1-Math.min(1,Math.max(0,(dy-52)/13));
-        let al=(1-p.o/112)*borde*nace*(modo==='gira'?1:1-e);
-        if(al>.04){const q=L[p.c][al>.45?1:0];q.push(p.x??X,p.y??Y,X,Y)}p.x=X;p.y=Y}
+        const X=ox+R*u*Math.cos(p.a),Y=oy+R*u*sen;let al=p.b*nace*(modo==='gira'?1:1-e);
+        // se apartan del texto y los botones
+        for(const z of Z){const D=(x,y)=>Math.hypot(Math.max(z.left-x,x-z.right,0),Math.max(z.top-y,y-z.bottom,0));al*=Math.min(1,Math.max(0,Math.min(D(X,Y),D(p.x??X,p.y??Y))-12)/40)}
+        if(al>.04&&X>-40&&X<W+40&&Y>-40&&Y<H+40){const q=L[p.c][al>.62?2:al>.34?1:0];q.push(p.x??X,p.y??Y,X,Y)}p.x=X;p.y=Y}
       cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.strokeStyle=color;cx.lineCap='round';
-      L.forEach((par,c)=>par.forEach((q,k)=>{if(!q.length)return;cx.globalAlpha=(k?.95:.4)*(modo==='gira'?1:1-e);cx.lineWidth=c<5?1.1:c<8?1.8:3;cx.beginPath();for(let i=0;i<q.length;i+=4){cx.moveTo(q[i],q[i+1]);cx.lineTo(q[i+2]+.01,q[i+3])}cx.stroke()}));
+      L.forEach((par,c)=>par.forEach((q,k)=>{if(!q.length)return;cx.globalAlpha=[.24,.5,.95][k]*(modo==='gira'?1:1-e);cx.lineWidth=c<5?1.1:c<8?1.8:3;cx.beginPath();for(let i=0;i<q.length;i+=4){cx.moveTo(q[i],q[i+1]);cx.lineTo(q[i+2]+.01,q[i+3])}cx.stroke()}));
       if(!quieto)requestAnimationFrame(cuadro)}
     return{empezar(){color=getComputedStyle(simbolo).color;const a=d.querySelector('.jic-cargando__circulo').getAnimations()[0];t0=performance.now()-(a?a.currentTime||0:0)%2400;medir();addEventListener('resize',medir);if(quieto){cuadro(performance.now());cuadro(performance.now())}else requestAnimationFrame(cuadro)},
       fin(m){if(quieto){lienzo.hidden=true;return}modo=m;desde=performance.now()},parar(){vivo=false;removeEventListener('resize',medir)},get cuantas(){return n}}}
