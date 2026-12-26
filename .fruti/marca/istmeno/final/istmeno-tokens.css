@@ -109,4 +109,26 @@
   --ist-peso-medio:600;
   --ist-peso-fuerte:700;
   --ist-cifras:tabular-nums;
+  /* roles de letra: escala recomendada de .fruti/contracts/typography.yaml, en rem */
+  --ist-letra-titulo:700 1.875rem/2.125rem var(--ist-fuente);
+  --ist-letra-bloque:700 1.125rem/1.5rem var(--ist-fuente);
+  --ist-letra-texto:400 1rem/1.5rem var(--ist-fuente);
+  --ist-letra-accion:700 1rem/1.5rem var(--ist-fuente);
+  --ist-letra-chica:500 .875rem/1.25rem var(--ist-fuente);
+  --ist-letra-etiqueta:600 .8125rem/1rem var(--ist-fuente);
+  /* medida y movimiento: PROPUESTO en entrada r01, falta aprobar */
+  --ist-esp-1:4px;
+  --ist-esp-2:8px;
+  --ist-esp-3:12px;
+  --ist-esp-4:16px;
+  --ist-esp-5:24px;
+  --ist-esp-6:32px;
+  --ist-radio-control:12px;
+  --ist-objetivo:44px;
+  --ist-alto-control:52px;
+  --ist-mov-rapido:160ms;
+  --ist-mov-medio:320ms;
+  --ist-mov-entrada:1600ms;
+  --ist-mov-curva:cubic-bezier(.2,.8,.2,1);
 }
+@media (min-width:600px){:root{--ist-letra-titulo:700 2.25rem/2.5rem var(--ist-fuente)}}

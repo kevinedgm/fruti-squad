@@ -1,0 +1,53 @@
+artefacto: entrada
+ronda: r01
+agente: kiwi
+fidelidad: F2
+brief:
+  enunciado: "Quien trabaja en la destilería necesita entrar rápido desde el celular porque va a registrar un movimiento y no quiere pelear con la contraseña."
+  pregunta_de_diseno: "¿Se puede entrar con una mano, con el teclado abierto y con mala señal, sin perder lo escrito?"
+  verbo: entrar
+  resultado_verificable: "Aparece «Hola, Laura» y se abre Producción"
+  dominante: "el siguiente dato que falta escribir y el botón Entrar"
+hechos:
+  - "App para el equipo interno (usuario)"
+  - "Celular primero (usuario)"
+  - "Solo tema claro; nombre ISTMEÑO; símbolo Jícara (usuario)"
+supuestos:
+  - "Las cuentas las crea un administrador: no hay registro abierto"
+  - "Se entra con correo y contraseña; el sistema recuerda el correo de la última persona en ese teléfono"
+  - "La señal en el palenque puede fallar"
+incognitas:
+  - {id: Q1, pregunta: "¿Cada quien usa su celular o comparten uno?", cambia: "si se comparte, la entrada empieza por elegir persona y la sesión no se queda abierta"}
+  - {id: Q2, pregunta: "¿Cómo se recupera la contraseña: por correo o la restablece el administrador?", cambia: "destino del enlace"}
+  - {id: Q3, pregunta: "¿Hay bloqueo por intentos?", cambia: "un estado más; hoy no se dibuja"}
+riesgo: {entrar: reversible, cambiar_de_persona: reversible}
+decisiones:
+  - {id: D1, choice: "correo y contraseña en una sola vista", source: inference, because: "dos datos caben juntos; partirlos agrega un paso y rompe el autollenado", alternatives_rejected: ["dos pasos", "PIN: exige memorizar otro dato y crear reglas nuevas en el sistema"], affects: [compact, medium, expanded], status: proposed}
+  - {id: D2, choice: "persona recordada: solo pide contraseña, con salida «No soy Laura»", source: inference, because: "entrar es repetido; escribir el correo cada vez es el mayor costo", affects: [compact, medium, expanded], status: proposed}
+  - {id: D3, choice: "la marca ocupa lo que sobra y el formulario va abajo", source: product-context, because: "uso con una mano: el pulgar alcanza la mitad baja", affects: [compact], status: proposed}
+  - {id: D4, choice: "con teclado abierto la marca se reduce a una franja y botón y campo quedan a la vista", source: rule, because: "el campo con foco no debe quedar tapado (WCAG 2.4.11)", affects: [compact], status: proposed}
+  - {id: D5, choice: "permitir pegar, autollenar y mostrar la contraseña", source: rule, because: "WCAG 3.3.8: no obligar a memorizar o transcribir", affects: [compact, medium, expanded], status: proposed}
+  - {id: D6, choice: "error de acceso arriba del formulario, sin decir cuál dato falló; el correo se conserva", source: inference, because: "no revela qué correos existen", affects: [compact, medium, expanded], status: proposed}
+  - {id: D7, choice: "sin señal: aviso, lo escrito se conserva y el botón se puede volver a tocar", source: product-context, because: "un botón apagado no explica nada y el teléfono puede equivocarse sobre la señal", affects: [compact, medium, expanded], status: proposed}
+geometria:
+  marco_referencia: "390×844; mínimo 320×568"
+  margen_lateral: 24
+  campo: {alto: 52, derivacion: "44 de objetivo táctil + 8 para mano ocupada"}
+  boton: {alto: 52, ancho: "todo el formulario"}
+  formulario_compact: {alto_aprox: 372, derivacion: "título 34 + 20 + (etiqueta 20 + 6 + campo 52)×2 + 16 + enlace 44 + 12 + botón 52 + 28 de pie + respiros"}
+  marca_compact: "lo que sobra: 844 − ~420 = ~420; mínimo 72 con teclado"
+  ancho_max_formulario: {valor: 400, derivacion: "correo de 40 caracteres a 16 px ≈ 330 + 2×16 de relleno + borde"}
+  teclado: {alto: unresolved, regla: "medir el espacio visible real, no suponer un alto"}
+piezas:
+  - {id: marca, dominante: "símbolo y nombre", compact: "arriba, grande", compact_teclado: "franja con logo horizontal", medium: "arriba, centrada", expanded: "columna izquierda", desborde: "se recorta, no empuja al formulario", disposicion: local}
+  - {id: campo, dominante: "valor escrito", secundarios: {etiqueta: kept, error: "a demanda"}, estados: [vacio, lleno, foco, error, deshabilitado], desborde: "el correo largo se desplaza dentro del campo", disposicion: new}
+  - {id: boton_principal, dominante: verbo, estados: [reposo, presionado, foco, enviando, listo], desborde: "una línea; con letra ampliada crece en alto", disposicion: new}
+  - {id: aviso, dominante: "qué pasó", secundarios: {que_hacer: kept}, estados: [error, sin_senal, sin_permiso], desborde: "envuelve en varias líneas", disposicion: new}
+  - {id: persona_recordada, dominante: nombre, secundarios: {correo: kept, cambiar: kept}, desborde: "nombre envuelve a 2 líneas; correo se corta con puntos y queda completo para lector", disposicion: local}
+matriz:
+  - {elemento: marca, compact: "arriba, espacio sobrante", medium: "arriba, más baja", expanded: "mitad izquierda, alto completo", tecnica: "grid", foco: "ninguno"}
+  - {elemento: formulario, compact: "abajo, ancho completo", medium: "centrado, máx 400", expanded: "mitad derecha, centrado", tecnica: "grid", foco: "mismo orden; no se duplica"}
+  - {elemento: boton, compact: "después del último campo, siempre visible con teclado", medium: igual, expanded: igual, tecnica: "flujo normal", foco: "Enter envía"}
+estados: [reposo, persona_recordada, teclado, campos_vacios, datos_incorrectos, enviando, listo, sin_senal, falla_del_servidor, cuenta_desactivada, contenido_largo, letra_200]
+norma_faltante: "No hay guía de interfaz del proyecto (por ejemplo HIG) configurada: no se cita ninguna"
+siguiente: lima

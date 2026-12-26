@@ -1,0 +1,15 @@
+{"artefacto":"entrada","ronda":"r01","auditor":"coco","metodo":"auditar.cjs en Chromium: 10 estados x 5 tamaños (320, 390, 834, 1440 y 844x390)",
+"resultados":[
+{"rule_id":"A11Y-SEMANTICS-001","status":"pass","evidence":"form, label, button, a, role=alert y role=status nativos; revisión de código"},
+{"rule_id":"A11Y-FOCUS-001","status":"pass","evidence":"5 paradas con contorno de 2 px"},
+{"rule_id":"A11Y-TARGET-001","status":"pass","evidence":"mínimo 44 px de alto"},
+{"rule_id":"RESP-OVERFLOW-001","status":"pass","evidence":"50 combinaciones sin desborde; letra 200 % a 390 px"},
+{"rule_id":"DS-TOKEN-001","status":"pass","evidence":"sin colores literales en entrada.css; medida y movimiento usan tokens propuestos"},
+{"rule_id":"DS-REGISTRY-001","status":"not-run","evidence":"no existe registro de componentes del proyecto","owner":"lima"},
+{"rule_id":"VIS-HIERARCHY-001","status":"pass","evidence":"una acción principal; revisión visual"},
+{"rule_id":"VIS-DENSITY-001","status":"pass","evidence":"revisión visual"},
+{"rule_id":"UX-AFFORDANCE-001","status":"pass","evidence":"revisión visual; sin prueba con usuarios"},
+{"rule_id":"ADAPT-COMPOSITION-001","status":"pass","evidence":"en amplio la onda gira y separa marca y formulario"}],
+"contraste_texto_min":6.0,
+"no_ejecutado":["Safari y teléfono real con su teclado","lector de pantalla","prueba con el equipo"],
+"pendientes":["destino de Olvidé mi contraseña","aprobar tokens de medida y movimiento"]}

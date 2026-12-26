@@ -1,0 +1,26 @@
+artefacto: entrada
+ronda: r01
+agente: lima
+tipo: template
+veredicto_f2: aprobado
+perfil: "no hay perfil de proyecto Lima: marco de producción sin resolver; el prototipo es HTML/CSS/JS"
+clasificacion:
+  - {pieza: marca, disposicion: local, nota: "la pantalla repite la geometría del símbolo; no altera el logo"}
+  - {pieza: persona_recordada, disposicion: local}
+  - {pieza: Campo, disposicion: new, motivo: "la app no tiene componentes registrados; servirá a todos los formularios", api: {props: [etiqueta, error, deshabilitado], slots: [accion], emits: [cambio, salir]}}
+  - {pieza: Boton, disposicion: new, api: {props: [intencion, cargando], slots: [default], nota: "cargando no cambia el ancho ni usa el atributo disabled"}}
+  - {pieza: Aviso, disposicion: new, api: {props: [tono], tonos: [error, aviso], slots: [titulo, default]}}
+tokens:
+  reutiliza: "final/istmeno-tokens.css"
+  agregados:
+    letra: {estado: aprobado_por_contrato, fuente: .fruti/contracts/typography.yaml, escala: recommended}
+    medida_y_movimiento: {estado: propuesto, items: [esp-1..6, radio-control, objetivo, alto-control, mov-*]}
+ley_de_color:
+  - "accion principal en grafito; cobre nunca en el botón"
+  - "cobre claro solo sobre grafito; cobre hondo en enlaces y foco"
+  - "error y aviso con icono y texto"
+accesibilidad: {norma: "WCAG 2.2 AA", objetivo_min: 44, criterios: [1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.3.5, 2.4.7, 2.4.11, 2.5.8, 3.3.1, 3.3.8, 4.1.3], movimiento_reducido: "todo estático"}
+verificar_en: [320, 390, 834, 1440]
+congelado: "D1 a D7 de kiwi/decisiones.yaml como propuestas; cambian si Q1 dice celular compartido"
+sin_resolver: [Q1, Q2, Q3, marco_de_produccion, "aprobar medida y movimiento"]
+siguiente: coco

@@ -1,5 +1,5 @@
 marca: istmeno
-etapa: app_tokens_aplicados
+etapa: pantalla_entrada_r01
 decisiones:
   logo: "se queda igual (oro #DFA015, calado de triángulos)"
   usuarios: "equipo interno (producción, lotes, trazabilidad)"
@@ -16,6 +16,7 @@ decisiones:
   app_estados: "aviso amarillo (91°), error carmesí (15°), info azul, terminado en grafito sólido con ✓ (sin verde); siempre icono y texto"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
+  pantalla_entrada_r01: {proceso: [kiwi, lima, coco], idea: "la pantalla es la Jícara: disco arriba, hoja como cuenco", carpeta: "app/pantallas/entrada/r01", estado: "propuesta, falta aprobación"}
   app_color_p02: {tokens: "app/color/p02/tokens.py", contrastes: "33 pares AA", pantalla: "app/color/p02/pantalla.html"}
   app_logo_l01: {nombre: "Unbounded 700 en trazos, E propia, tilde = onda del símbolo", archivos: "app/logo/l01/istmeno-app-*.svg"}
   app_color_p01: {paletas: [a cobre y carbón, b brasa, c cobre y grafito], recomendado: "a", banco: "app/color/p01/banco.html"}
@@ -37,3 +38,4 @@ unresolved:
   - "Skill refactoring-ui no instalada: principios aplicados desde conocimiento general"
   - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
   - "Supuesto: Istmo de Tehuantepec y huipil como origen del calado (confirmar)"
+  - "Entrada: ¿celular propio o compartido?; recuperación de contraseña; bloqueo por intentos; tokens de medida y movimiento por aprobar"
