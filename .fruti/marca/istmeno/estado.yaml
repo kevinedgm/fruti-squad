@@ -1,28 +1,28 @@
 marca: istmeno
 etapa: app_marca_simbolo
 decisiones:
-  logo: se queda igual (oro #DFA015, calado de triángulos)
-  usuarios: equipo interno (producción, lotes, trazabilidad)
-  nombre: ISTMEÑO es la destilería
+  logo: "se queda igual (oro #DFA015, calado de triángulos)"
+  usuarios: "equipo interno (producción, lotes, trazabilidad)"
+  nombre: "ISTMEÑO es la destilería"
+  tema: "solo claro (sin modo oscuro), decisión del usuario"
+  color: "congelado (ronda 3, opción 1): acción principal en tinta; granate y oro solo en identidad; estados con su tono e icono; oro nunca es estado → final/istmeno-tokens.css"
+  tipografia: "Archivo (OFL), una familia, cifras tabulares"
+  roles_color: "congelados (ronda 4): superficies fondo/superficie/hundida/hover/seleccion/marca/inversa; acento granate solo en enlaces, pestaña, selección y foco; oro solo en la banda"
+  logo_pequeno: "autorizado; mismas letras y tilde con el calado relleno (9 de 426 contornos); original ≥48 px de alto, pequeña por debajo; archivos en fuentes/ (ignorado): logo-pequeno.svg, logo-recorte.svg"
+  descartado: "verde (dirección B agave)"
+  app_marca: "nueva identidad propia para la app, inspirada en el logo ISTMEÑO (moderna, disruptiva), con logo pictórico"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
-  tema: solo claro (sin modo oscuro), decisión del usuario
-  color: congelado (ronda 3, opción 1): acción principal en tinta; granate y oro solo en identidad; estados con su tono e icono; oro nunca es estado → final/istmeno-tokens.css
-  tipografia: Archivo (OFL), una familia, cifras tabulares
-  roles_color: congelados (ronda 4): superficies fondo/superficie/hundida/hover/seleccion/marca/inversa; acento granate solo en enlaces, pestaña, selección y foco; oro solo en la banda
-  logo_pequeno: autorizado; mismas letras y tilde con el calado relleno (9 de 426 contornos); original ≥48 px de alto, pequeña por debajo; archivos en fuentes/ (ignorado): logo-pequeno.svg, logo-recorte.svg
-  descartado: verde (dirección B agave)
-  app_marca: nueva identidad propia para la app, inspirada en el logo ISTMEÑO (moderna, disruptiva), con logo pictórico
 rondas:
-  emblema_s03: {desde_cero: true, direcciones: [a sello del palenque, b alambique en el arco, c jima], banco: app/simbolo/s03/banco.html, nota: "mango no hace logotipos y picto hace iconos de UI; se usa el método de construcción de picto", resultado: rechazada, se ve horrible}
-  isotipo_i02: {bn: true, abstractos: [corte, vapor, giro, telar, contracambio, papel recortado], recomendado: contracambio, banco: app/isotipo/i02/banco.html}
-  isotipo_i01: {bn: true, investigacion: app/isotipo/referencias.md, propuestas: [gota de agave, lote de agave, sol del istmo], banco: app/isotipo/i01/banco.html, resultado: "descartada por literal; el usuario pide abstracción"}
-  simbolo_s02: {direcciones: [a istmo, b ñ calada, c tres cortes, d un solo calado], variantes_ñ: [flota, corte, borde], banco: app/simbolo/s02/banco.html, lectura: A pesa/molécula, C cono de tráfico, D pantalón; B con potencial, resultado: rechazada, no se entienden}
-  simbolo_s01: {direcciones: [a piña calada, b gota y tilde, c agave de triángulos, d jícara bordada], banco: app/simbolo/s01/banco.html, resultado: rechazada por genérica}
-  color_c04: {roles: color/c04/roles.py, contrastes: 21 pares AA, banco: color/c04/banco.html}
-  tipo_t01: {opciones: [a nunito, b ibm plex sans, c archivo], banco: tipografia/t01/banco.html, fuentes: fuentes/tipos (no versionadas)}
-  color_c01: {direcciones: [a terciopelo, b agave, c barro], contrastes: todos pasan AA, banco: color/c01/banco.html, resultado: B descartada; sin oscuro}
-  color_c02: {direcciones: [a granate, c barro], solo_claro: true, banco: color/c02/banco.html}
-  color_c03: {escalas: color/c03/escalas.json, choques: [granate-error 13°, oro-aviso 18°], regla: marca solo en identidad; estados con su tono e icono; oro nunca es estado, decision: tinta}
+  emblema_s03: {desde_cero: true, direcciones: [a sello del palenque, b alambique en el arco, c jima], banco: "app/simbolo/s03/banco.html", nota: "mango no hace logotipos y picto hace iconos de UI; se usa el método de construcción de picto", resultado: "rechazada, se ve horrible"}
+  isotipo_i02: {bn: true, abstractos: [corte, vapor, giro, telar, contracambio, papel recortado], recomendado: "contracambio", banco: "app/isotipo/i02/banco.html"}
+  isotipo_i01: {bn: true, investigacion: "app/isotipo/referencias.md", propuestas: [gota de agave, lote de agave, sol del istmo], banco: "app/isotipo/i01/banco.html", resultado: "descartada por literal; el usuario pide abstracción"}
+  simbolo_s02: {direcciones: [a istmo, b ñ calada, c tres cortes, d un solo calado], variantes_ñ: [flota, corte, borde], banco: "app/simbolo/s02/banco.html", lectura: "A pesa/molécula, C cono de tráfico, D pantalón; B con potencial", resultado: "rechazada, no se entienden"}
+  simbolo_s01: {direcciones: [a piña calada, b gota y tilde, c agave de triángulos, d jícara bordada], banco: "app/simbolo/s01/banco.html", resultado: "rechazada por genérica"}
+  color_c04: {roles: "color/c04/roles.py", contrastes: "21 pares AA", banco: "color/c04/banco.html"}
+  tipo_t01: {opciones: [a nunito, b ibm plex sans, c archivo], banco: "tipografia/t01/banco.html", fuentes: "fuentes/tipos (no versionadas)"}
+  color_c01: {direcciones: [a terciopelo, b agave, c barro], contrastes: "todos pasan AA", banco: "color/c01/banco.html", resultado: "B descartada; sin oscuro"}
+  color_c02: {direcciones: [a granate, c barro], solo_claro: true, banco: "color/c02/banco.html"}
+  color_c03: {escalas: "color/c03/escalas.json", choques: [granate-error 13°, oro-aviso 18°], regla: "marca solo en identidad; estados con su tono e icono; oro nunca es estado", decision: "tinta"}
 unresolved:
   - "Nombre de la app: sin decidir (¿ISTMEÑO + descriptor o nombre propio?)"
   - "¿Color y tipografía congelados siguen en la marca de la app o se reabren?"
