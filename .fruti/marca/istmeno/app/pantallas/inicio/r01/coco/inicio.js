@@ -1,5 +1,5 @@
 // Prototipo: datos ficticios, no guarda nada. El botón de una tarea la da por hecha; falta diseñar la captura (°Brix, °C…).
-const $=s=>document.querySelector(s),IC=JSON.parse($('#iconos').textContent);
+const $=s=>document.querySelector(s),IC=JSON.parse($('#iconos').textContent),DIB=JSON.parse($('#dibujos').textContent);
 const S=p=>`<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const TONO={error:S('<circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v3.8M8 11.2v.1"/>'),aviso:S('<circle cx="8" cy="8" r="6.5"/><path d="M8 4.500V8l2.3 1.5"/>'),info:S('<path d="M3 8h10M9 4l4 4-4 4"/>'),hecho:S('<path d="m3.5 8.5 3 3 6-7"/>')};
 const ORDEN={error:0,aviso:1,info:2};
@@ -9,6 +9,8 @@ let tareas=[
   {n:'Tina 17',d:'Ensamble 03 · día 8',e:'Fermentación',t:'aviso',m:'Falta medir hoy',b:'Medir',h:'Medición guardada',v:'Medida'},
   {n:'Molienda 04',d:'Espadín 04 · terminada',e:'Molienda',t:'info',m:'Lista para fermentar',b:'Avanzar',h:'Pasó a fermentación',v:'Pasó a fermentación'}];
 let hechas=[['Tina 16','Medida','09:15','Laura M.'],['Tina 15','Medida','08:42','Laura M.'],['Alambique 2','Corte registrado','08:20','Tomás R.'],['Horno 1','Temperatura registrada','07:50','Tomás R.'],['Agave 06','Peso registrado','07:15','Tomás R.']];
+// Cuánto baja el disco (en unidades del dibujo) para que el cobre a la vista sea 0, 10, 20… 100 % del total
+const BAJA=[42.9,32.5,26.9,22.6,19.0,15.7,12.5,9.4,6.3,3.2,0.0],baja=n=>{const k=Math.min(9,Math.floor(n*10)),r=n*10-k;return BAJA[k]+(BAJA[k+1]-BAJA[k])*r};
 let todas=false,cargando=false;const TOPE=5;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function pintar(){
@@ -16,11 +18,11 @@ function pintar(){
   $('h1').textContent=cargando?'Hoy':f?`${f===1?'Falta 1 tarea':`Faltan ${f} tareas`}`:tot?'Todo listo por hoy':'Sin tareas para hoy';
   $('#fecha').textContent=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).replace(/^./,c=>c.toUpperCase());
   $('#avance').textContent=!cargando&&tot?`${hechas.length} de ${tot} hechas`:'';
-  document.documentElement.style.setProperty('--nivel',cargando||!tot?0:hechas.length/tot);
+  const nivel=cargando||!tot?0:hechas.length/tot,raiz=document.documentElement.style;raiz.setProperty('--nivel',nivel);raiz.setProperty('--baja',baja(nivel));
   $('main').setAttribute('aria-busy',cargando);
   $('#tareas').innerHTML=cargando?'<li class="tarea"><i class="burbuja"></i><div><i class="hueso" style="width:40%"></i><i class="hueso" style="width:75%;margin-top:8px"></i></div></li>'.repeat(3):
     f?(todas?tareas:tareas.slice(0,TOPE)).map((x,i)=>`<li class="tarea"><i class="burbuja">${IC[ETAPAS.find(e=>e[0]===x.e)[1]]}</i><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="motivo" data-tono="${x.t}">${TONO[x.t]}<span>${esc(x.m)}</span></p></div><button type="button" class="boton${i?' boton--segundo':''}" data-i="${i}" aria-label="${x.b} ${esc(x.n)}">${x.b}</button></li>`).join(''):
-    `<li class="vacio"><h3>${tot?'No queda nada pendiente':'No hay producción en curso'}</h3><p>${tot?'Lo que falte mañana aparecerá aquí.':'Cuando inicies una, aquí verás qué toca cada día.'}</p><button type="button" class="boton boton--segundo" data-destino="Producción">Ver producción</button></li>`;
+    `<li class="vacio">${DIB[tot?'listo':'vacio']}<h3>${tot?'No queda nada pendiente':'No hay producción en curso'}</h3><p>${tot?'Lo que falte mañana aparecerá aquí.':'Cuando inicies una, aquí verás qué toca cada día.'}</p><button type="button" class="boton boton--segundo" data-destino="Producción">Ver producción</button></li>`;
   const mas=$('.todas');mas.hidden=cargando||todas||f<=TOPE;mas.textContent=`Ver las ${f} tareas`;
   $('.etapas').innerHTML=ETAPAS.map(([n,i,c])=>{const p=tareas.filter(t=>t.e===n).length;return`<li><a class="etapa" href="#produccion" data-destino="${n}">${IC[i]}<b>${cargando?'·':tot?c:0}</b><span>${n}</span>${p&&!cargando?`<small>${p} por atender</small>`:''}</a></li>`}).join('');
   $('.hechas').hidden=cargando||!hechas.length;$('#cuantas').textContent=`Hecho hoy · ${hechas.length}`;

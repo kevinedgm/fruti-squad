@@ -1,7 +1,7 @@
 # Arma inicio.html (enlaza estilos) y fuentes/inicio-istmeno.html (todo en un archivo, no versionado porque lleva la fuente).
 import sys,os,base64,json; sys.dont_write_bytecode=True
-A=os.path.dirname(os.path.abspath(__file__)); M=os.path.normpath(A+'/../../../../..'); C=M+'/app/componentes'; sys.path[:0]=[C+'/marca',C+'/armazon',C+'/iconos']
-from marca import JIC; from armazon import armazon,logo,cuenta; from iconos import icono
+A=os.path.dirname(os.path.abspath(__file__)); M=os.path.normpath(A+'/../../../../..'); C=M+'/app/componentes'; sys.path[:0]=[C+'/marca',C+'/armazon',C+'/iconos',C+'/dibujos']
+from marca import JIC; from armazon import armazon,logo,cuenta; from iconos import icono; import dibujos
 alerta='<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v3.8M8 11.2v.1"/></svg>'
 flecha='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 CONT=f'''<div class="zona"><header class="cabecera"><div class="cabecera__barra"><div class="cabecera__logo">{logo()}</div>{cuenta(texto=False)}</div>
@@ -17,6 +17,7 @@ def html(css,js): return f'''<!doctype html>
 {css}</head><body>
 {armazon('inicio',CONT)}
 <script type="application/json" id="iconos">{json.dumps({n:icono(n) for n in ('agave','horno','molino','tina','alambique','botella')})}</script>
+<script type="application/json" id="dibujos">{json.dumps(dict(listo=dibujos.dia_cumplido(),vacio=dibujos.cuenco_vacio()))}</script>
 {js}</body></html>'''
 L=lambda f:open(f).read(); R=lambda f:os.path.relpath(f,A)
 CSS=[M+'/final/istmeno-tokens.css']+[f'{C}/{x}.css' for x in ('base','armazon/armazon','cargador/cargador')]+[A+'/inicio.css']; JS=[C+'/cargador/cargador.js',A+'/inicio.js']

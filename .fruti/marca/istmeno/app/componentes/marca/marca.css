@@ -12,7 +12,8 @@ body{margin:0;font:var(--ist-letra-texto);color:var(--ist-t-texto)}
 .franja{display:none}
 .jicara{position:absolute;--d:min(68cqw,calc((100cqh - 92px)*1.2),340px);width:var(--d);height:calc(var(--d)*5/6);left:calc(50% - var(--d)/2);bottom:-1px;overflow:visible}
 /* muy poco alto: queda solo el logo sobre la franja */
-@container (max-height:128px){.pantalla .jicara{display:none}.pantalla .logo{top:var(--ist-esp-4);height:40px}}
+/* visibility y no display: cada reacomodo evalúa esta regla un instante, y display reinicia la animación del disco */
+@container (max-height:128px){.pantalla .jicara{visibility:hidden}.pantalla .logo{top:var(--ist-esp-4);height:40px}}
 .disco{fill:var(--ist-a-marca)}
 .hoja{fill:var(--ist-s-superficie);stroke:var(--ist-s-marca);stroke-width:5.2;paint-order:stroke}
 .disco{animation:subir var(--ist-mov-entrada) var(--ist-mov-curva) both}

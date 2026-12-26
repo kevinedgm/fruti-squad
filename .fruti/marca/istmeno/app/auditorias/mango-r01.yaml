@@ -16,3 +16,10 @@ hallazgos:
   - {id: M6, tipo: sugerencia, prioridad: baja, pantalla: pin, que: "con el PIN bloqueado, más de la mitad de la pantalla queda vacía arriba", arreglo: "limitar el alto de la cabecera en ese estado", dueno: coco}
 decision_pendiente: "Los estados vacíos: dibujo abstracto de la marca (recomendado) o personajes doodle de mango. Mezclarlos rompería la marca"
 correccion: "la auditoría anterior de Entrada (15 de 15) no revisaba la posición del disco; por eso no detectó M1"
+correcciones:   # segunda vuelta
+  M1: {estado: corregido, causa_exacta: "la regla que esconde el disco con poco alto usaba display:none; el navegador la evaluaba un instante en cada reacomodo y eso reiniciaba la animación. El giro del botón reacomoda sin parar", cambio: "visibility en vez de display (marca.css, también vale para PIN)", prueba: "posición del sol al escribir y al enviar, 390 y 1440"}
+  M2: {estado: corregido, cambio: "tabla BAJA en inicio.js: el área visible sigue al avance", prueba: "píxeles de cobre con 0 a 8 de 8: 0 12 24 37 49 62 74 87 100 %"}
+  M3: {estado: corregido, cambio: "componentes/dibujos: día cumplido (sol en el agua) y cuenco vacío (la Jícara sin sol)", regla: "el cobre aparece solo cuando hay trabajo hecho"}
+  M4: {estado: "redibujados; reconocimiento por validar con el equipo", cambio: "horno: fuego en el hoyo; molino: piedra con su eje; alambique: olla, cuello y gota", nota: "9 propuestas comparadas a 24 y 18 px, más 6 del molino; el molino es el menos evidente sin etiqueta"}
+sin_corregir: [M5, M6]
+decision: "estados vacíos en estilo abstracto de la marca (usuario)"

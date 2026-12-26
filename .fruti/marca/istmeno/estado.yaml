@@ -49,4 +49,4 @@ unresolved:
   - "Entrada: recuperación de contraseña; bloqueo por intentos; tokens de medida y movimiento por aprobar"
   - "PIN: cuándo se vuelve a pedir; comprobación en teléfono o servidor; huella o rostro; si es obligatorio"
   - "Inicio: etapas de ISTMEÑO; si cada quien ve todo o solo lo suyo; registro sin señal; contenido de Más; iconos provisionales por Picto"
-  - "Auditoría de dibujo mango-r01: M1 a M4 por corregir (app/auditorias/mango-r01.yaml)"
+  - "Auditoría de dibujo mango-r01: M1 a M4 corregidos; validar iconos con el equipo; M5 y M6 son sugerencias abiertas (app/auditorias/mango-r01.yaml)"
