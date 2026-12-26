@@ -11,9 +11,9 @@ decisiones:
   logo_pequeno: "autorizado; mismas letras y tilde con el calado relleno (9 de 426 contornos); original ≥48 px de alto, pequeña por debajo; archivos en fuentes/ (ignorado): logo-pequeno.svg, logo-recorte.svg"
   descartado: "verde (dirección B agave)"
   app_marca: "nueva identidad propia para la app, inspirada en el logo ISTMEÑO (moderna, disruptiva), con logo pictórico"
-material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
   app_nombre: "ISTMEÑO (decisión del usuario)"
   app_color: "se reabre: cobre y carbón, sin verde; reemplazará a granate y oro cuando se elija paleta"
+material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
   app_logo_l01: {nombre: "Unbounded 700 en trazos, E propia, tilde = onda del símbolo", archivos: "app/logo/l01/istmeno-app-*.svg"}
   app_color_p01: {paletas: [a cobre y carbón, b brasa, c cobre y grafito], recomendado: "a", banco: "app/color/p01/banco.html"}
