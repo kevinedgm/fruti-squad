@@ -1,16 +1,17 @@
 marca: istmeno
-etapa: color
+etapa: tipografia
 decisiones:
   logo: se queda igual (oro #DFA015, calado de triángulos)
   usuarios: equipo interno (producción, lotes, trazabilidad)
   nombre: ISTMEÑO es la destilería
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
   tema: solo claro (sin modo oscuro), decisión del usuario
+  color: congelado (ronda 3, opción 1): acción principal en tinta; granate y oro solo en identidad; estados con su tono e icono; oro nunca es estado → final/istmeno-color.css
   descartado: verde (dirección B agave)
 rondas:
   color_c01: {direcciones: [a terciopelo, b agave, c barro], contrastes: todos pasan AA, banco: color/c01/banco.html, resultado: B descartada; sin oscuro}
   color_c02: {direcciones: [a granate, c barro], solo_claro: true, banco: color/c02/banco.html}
-  color_c03: {escalas: color/c03/escalas.json, choques: [granate-error 13°, oro-aviso 18°], regla: marca solo en identidad; estados con su tono e icono; oro nunca es estado, decision_pendiente: acción principal tinta (recomendada) o granate}
+  color_c03: {escalas: color/c03/escalas.json, choques: [granate-error 13°, oro-aviso 18°], regla: marca solo en identidad; estados con su tono e icono; oro nunca es estado, decision: tinta}
 unresolved:
   - "Skill refactoring-ui no instalada: principios aplicados desde conocimiento general"
   - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
