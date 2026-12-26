@@ -1,0 +1,24 @@
+# App ISTMEÑO · paletas de cobre y carbón. Sin verde. Solo tema claro (carbón se usa en banda, icono y acceso).
+import sys,json; sys.dont_write_bytecode=True; sys.path.insert(0,'../../logo/l01'); sys.path.insert(0,'../../../color/c03')
+from logo import svg
+from escalas import cr,hex2oklch
+PAL=[('a','A · Cobre y carbón','El alambique: metal pulido contra el tizne del horno.',dict(carbon='#1D1A18',humo='#4A433E',cobre='#D98A5B',cobre_hondo='#9A4A22',ceniza='#DDD5CD',papel='#F8F5F1')),
+ ('b','B · Brasa','El cobre al rojo: más energía, más digital.',dict(carbon='#211614',humo='#5A4540',cobre='#F0764A',cobre_hondo='#A93A17',ceniza='#E6D6CE',papel='#FBF6F3')),
+ ('c','C · Cobre y grafito','Cobre rosado contra un gris frío: el contraste de temperatura lo hace vibrar.',dict(carbon='#1B2026',humo='#46505A',cobre='#E2A283',cobre_hondo='#94492E',ceniza='#D3D8DC',papel='#F4F6F7'))]
+PAR=[('Texto sobre papel','carbon','papel',4.5),('Texto secundario sobre papel','humo','papel',4.5),('Cobre sobre carbón','cobre','carbon',4.5),('Cobre hondo sobre papel','cobre_hondo','papel',4.5),('Blanco sobre carbón','#FFFFFF','carbon',4.5),('Carbón sobre cobre','carbon','cobre',4.5)]
+NOM=dict(carbon='Carbón',humo='Humo',cobre='Cobre',cobre_hondo='Cobre hondo',ceniza='Ceniza',papel='Papel')
+def seccion(id,t,i,p):
+    v=lambda x:p.get(x,x); mal=[n for n,a,b,m in PAR if cr(v(a),v(b))<m]; print(t,[round(cr(v(a),v(b)),1) for _,a,b,_ in PAR],'FALLA' if mal else 'AA','tono cobre %.0f hondo %.0f'%(hex2oklch(p['cobre'])[2],hex2oklch(p['cobre_hondo'])[2]))
+    sw=''.join(f'<div style="background:{c};color:{p["carbon"] if cr(c,p["carbon"])>4.5 else "#fff"};flex:{f}"><b>{NOM[k]}</b>{c}</div>' for (k,c),f in zip(p.items(),(3,1.2,1.6,1.4,1.2,2)))
+    fila=''.join(f'<div class=l><b>{a}</b><span style="color:{p["humo"]}">{b}</span><span>{c}</span></div>' for a,b,c in [('24-034','Espadín','980 L'),('24-031','Tobalá','380 L'),('24-029','Cuishe','420 L')])
+    ico=lambda bg,fg:f'<div class=ic style="background:{bg};color:{fg}">{SIM}</div>'
+    return f'''<section style="--carbon:{p['carbon']};--humo:{p['humo']};--cobre:{p['cobre']};--hondo:{p['cobre_hondo']};--ceniza:{p['ceniza']};--papel:{p['papel']}"><h2>{t}</h2><p>{i}</p><div class=g>
+<div class=osc>{svg('horizontal',cs=p['cobre'],cn=p['papel'])}</div><div class=cla>{svg('horizontal',cs=p['cobre_hondo'],cn=p['carbon'])}</div>
+<div class=app><div class=ba>{svg('horizontal',cs=p['cobre'],cn=p['papel'])}</div><div class=co><strong>Lotes en proceso</strong>{fila}<div class=ac><i>Registrar lote</i><u>Ver todos</u></div></div></div>
+<div class=ics>{ico(p['carbon'],p['cobre'])}{ico(p['cobre'],p['carbon'])}{ico(p['papel'],p['cobre_hondo'])}</div></div><div class=sw>{sw}</div></section>'''
+SIM=open('../../isotipo/i04/jicara.svg').read()
+F="".join(f"@font-face{{font-family:Archivo;src:url(../../../fuentes/tipos/Archivo-{w}.ttf);font-weight:{w}}}" for w in (400,600,700))
+h=f'''<!doctype html><html lang=es><meta charset=utf-8><title>ISTMEÑO app · logo y paletas</title><style>{F}*{{box-sizing:border-box}}body{{margin:0;padding:32px;width:1080px;background:#fff;color:#1D1A18;font:14px/1.4 Archivo,system-ui,sans-serif}}h1{{font-size:24px;margin:0 0 6px}}h2{{font-size:19px;margin:34px 0 0}}p{{margin:0 0 12px;color:#555}}svg{{display:block;width:100%}}
+.g{{display:grid;grid-template-columns:1fr 1fr 300px;grid-template-rows:200px 116px;gap:12px}}.osc,.cla{{border-radius:14px;display:grid;place-items:center;padding:0 38px}}.osc{{background:var(--carbon)}}.cla{{background:var(--papel);border:1px solid var(--ceniza)}}.app{{grid-row:1/3;grid-column:3;border:1px solid var(--ceniza);border-radius:14px;overflow:hidden;background:var(--papel);color:var(--carbon)}}.ba{{background:var(--carbon);padding:14px 18px}}.ba svg{{width:128px}}.co{{padding:16px 18px}}.co strong{{font-size:18px}}.l{{display:grid;grid-template-columns:1fr 1fr auto;padding:11px 0;border-bottom:1px solid var(--ceniza)}}.ac{{display:flex;gap:16px;align-items:center;margin-top:18px}}i{{font-style:normal;font-weight:700;background:var(--carbon);color:#fff;border-radius:8px;padding:10px 14px}}u{{color:var(--hondo);font-weight:600;text-underline-offset:3px}}
+.ics{{grid-column:1/3;display:flex;gap:14px;align-items:center}}.ic{{width:104px;height:104px;border-radius:23px;display:grid;place-items:center;border:1px solid var(--ceniza)}}.ic svg{{width:70px}}.sw{{display:flex;margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid var(--ceniza)}}.sw div{{padding:10px 12px;font-size:12px}}.sw b{{display:block;font-size:13px}}</style><h1>ISTMEÑO · logo de la app y tres paletas</h1><p>Datos ficticios. Solo tema claro: el carbón aparece en la banda, el icono y el acceso.</p>'''
+h+=''.join(seccion(*x) for x in PAL); open('banco.html','w').write(h+'</html>'); json.dump({a:p for a,_,_,p in PAL},open('paletas.json','w'),indent=1)

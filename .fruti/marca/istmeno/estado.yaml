@@ -12,7 +12,11 @@ decisiones:
   descartado: "verde (dirección B agave)"
   app_marca: "nueva identidad propia para la app, inspirada en el logo ISTMEÑO (moderna, disruptiva), con logo pictórico"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
+  app_nombre: "ISTMEÑO (decisión del usuario)"
+  app_color: "se reabre: cobre y carbón, sin verde; reemplazará a granate y oro cuando se elija paleta"
 rondas:
+  app_logo_l01: {nombre: "Unbounded 700 en trazos, E propia, tilde = onda del símbolo", archivos: "app/logo/l01/istmeno-app-*.svg"}
+  app_color_p01: {paletas: [a cobre y carbón, b brasa, c cobre y grafito], recomendado: "a", banco: "app/color/p01/banco.html"}
   nombre_n01: {propuestas: [Perlado, Vaivén, Jícara, Venencia, ISTMEÑO Lotes], recomendado: Perlado, descartados: "Xiga (software mexicano de combustible), Tanda (software de personal y app de ahorro)", chequeo: "solo búsqueda web; falta IMPI"}
   isotipo_i05: {animacion: [entrada 2 s una vez, cargando 2.4 s en bucle], movimiento_reducido: "estático", demo: "app/isotipo/i05/demo.html"}
   isotipo_i04: {elegido: "5b jícara, pulida: dos piezas separadas 2.6/100, puntas redondas", archivos: [jicara.svg, jicara-pequena.svg], pendiente: "búsqueda de marcas; nombre; aprobación del usuario", banco: "app/isotipo/i04/banco.html"}
@@ -28,8 +32,7 @@ rondas:
   color_c02: {direcciones: [a granate, c barro], solo_claro: true, banco: "color/c02/banco.html"}
   color_c03: {escalas: "color/c03/escalas.json", choques: [granate-error 13°, oro-aviso 18°], regla: "marca solo en identidad; estados con su tono e icono; oro nunca es estado", decision: "tinta"}
 unresolved:
-  - "Nombre de la app: sin decidir (¿ISTMEÑO + descriptor o nombre propio?)"
-  - "¿Color y tipografía congelados siguen en la marca de la app o se reabren?"
+  - "Tokens (final/istmeno-tokens.css) siguen en granate y oro hasta elegir paleta; revisar estados: aviso choca con cobre"
   - "Skill refactoring-ui no instalada: principios aplicados desde conocimiento general"
   - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
   - "Supuesto: Istmo de Tehuantepec y huipil como origen del calado (confirmar)"

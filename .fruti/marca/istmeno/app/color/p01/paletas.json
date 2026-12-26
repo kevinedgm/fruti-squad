@@ -1,0 +1,26 @@
+{
+ "a": {
+  "carbon": "#1D1A18",
+  "humo": "#4A433E",
+  "cobre": "#D98A5B",
+  "cobre_hondo": "#9A4A22",
+  "ceniza": "#DDD5CD",
+  "papel": "#F8F5F1"
+ },
+ "b": {
+  "carbon": "#211614",
+  "humo": "#5A4540",
+  "cobre": "#F0764A",
+  "cobre_hondo": "#A93A17",
+  "ceniza": "#E6D6CE",
+  "papel": "#FBF6F3"
+ },
+ "c": {
+  "carbon": "#1B2026",
+  "humo": "#46505A",
+  "cobre": "#E2A283",
+  "cobre_hondo": "#94492E",
+  "ceniza": "#D3D8DC",
+  "papel": "#F4F6F7"
+ }
+}
