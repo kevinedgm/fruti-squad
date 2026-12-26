@@ -1,0 +1,18 @@
+auditoria: mango-r01
+agente: mango   # criterios de skills/mango/system/quality-gates.md; aprobado = todo en 4 o más
+alcance: "dibujo y composición de Entrada, PIN e Inicio. No es auditoría de interfaz: esa es de coco"
+metodo: "36 capturas en Chromium, avance de Inicio en 5 niveles, iconos a 120, 24 y 18 px. Las notas son juicio, no medición"
+adaptacion: "estilo se juzga contra la marca ISTMEÑO, no contra la familia doodle de mango. Anatomía no aplica: no hay personajes"
+notas:   # composicion, claridad, estilo, legible en chico, originalidad
+  entrada: {composicion: 4, claridad: 3, estilo: 5, chico: 4, originalidad: 4, veredicto: corregir}
+  pin:     {composicion: 4, claridad: 4, estilo: 5, chico: 4, originalidad: 4, veredicto: aprobado}
+  inicio:  {composicion: 3, claridad: 3, estilo: 4, chico: 3, originalidad: 4, veredicto: corregir}
+hallazgos:
+  - {id: M1, tipo: error, prioridad: alta, pantalla: entrada, que: "al enviar, el sol desaparece y no vuelve mientras dice Entrando", evidencia: "subir se reinicia y queda en tiempo 0; repetido en 3 configuraciones de Chromium. Sin las animaciones del botón no pasa", causa: "se reinicia la entrada del disco y no arranca mientras gira el símbolo del botón; el motivo del reinicio no está aislado", arreglo: "que la animación de entrada corra una vez y se retire", dueno: coco}
+  - {id: M2, tipo: error, prioridad: alta, pantalla: inicio, que: "con 0 tareas hechas ya se ve sol", evidencia: "cobre visible por avance 0/25/50/75/100 = 26/42/61/81/100 % del máximo", causa: "el recorrido del disco es de 24 unidades y no alcanza a ocultarlo", arreglo: "en 0, oculto por completo; que el área visible siga al avance", dueno: coco}
+  - {id: M3, tipo: error, prioridad: media, pantalla: inicio, que: "Todo listo y Sin producción usan la misma caja", causa: "un logro y un vacío se dibujan igual", arreglo: "un dibujo propio para cada uno, en el lenguaje de la marca", dueno: mango}
+  - {id: M4, tipo: error, prioridad: media, pantalla: inicio, que: "alambique, molino y horno no se reconocen a 24 px; dependen de la etiqueta", evidencia: "alambique parece dos edificios, molino un cañón, horno un globo", arreglo: "redibujar los tres", dueno: picto}
+  - {id: M5, tipo: sugerencia, prioridad: baja, pantalla: inicio, que: "en computadora el sol flota sin alinearse con ninguna columna", arreglo: "centrarlo sobre En proceso", dueno: coco}
+  - {id: M6, tipo: sugerencia, prioridad: baja, pantalla: pin, que: "con el PIN bloqueado, más de la mitad de la pantalla queda vacía arriba", arreglo: "limitar el alto de la cabecera en ese estado", dueno: coco}
+decision_pendiente: "Los estados vacíos: dibujo abstracto de la marca (recomendado) o personajes doodle de mango. Mezclarlos rompería la marca"
+correccion: "la auditoría anterior de Entrada (15 de 15) no revisaba la posición del disco; por eso no detectó M1"
