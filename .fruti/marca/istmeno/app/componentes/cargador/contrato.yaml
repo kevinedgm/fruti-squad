@@ -15,6 +15,7 @@ kiwi:
     fallo: "se detiene; dice causa, qué pasó con lo capturado, y ofrece Reintentar y Volver"
   adaptacion: {compact: "al centro, 136 px", medium: "al centro, 168 px", expanded: "igual que medium"}
   fuente: {tiempos: "inferencia, por medir en uso real", bloqueo: regla}
+  enjambre: {abrir_app: "completo, toda la pantalla (fondo opaco)", guardar: "discreto, 220 partículas junto al isotipo (fondo velo)", decision: usuario}
 lima:
   disposicion: new
   reutiliza: [Boton, Enlace, tokens]

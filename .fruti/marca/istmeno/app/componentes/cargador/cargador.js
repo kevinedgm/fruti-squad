@@ -8,20 +8,21 @@ const Cargador=(()=>{
   const VEL=(()=>{const N=96,b=(s,p,q)=>3*(1-s)**2*s*p+3*(1-s)*s*s*q+s**3,X=[],Y=[],v=[];for(let i=0;i<=400;i++){X.push(b(i/400,.6,.3));Y.push(b(i/400,.05,1))}
     const en=x=>{let k=1;while(k<400&&X[k]<x)k++;return Y[k-1]+(Y[k]-Y[k-1])*(x-X[k-1])/((X[k]-X[k-1])||1)};for(let i=0;i<N;i++)v.push(en((i+1)/N)-en(i/N));const m=Math.max(...v);return v.map(x=>x/m)})();
   const vel=ms=>VEL[Math.floor(((ms%2400+2400)%2400)/25)];
-  function enjambre(d){const lienzo=d.querySelector('.cargador__enjambre'),simbolo=d.querySelector('.cargador__simbolo'),cx=lienzo.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const zonas=[d.querySelector('[role=status]'),d.querySelector('.cargador__acciones')],debil=(navigator.hardwareConcurrency||4)<=4,total=Math.round(Math.min(debil?2400:6500,Math.max(1200,innerWidth*innerHeight/(debil?160:120)))),P=[];
+  // completo: toda la pantalla, al abrir la app. Discreto: pocas y cerca, al guardar (pasa muchas veces al día).
+  function enjambre(d,completo){const lienzo=d.querySelector('.cargador__enjambre'),simbolo=d.querySelector('.cargador__simbolo'),cx=lienzo.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const zonas=[d.querySelector('[role=status]'),d.querySelector('.cargador__acciones')],debil=(navigator.hardwareConcurrency||4)<=4,total=!completo?220:Math.round(Math.min(debil?2400:6500,Math.max(1200,innerWidth*innerHeight/(debil?160:120)))),P=[];
     for(let i=0;i<total;i++)P.push({a:Math.random()*6.283,k:Math.random()**1.15,o:0,f:Math.random()*6.283,g:.6+Math.random()*.9,c:i%9,x:null,y:null});
     let n=total,W=0,H=0,dpr=1,vivo=true,antes=0,t0=0,modo='gira',desde=0,lentos=0,color='';
     const medir=()=>{dpr=Math.min(devicePixelRatio||1,innerWidth>900?1.5:2);W=innerWidth;H=innerHeight;lienzo.width=W*dpr;lienzo.height=H*dpr;const r=simbolo.getBoundingClientRect(),lejos=Math.hypot(Math.max(r.left+r.width/2,W-r.left-r.width/2),Math.max(r.top+r.height/2,H-r.top-r.height/2))/(simbolo.offsetWidth/100);
       // hasta la esquina más lejana
-      P.forEach(p=>{p.x=null;p.o=p.k*(lejos-20);p.b=1-.72*p.k})};
+      P.forEach(p=>{p.x=null;p.o=p.k*(completo?lejos-20:46);p.b=completo?1-.72*p.k:.8-.62*p.k})};
     function cuadro(ahora){if(!vivo)return;const dt=Math.min(ahora-antes||16,50)/1000;
       // si el teléfono no alcanza, usa menos partículas
       if(ahora-antes>42&&antes)lentos++;else lentos=Math.max(0,lentos-1);if(lentos>12&&n>300){n=Math.floor(n*.7);lentos=0}antes=ahora;
       const r=simbolo.getBoundingClientRect(),u=simbolo.offsetWidth/100,ox=r.left+r.width*.49,oy=r.top+r.height*.417,t=ahora-t0,s=modo==='gira'?0:Math.min(1,(ahora-desde)/600),e=s*s*(3-2*s);
       const nace=quieto?1:Math.min(1,t/900),L=Array.from({length:9},()=>[[],[],[]]),Z=zonas.filter(z=>!z.hidden).map(z=>z.getBoundingClientRect());
       for(let i=0;i<n;i++){const p=P[i],v=quieto?0:vel(t-p.o*3);
-        p.a+=(.12+4.6*v)/(1+p.o/70)*p.g*dt;const sen=Math.sin(p.a),abajo=Math.max(0,sen+.25)/1.25;
+        p.a+=(.12+(completo?4.6:2.6)*v)/(1+p.o/70)*p.g*dt;const sen=Math.sin(p.a),abajo=Math.max(0,sen+.25)/1.25;
         let R=35+17*Math.min(1,abajo*1.6)+p.o*(.55+.45*nace)+7*v+3.2*Math.sin(p.f+t*.0013*p.g+p.a*2);
         if(modo==='absorbe')R*=1-e;if(modo==='dispersa')R*=1+e*.7;
         const X=ox+R*u*Math.cos(p.a),Y=oy+R*u*sen;let al=p.b*nace*(modo==='gira'?1:1-e);
@@ -43,7 +44,7 @@ const Cargador=(()=>{
     const reposar=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;d.querySelectorAll('.jic-cargando__cuenco,.jic-cargando__circulo,.jic-cargando__holgura').forEach(p=>{const de=getComputedStyle(p).transform;p.animate([{transform:de},{transform:'none'}],{duration:T.reposo,easing:'cubic-bezier(.2,.8,.2,1)'})})};
     const poner=(e,a,b,p,s)=>{if(ICONO[e]&&!ICONO[d.dataset.estado]){reposar();E2.fin(e==='listo'?'absorbe':'dispersa')}d.dataset.estado=e;q('.cargador__texto span').textContent=a;q('.cargador__texto i').innerHTML=ICONO[e]||'';q('.cargador__detalle').textContent=b||'';q('.cargador__detalle').hidden=!b;
       B.hidden=!p;E.hidden=!s;A.hidden=!p&&!s;if(p){B.textContent=p[0];B.onclick=p[1]}if(s){E.textContent=s[0];E.onclick=s[1]}salida=s?s[1]:null};
-    const E2=enjambre(d);const ver=()=>{if(!visto){visto=performance.now();d.dataset.visible='';E2.empezar()}};
+    const E2=enjambre(d,fondo==='opaco');const ver=()=>{if(!visto){visto=performance.now();d.dataset.visible='';E2.empezar()}};
     const cerrar=()=>{if(!vivo)return;vivo=false;limpia();delete d.dataset.visible;d.dataset.fondo='velo';const fin=()=>{E2.parar();d.close();d.remove()};visto&&!matchMedia('(prefers-reduced-motion:reduce)').matches?setTimeout(fin,320):fin()};
     // respeta el mínimo visible para que no parpadee
     const alMinimo=f=>{limpia();const falta=visto?T.minimo-(performance.now()-visto):0;falta>0?luego(f,falta):f()};
