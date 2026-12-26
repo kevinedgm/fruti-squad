@@ -1,0 +1,20 @@
+artefacto: inicio
+ronda: r01
+agente: lima
+tipo: view
+veredicto_f2: aprobado
+clasificacion:
+  - {pieza: Armazon, disposicion: new, donde: app/componentes/armazon, motivo: "lo usarán todas las pantallas de trabajo", api: {props: [activo], slots: [contenido]}, regla: "un solo nav en el HTML; el tamaño decide dónde va"}
+  - {pieza: Iconos, disposicion: new, donde: app/componentes/iconos, nota: "agave, horno, molino y tina reutilizados de pulz-iconos; inicio, medir, alambique, botella y más son provisionales y pasan por Picto"}
+  - {pieza: Aviso, disposicion: reuse, donde: app/componentes/base.css, nota: "se movió desde Entrada sin cambio visual"}
+  - {pieza: Cargador, disposicion: reuse, nota: "fondo velo, enjambre discreto"}
+  - {pieza: FilaTarea, disposicion: local, nota: "candidata a compartirse con Producción"}
+  - {pieza: Etapa, disposicion: local}
+tokens: {reutiliza: final/istmeno-tokens.css, agregados: [], medida_y_movimiento: "propuestos en entrada r01, siguen por aprobar"}
+ley_de_color:
+  - "estado siempre con icono y texto: atrasada en error, pendiente en aviso, lista en info, hecho en grafito"
+  - "una sola acción llena"
+accesibilidad: {norma: "WCAG 2.2 AA", objetivo_min: 44, criterios: [1.3.1, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 2.4.1, 2.4.3, 2.4.7, 2.4.11, 2.5.8, 4.1.3], movimiento_reducido: "todo estático"}
+verificar_en: [320, 390, 834, 1024, 1440, 844x390]
+sin_resolver: [I1, I2, I3, I4, marco_de_produccion]
+siguiente: coco

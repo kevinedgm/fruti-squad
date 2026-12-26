@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const out=process.argv[2],S=+process.argv[3]||1;
+(async()=>{const b=await chromium.launch(),u='file://'+__dirname+'/inicio.html';
+await Promise.all([['reposo',390,844,''],['abajo',390,844,'','fin'],['listo',390,844,'listo'],['red',390,844,'red'],['cargando',390,844,'cargando'],['vacio',390,844,'vacio'],['largo',390,844,'largo'],['chico',320,568,''],['bajo',844,390,''],['mediano',834,1112,''],['amplio',1440,900,''],['amplio-listo',1440,900,'listo'],['amplio-red',1440,900,'red']].map(async([n,w,h,k,f])=>{
+const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:S});p.on('pageerror',e=>console.log(n,e.message));await p.goto(u+'#'+k);if(f){await p.click('summary');await p.evaluate(()=>scrollTo(0,99999))}await p.waitForTimeout(1200);await p.screenshot({path:`${out}/${n}.png`});await p.close()}));await b.close()})()

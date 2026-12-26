@@ -1,0 +1,14 @@
+{"artefacto":"inicio","ronda":"r01","auditor":"coco","metodo":"auditar.cjs en Chromium: 7 estados x 7 tamaños (320, 390, 600, 834, 1024, 1440 y 844x390) y recorrido completo",
+"resultados":[
+{"rule_id":"A11Y-SEMANTICS-001","status":"pass","evidence":"nav, main, header, ol, ul, details y button nativos; enlace para saltar al contenido; revisión de código"},
+{"rule_id":"A11Y-FOCUS-001","status":"pass","evidence":"foco visible; la barra inferior no tapa el elemento con foco; al terminar una tarea pasa a la siguiente"},
+{"rule_id":"A11Y-TARGET-001","status":"pass","evidence":"44 px o más"},
+{"rule_id":"RESP-OVERFLOW-001","status":"pass","evidence":"49 combinaciones; letra 200 % a 320, 390 y 1440 px"},
+{"rule_id":"DS-TOKEN-001","status":"pass","evidence":"sin colores literales; medida y movimiento usan tokens propuestos"},
+{"rule_id":"DS-REGISTRY-001","status":"not-run","evidence":"no existe registro de componentes del proyecto","owner":"lima"},
+{"rule_id":"VIS-HIERARCHY-001","status":"pass","evidence":"una sola acción llena"},
+{"rule_id":"ADAPT-COMPOSITION-001","status":"pass","evidence":"barra inferior, riel y barra lateral con el mismo nav"}],
+"contraste_texto_min":6.0,
+"nota":"a 320 px con letra al 200 %, las etiquetas de la barra inferior crecen hasta 165 %",
+"no_ejecutado":["teléfono real","Safari","lector de pantalla","prueba con el equipo"],
+"pendientes":["I1 etapas","I2 todo o solo lo suyo","I3 registro sin señal","I4 contenido de Más","iconos provisionales por Picto"]}

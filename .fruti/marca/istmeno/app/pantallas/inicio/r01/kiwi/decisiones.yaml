@@ -1,0 +1,37 @@
+artefacto: inicio
+ronda: r01
+agente: kiwi
+fidelidad: F2
+brief:
+  enunciado: "Quien trabaja en la destilería necesita saber al abrir la app qué le toca hacer hoy, porque una tina sin medir a tiempo echa a perder el lote."
+  pregunta_de_diseno: "¿Se sabe en un vistazo qué es lo siguiente y se empieza con un toque?"
+  verbo: "atender la siguiente tarea"
+  resultado_verificable: "La tarea sale de la lista, pasa a Hecho hoy y baja la cuenta"
+  dominante: "la primera tarea pendiente"
+hechos:
+  - "El usuario pidió inicio con barra de navegación en móvil y barra lateral en escritorio"
+  - "Equipo interno, cada quien con su celular, solo tema claro (usuario)"
+supuestos:
+  - "Seis etapas, vocabulario de estado y destinos tomados de la documentación de PULZ (mezcal): falta que el usuario los confirme para ISTMEÑO"
+  - "Todos ven las tareas de todo el palenque, no solo las suyas"
+incognitas:
+  - {id: I1, pregunta: "¿ISTMEÑO sigue esas seis etapas?", cambia: "la sección En proceso"}
+  - {id: I2, pregunta: "¿Cada quien ve todo o solo lo suyo?", cambia: "la lista y la cuenta"}
+  - {id: I3, pregunta: "¿Se puede registrar sin señal?", cambia: "hoy el aviso solo dice de cuándo son los datos"}
+  - {id: I4, pregunta: "¿Qué va dentro de Más?", cambia: "en celular ahí vive Lotes"}
+riesgo: {medir: "reversible (se corrige)", avanzar: "cambia de etapa: conviene confirmar o deshacer; se define al diseñar Avanzar"}
+decisiones:
+  - {id: D1, choice: "inicio = lista de lo que toca hoy, no tablero de cifras", source: product-context, because: "una cifra informa; una tarea se atiende", alternatives_rejected: ["tarjetas de indicadores"], status: proposed}
+  - {id: D2, choice: "orden: atrasada, pendiente hoy, lista para avanzar", source: product-context, because: "lo que puede echarse a perder sube", status: proposed}
+  - {id: D3, choice: "solo el botón de la primera tarea va lleno", source: inference, because: "señala por dónde empezar", status: proposed}
+  - {id: D4, choice: "una sola navegación que cambia de lugar: abajo, riel, lateral", source: rule, because: "mismo orden y mismo foco en todos los tamaños", status: proposed}
+  - {id: D5, choice: "celular 4 destinos; riel y lateral 5 (suma Lotes)", source: product-context, because: "cuatro caben con etiqueta a 320", status: proposed}
+  - {id: D6, choice: "la Jícara de la cabecera muestra el avance del día", source: inference, because: "continúa el PIN y cuenta un dato real, también escrito", status: proposed}
+  - {id: D7, choice: "más de 5 tareas: se muestran 5 y «Ver las N»", source: inference, because: "el proceso queda a la vista", status: proposed}
+matriz:
+  - {elemento: navegacion, compact: "barra fija abajo, 4", medium: "riel de 96, 5", expanded: "lateral de 248, 5 y la cuenta"}
+  - {elemento: tareas, compact: "primero, ancho completo", medium: igual, expanded: "columna izquierda"}
+  - {elemento: proceso, compact: "cuadrícula de 3", medium: "fila de 6", expanded: "columna derecha, como recorrido"}
+  - {elemento: cuenta, compact: "cabecera", medium: "cabecera", expanded: "pie de la barra lateral"}
+estados: [reposo, guardando, listo, vacio, muchas, cargando, sin_senal, contenido_largo, letra_200]
+siguiente: lima
