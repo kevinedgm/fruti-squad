@@ -1,5 +1,5 @@
 marca: istmeno
-etapa: version_pequena_logo
+etapa: icono_app
 decisiones:
   logo: se queda igual (oro #DFA015, calado de triángulos)
   usuarios: equipo interno (producción, lotes, trazabilidad)
@@ -9,6 +9,7 @@ material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; 
   color: congelado (ronda 3, opción 1): acción principal en tinta; granate y oro solo en identidad; estados con su tono e icono; oro nunca es estado → final/istmeno-tokens.css
   tipografia: Archivo (OFL), una familia, cifras tabulares
   roles_color: congelados (ronda 4): superficies fondo/superficie/hundida/hover/seleccion/marca/inversa; acento granate solo en enlaces, pestaña, selección y foco; oro solo en la banda
+  logo_pequeno: autorizado; mismas letras y tilde con el calado relleno (9 de 426 contornos); original ≥48 px de alto, pequeña por debajo; archivos en fuentes/ (ignorado): logo-pequeno.svg, logo-recorte.svg
   descartado: verde (dirección B agave)
 rondas:
   color_c04: {roles: color/c04/roles.py, contrastes: 21 pares AA, banco: color/c04/banco.html}
@@ -20,4 +21,3 @@ unresolved:
   - "Skill refactoring-ui no instalada: principios aplicados desde conocimiento general"
   - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
   - "Supuesto: Istmo de Tehuantepec y huipil como origen del calado (confirmar)"
-  - "El calado del logo se vuelve ruido por debajo de ~40 px de alto (cabecera de la app, icono): ¿se permite una versión pequeña sin calado?"
