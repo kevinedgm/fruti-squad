@@ -1,5 +1,5 @@
 :root{
-  /* ISTMEÑO · color congelado (ronda 3, opción 1). Solo tema claro. */
+  /* ISTMEÑO · tokens congelados. Solo tema claro. Escalas: color/c03; roles: color/c04. */
   --ist-neutro-50:#FAF6F3;
   --ist-neutro-100:#F1E9E6;
   --ist-neutro-200:#DBD2CE;
@@ -70,20 +70,39 @@
   --ist-info-700:#004F7C;
   --ist-info-800:#02395A;
   --ist-info-900:#01253D;
-  /* roles */
-  --ist-papel:var(--ist-neutro-50);
-  --ist-superficie:#FFFFFF;
-  --ist-linea:var(--ist-neutro-200);
-  --ist-borde-control:var(--ist-neutro-500);
-  --ist-texto:var(--ist-neutro-900);
-  --ist-texto-2:var(--ist-neutro-600);
+  /* superficies */
+  --ist-s-fondo:var(--ist-neutro-50);
+  --ist-s-superficie:#FFFFFF;
+  --ist-s-hundida:var(--ist-neutro-100);
+  --ist-s-hover:var(--ist-neutro-50);
+  --ist-s-seleccion:var(--ist-granate-50);
+  --ist-s-marca:var(--ist-granate-800);
+  --ist-s-inversa:var(--ist-neutro-900);
+  /* acentos */
+  --ist-a-acento:var(--ist-granate-700);
+  --ist-a-acento-hover:var(--ist-granate-800);
+  --ist-a-acento-suave:var(--ist-granate-100);
+  --ist-a-acento-linea:var(--ist-granate-300);
+  --ist-a-oro:#DFA015;
+  /* contraste: texto, líneas y foco */
+  --ist-t-texto:var(--ist-neutro-900);
+  --ist-t-texto-2:var(--ist-neutro-600);
+  --ist-t-texto-3:var(--ist-neutro-600);
+  --ist-t-deshabilitado:var(--ist-neutro-400);
+  --ist-t-linea:var(--ist-neutro-200);
+  --ist-t-linea-fuerte:var(--ist-neutro-300);
+  --ist-t-borde-control:var(--ist-neutro-500);
+  --ist-t-sobre-marca:#FFFFFF;
+  --ist-t-sobre-marca-2:var(--ist-granate-100);
+  --ist-t-sobre-inversa:#FFFFFF;
+  --ist-t-sobre-inversa-2:var(--ist-neutro-300);
+  --ist-t-sobre-acento:#FFFFFF;
+  --ist-t-foco:var(--ist-granate-700);
+  /* acción principal: tinta */
   --ist-accion:var(--ist-neutro-900);
-  --ist-sobre-accion:#FFFFFF;
   --ist-accion-hover:var(--ist-neutro-800);
-  --ist-marca:var(--ist-granate-800);
-  --ist-marca-texto:var(--ist-granate-700);
-  --ist-oro-logo:#DFA015;
-  --ist-foco:var(--ist-granate-700);
+  --ist-sobre-accion:#FFFFFF;
+  /* estados (siempre con icono) */
   --ist-error:var(--ist-error-700);
   --ist-error-fondo:var(--ist-error-50);
   --ist-error-borde:var(--ist-error-300);
@@ -95,7 +114,18 @@
   --ist-exito:var(--ist-exito-800);
   --ist-exito-fondo:var(--ist-exito-100);
   --ist-exito-borde:var(--ist-exito-300);
+  --ist-exito-icono:var(--ist-exito-700);
   --ist-info:var(--ist-info-800);
   --ist-info-fondo:var(--ist-info-100);
   --ist-info-borde:var(--ist-info-300);
+  --ist-info-icono:var(--ist-info-700);
+  /* sombras de superficie (tinta cálida) */
+  --ist-sombra-1:0 1px 2px rgba(41,33,29,.06),0 2px 8px rgba(41,33,29,.05);
+  --ist-sombra-2:0 6px 20px rgba(41,33,29,.25);
+  /* tipografía: Archivo (OFL) con cifras tabulares */
+  --ist-fuente:'Archivo',system-ui,sans-serif;
+  --ist-peso-texto:400;
+  --ist-peso-medio:600;
+  --ist-peso-fuerte:700;
+  --ist-cifras:tabular-nums;
 }

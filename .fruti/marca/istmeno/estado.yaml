@@ -1,14 +1,17 @@
 marca: istmeno
-etapa: tipografia
+etapa: version_pequena_logo
 decisiones:
   logo: se queda igual (oro #DFA015, calado de triángulos)
   usuarios: equipo interno (producción, lotes, trazabilidad)
   nombre: ISTMEÑO es la destilería
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
   tema: solo claro (sin modo oscuro), decisión del usuario
-  color: congelado (ronda 3, opción 1): acción principal en tinta; granate y oro solo en identidad; estados con su tono e icono; oro nunca es estado → final/istmeno-color.css
+  color: congelado (ronda 3, opción 1): acción principal en tinta; granate y oro solo en identidad; estados con su tono e icono; oro nunca es estado → final/istmeno-tokens.css
+  tipografia: Archivo (OFL), una familia, cifras tabulares
+  roles_color: congelados (ronda 4): superficies fondo/superficie/hundida/hover/seleccion/marca/inversa; acento granate solo en enlaces, pestaña, selección y foco; oro solo en la banda
   descartado: verde (dirección B agave)
 rondas:
+  color_c04: {roles: color/c04/roles.py, contrastes: 21 pares AA, banco: color/c04/banco.html}
   tipo_t01: {opciones: [a nunito, b ibm plex sans, c archivo], banco: tipografia/t01/banco.html, fuentes: fuentes/tipos (no versionadas)}
   color_c01: {direcciones: [a terciopelo, b agave, c barro], contrastes: todos pasan AA, banco: color/c01/banco.html, resultado: B descartada; sin oscuro}
   color_c02: {direcciones: [a granate, c barro], solo_claro: true, banco: color/c02/banco.html}
