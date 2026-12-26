@@ -13,6 +13,7 @@ decisiones:
   app_marca: "nueva identidad propia para la app, inspirada en el logo ISTMEÑO (moderna, disruptiva), con logo pictórico"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
+  isotipo_i03: {base: "contracambio (elegido por el usuario)", variaciones: [5a vasija, 5b jícara, 5c triángulo], recomendado: "5b", banco: "app/isotipo/i03/banco.html"}
   emblema_s03: {desde_cero: true, direcciones: [a sello del palenque, b alambique en el arco, c jima], banco: "app/simbolo/s03/banco.html", nota: "mango no hace logotipos y picto hace iconos de UI; se usa el método de construcción de picto", resultado: "rechazada, se ve horrible"}
   isotipo_i02: {bn: true, abstractos: [corte, vapor, giro, telar, contracambio, papel recortado], recomendado: "contracambio", banco: "app/isotipo/i02/banco.html"}
   isotipo_i01: {bn: true, investigacion: "app/isotipo/referencias.md", propuestas: [gota de agave, lote de agave, sol del istmo], banco: "app/isotipo/i01/banco.html", resultado: "descartada por literal; el usuario pide abstracción"}
