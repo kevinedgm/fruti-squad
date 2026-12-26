@@ -1,0 +1,38 @@
+artefacto: medir
+ronda: r01
+agente: kiwi
+fidelidad: F2
+brief:
+  enunciado: "Quien cuida la fermentación necesita anotar azúcar y temperatura junto a la tina, porque de esa lectura depende cuándo destilar."
+  pregunta_de_diseno: "¿Se anota una tina en segundos y se detecta una lectura mal escrita antes de guardarla?"
+  verbo: "anotar la medición de una tina"
+  resultado_verificable: "La tina pasa a Medidas hoy con sus dos valores, hora y persona"
+  dominante: "los dos campos"
+hechos:
+  - "Se miden °Brix y °C, con decimal, contra un rango y contra la medición anterior (documentación de PULZ)"
+  - "El máximo de 40 °C aparece en el kit de PULZ como ejemplo"
+supuestos:
+  - "Una medición por tina al día"
+  - "Límites imposibles: °Brix fuera de 0 a 30 y °C fuera de 0 a 60"
+  - "Que el azúcar suba respecto a la anterior es raro en fermentación: se avisa, no se impide"
+  - "La hora guardada es la del momento de guardar"
+incognitas:
+  - {id: M1, pregunta: "¿Qué rango de °Brix y °C es normal, y cambia según el día o el maguey?", cambia: "los avisos"}
+  - {id: M2, pregunta: "¿Se mide algo más: pH, densidad, olor, foto?", cambia: "los campos"}
+  - {id: M3, pregunta: "¿Cuántas veces al día?", cambia: "qué cuenta como medida"}
+  - {id: M4, pregunta: "¿Se puede guardar sin señal y enviar después?", cambia: "hoy conserva lo escrito y pide reintentar"}
+  - {id: M5, pregunta: "¿Quién puede corregir y hasta cuándo? ¿Queda registro del valor anterior?", cambia: "Corregir; importa para la trazabilidad"}
+riesgo: {guardar: "reversible con Corregir", corregir: "cambia un dato de trazabilidad: falta definir el historial"}
+decisiones:
+  - {id: D1, choice: "teclado numérico del teléfono, no uno propio", source: inference, because: "ya lo conocen, permite dictar y pegar", alternatives_rejected: ["teclado propio como el del PIN", "botones de más y menos desde el valor anterior: invitan a copiarlo sin medir"], status: proposed}
+  - {id: D2, choice: "campos vacíos, con el valor anterior debajo", source: inference, because: "sirve para comparar sin dar una respuesta lista", status: proposed}
+  - {id: D3, choice: "tres niveles: imposible impide, raro avisa, normal dice cuánto cambió", source: product-context, because: "un punto olvidado (82 por 8.2) se corrige con un toque y lo inusual pero real se puede guardar", status: proposed}
+  - {id: D4, choice: "al guardar se ofrece la siguiente tina, no se abre sola", source: inference, because: "evita anotar en la tina equivocada", status: proposed}
+  - {id: D5, choice: "la gráfica muestra la lectura mientras se escribe", source: inference, because: "un dato fuera de lugar se ve antes de guardar", status: proposed}
+  - {id: D6, choice: "lo escrito en una tina se conserva al cambiar a otra", source: inference, because: "no se pierde trabajo", status: proposed}
+matriz:
+  - {elemento: tinas, compact: "pantalla propia", medium: "pantalla propia", expanded: "columna izquierda"}
+  - {elemento: medicion, compact: "pantalla propia, cabecera reducida al logo", medium: igual, expanded: "columna derecha"}
+  - {elemento: teclado, compact: "se ocultan cabecera y navegación; quedan tina, campos y Guardar"}
+estados: [lista, por_medir, escrita, imposible, raro, caliente, falta, guardando, guardada, corregir, todas, vacio, cargando, sin_senal, primera, contenido_largo, letra_200]
+siguiente: lima

@@ -1,0 +1,34 @@
+/* ISTMEÑO · Página de trabajo: cabecera con la Jícara, láminas, vacíos y nota. La comparten Inicio y Medir */
+.zona{min-width:0;--margen:var(--ist-esp-4);--d:132px}
+/* cabecera: la jícara se llena con lo hecho del día */
+.cabecera{position:relative;overflow:hidden;background:var(--ist-s-marca);color:var(--ist-t-sobre-marca);padding:calc(var(--ist-esp-4) + env(safe-area-inset-top)) var(--margen) 52px}
+.cabecera__barra{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--ist-esp-4)}
+.cabecera__logo svg{display:block;height:36px;width:auto}
+.cabecera__texto{position:relative;z-index:1;max-width:calc(100% - var(--d) - var(--ist-esp-2))}
+h1{font:var(--ist-letra-titulo);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1:focus{outline:0}
+.cabecera p{margin:var(--ist-esp-1) 0 0;font:var(--ist-letra-chica);color:var(--ist-t-sobre-marca-2)}
+.jicara{position:absolute;right:var(--margen);bottom:-1px;width:var(--d);height:calc(var(--d)*5/6);overflow:visible}
+.disco{fill:var(--ist-a-marca);transform:translateY(calc(var(--baja,45)*1px));transition:transform 900ms var(--ist-mov-curva)}
+.hoja{fill:var(--ist-s-fondo);stroke:var(--ist-s-marca);stroke-width:5.2;paint-order:stroke}
+.lamina{margin:0;padding:0;list-style:none;background:var(--ist-s-superficie);border:1px solid var(--ist-t-linea);border-radius:var(--ist-radio-control);box-shadow:var(--ist-sombra-1);overflow:hidden}
+.lamina>li+li{border-top:1px solid var(--ist-t-linea)}
+.burbuja{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--ist-s-hundida)}
+.boton--segundo{background:var(--ist-s-superficie);color:var(--ist-t-texto);box-shadow:inset 0 0 0 1.5px var(--ist-t-borde-control)}
+.boton--segundo:hover{background:var(--ist-s-hundida)}
+.vacio{display:grid;justify-items:center;gap:var(--ist-esp-2);padding:var(--ist-esp-5);text-align:center}
+.dibujo{width:7.5rem;max-width:100%;height:auto;margin-bottom:var(--ist-esp-1)}
+.vacio h3{font:var(--ist-letra-bloque);margin:0}.vacio p{margin:0;color:var(--ist-t-texto-2);text-wrap:balance}
+.vacio .boton{width:auto;margin-top:var(--ist-esp-2)}
+/* carga: conserva la estructura */
+.hueso{display:block;height:1rem;border-radius:var(--ist-esp-1);background:var(--ist-s-hundida);animation:latir 1.4s ease-in-out infinite alternate}
+@keyframes latir{to{opacity:.45}}
+.nota{position:fixed;z-index:3;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);margin:0;padding:var(--ist-esp-3) var(--ist-esp-4);border-radius:var(--ist-radio-control);background:var(--ist-s-inversa);color:var(--ist-t-sobre-inversa);font:var(--ist-letra-chica);box-shadow:var(--ist-sombra-2)}
+.nota:empty{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ist-esp-5);max-width:1180px;padding:var(--ist-esp-3) var(--margen) var(--ist-esp-5)}
+main:focus{outline:0}
+h2{font:var(--ist-letra-bloque);margin:0 0 var(--ist-esp-3)}
+@media (max-width:359px){.zona{--d:104px}}
+@media (min-width:600px){.zona{--margen:var(--ist-esp-5);--d:168px}.cabecera__logo{display:none}.cabecera__barra{position:absolute;z-index:2;right:var(--margen);top:var(--ist-esp-4);margin:0}.cabecera{padding-top:var(--ist-esp-6);padding-bottom:64px}.jicara{right:calc(var(--margen) + 72px)}.cabecera__texto{max-width:calc(100% - var(--d) - 96px)}.nota{bottom:var(--ist-esp-5)}}
+@media (min-width:1024px){.zona{--margen:var(--ist-esp-6);--d:200px}.jicara{right:10%}.cabecera{padding-top:44px;padding-bottom:76px}}
+@media (forced-colors:active){.disco{fill:CanvasText}.boton{border:1.5px solid ButtonText}}

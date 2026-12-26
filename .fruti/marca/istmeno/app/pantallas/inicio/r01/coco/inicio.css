@@ -1,23 +1,5 @@
-/* ISTMEÑO · Inicio (Hoy). Solo composición; navegación en componentes/armazon */
-.zona{min-width:0;--margen:var(--ist-esp-4);--d:132px}
-/* cabecera: la jícara se llena con las tareas hechas del día */
-.cabecera{position:relative;overflow:hidden;background:var(--ist-s-marca);color:var(--ist-t-sobre-marca);padding:calc(var(--ist-esp-4) + env(safe-area-inset-top)) var(--margen) 52px}
-.cabecera__barra{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--ist-esp-4)}
-.cabecera__logo svg{display:block;height:36px;width:auto}
-.cabecera__texto{position:relative;z-index:1;max-width:calc(100% - var(--d) - var(--ist-esp-2))}
-h1{font:var(--ist-letra-titulo);letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1:focus{outline:0}
-.cabecera p{margin:var(--ist-esp-1) 0 0;font:var(--ist-letra-chica);color:var(--ist-t-sobre-marca-2)}
-.jicara{position:absolute;right:var(--margen);bottom:-1px;width:var(--d);height:calc(var(--d)*5/6);overflow:visible}
-.disco{fill:var(--ist-a-marca);transform:translateY(calc(var(--baja,45)*1px));transition:transform 900ms var(--ist-mov-curva)}
-.hoja{fill:var(--ist-s-fondo);stroke:var(--ist-s-marca);stroke-width:5.2;paint-order:stroke}
+/* ISTMEÑO · Inicio (Hoy). Solo composición; lo compartido en componentes/pagina y armazon */
 
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ist-esp-5);max-width:1180px;padding:var(--ist-esp-3) var(--margen) var(--ist-esp-5)}
-main:focus{outline:0}
-h2{font:var(--ist-letra-bloque);margin:0 0 var(--ist-esp-3)}
-.lamina{margin:0;padding:0;list-style:none;background:var(--ist-s-superficie);border:1px solid var(--ist-t-linea);border-radius:var(--ist-radio-control);box-shadow:var(--ist-sombra-1);overflow:hidden}
-.lamina>li+li{border-top:1px solid var(--ist-t-linea)}
-.burbuja{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--ist-s-hundida)}
 /* tarea: qué es, por qué importa y un solo botón */
 .tarea{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--ist-esp-2) var(--ist-esp-3);padding:var(--ist-esp-3)}
 .tarea h3{font:var(--ist-letra-accion);margin:0;overflow-wrap:anywhere}
@@ -26,15 +8,9 @@ h2{font:var(--ist-letra-bloque);margin:0 0 var(--ist-esp-3)}
 .motivo .i{width:1.125rem;height:1.25rem}
 .motivo[data-tono=error]{color:var(--ist-error)}.motivo[data-tono=aviso]{color:var(--ist-aviso)}.motivo[data-tono=info]{color:var(--ist-info)}
 .tarea .boton{width:auto;min-width:6rem;min-height:var(--ist-objetivo);padding:var(--ist-esp-2) var(--ist-esp-3)}
-.boton--segundo{background:var(--ist-s-superficie);color:var(--ist-t-texto);box-shadow:inset 0 0 0 1.5px var(--ist-t-borde-control)}
-.boton--segundo:hover{background:var(--ist-s-hundida)}
 .tarea.se-va{animation:irse var(--ist-mov-medio) ease-in forwards}
 @keyframes irse{to{opacity:0;transform:translateX(24px)}}
 .todas{width:100%}
-.vacio{display:grid;justify-items:center;gap:var(--ist-esp-2);padding:var(--ist-esp-5);text-align:center}
-.dibujo{width:7.5rem;max-width:100%;height:auto;margin-bottom:var(--ist-esp-1)}
-.vacio h3{font:var(--ist-letra-bloque);margin:0}.vacio p{margin:0;color:var(--ist-t-texto-2);text-wrap:balance}
-.vacio .boton{width:auto;margin-top:var(--ist-esp-2)}
 /* proceso en el orden del trabajo */
 .etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:var(--ist-esp-2);margin:0;padding:0;list-style:none}
 .etapa{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 var(--ist-esp-2);height:100%;align-content:start;padding:var(--ist-esp-3);background:var(--ist-s-superficie);border:1px solid var(--ist-t-linea);border-radius:var(--ist-radio-control);box-shadow:var(--ist-sombra-1);color:inherit;text-decoration:none}
@@ -51,20 +27,13 @@ h2{font:var(--ist-letra-bloque);margin:0 0 var(--ist-esp-3)}
 .hechas li{display:flex;gap:var(--ist-esp-3);padding:var(--ist-esp-3) var(--ist-esp-4);border-top:1px solid var(--ist-t-linea)}
 .hechas li .i{padding:3px;border-radius:50%;background:var(--ist-exito-fondo);color:var(--ist-exito-icono)}
 .hechas li div{min-width:0;overflow-wrap:anywhere}.hechas li small{display:block;font:var(--ist-letra-chica);color:var(--ist-t-texto-2)}
-/* carga: conserva la estructura */
-.hueso{display:block;height:1rem;border-radius:var(--ist-esp-1);background:var(--ist-s-hundida);animation:latir 1.4s ease-in-out infinite alternate}
-@keyframes latir{to{opacity:.45}}
-.nota{position:fixed;z-index:3;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);margin:0;padding:var(--ist-esp-3) var(--ist-esp-4);border-radius:var(--ist-radio-control);background:var(--ist-s-inversa);color:var(--ist-t-sobre-inversa);font:var(--ist-letra-chica);box-shadow:var(--ist-sombra-2)}
-.nota:empty{display:none}
 
 /* según el espacio frente al tamaño de letra: primero baja el botón, luego se apila todo */
 main>section{container-type:inline-size;min-width:0}
 @container (max-width:19rem){.tarea{grid-template-columns:auto minmax(0,1fr)}.tarea .boton{grid-column:2;justify-self:start}}
 @container (max-width:14rem){.tarea{grid-template-columns:minmax(0,1fr)}.tarea .boton{grid-column:1;justify-self:stretch}}
-@media (max-width:359px){.zona{--d:104px}}
-@media (min-width:600px){.zona{--margen:var(--ist-esp-5);--d:168px}.cabecera__logo{display:none}.cabecera__barra{position:absolute;z-index:2;right:var(--margen);top:var(--ist-esp-4);margin:0}.cabecera{padding-top:var(--ist-esp-6);padding-bottom:64px}.jicara{right:calc(var(--margen) + 72px)}.cabecera__texto{max-width:calc(100% - var(--d) - 96px)}.nota{bottom:var(--ist-esp-5)}.tarea{padding:var(--ist-esp-4)}}
-@media (min-width:1024px){.zona{--margen:var(--ist-esp-6);--d:200px}.jicara{right:10%}.cabecera{padding-top:44px;padding-bottom:76px}
-main{grid-template-columns:minmax(0,1.7fr) minmax(16rem,1fr);gap:var(--ist-esp-5) var(--ist-esp-6);align-items:start}
+@media (min-width:600px){.tarea{padding:var(--ist-esp-4)}}
+@media (min-width:1024px){main{grid-template-columns:minmax(0,1.7fr) minmax(16rem,1fr);gap:var(--ist-esp-5) var(--ist-esp-6);align-items:start}
 .avisos{grid-column:1/-1}.proceso{grid-column:2;grid-row:var(--fila,1)/span 2}.con-aviso{--fila:2}
 /* con espacio, el proceso se lee como un recorrido */
 .etapas{grid-template-columns:minmax(0,1fr);gap:0;background:var(--ist-s-superficie);border:1px solid var(--ist-t-linea);border-radius:var(--ist-radio-control);box-shadow:var(--ist-sombra-1);padding:var(--ist-esp-2)}
@@ -74,4 +43,3 @@ main{grid-template-columns:minmax(0,1.7fr) minmax(16rem,1fr);gap:var(--ist-esp-5
 .etapa:has(small) span{grid-row:1;align-self:end}.etapa small{grid-column:2;grid-row:2;margin:0}
 .etapas li+li .etapa::before{content:"";position:absolute;left:calc(var(--ist-esp-3) + 1.375rem - 1px);top:-7px;height:14px;width:2px;background:var(--ist-t-linea-fuerte)}}
 @media (min-width:1024px) and (hover:hover){.etapa:hover{background:var(--ist-s-hundida)}}
-@media (forced-colors:active){.disco{fill:CanvasText}.boton{border:1.5px solid ButtonText}}

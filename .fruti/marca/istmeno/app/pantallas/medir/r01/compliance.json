@@ -1,0 +1,12 @@
+{"artefacto":"medir","ronda":"r01","auditor":"coco","metodo":"auditar.cjs en Chromium: 15 estados x 7 tamaños y recorridos completos; 67 pasan, 0 fallan",
+"resultados":[
+{"rule_id":"A11Y-SEMANTICS-001","status":"pass","evidence":"etiquetas, unidad y referencia unidas a cada campo; tabla equivalente a la gráfica"},
+{"rule_id":"A11Y-FOCUS-001","status":"pass","evidence":"foco visible, pasa al primer error y al nombre de la tina al guardar"},
+{"rule_id":"A11Y-TARGET-001","status":"pass","evidence":"44 px o más"},
+{"rule_id":"RESP-OVERFLOW-001","status":"pass","evidence":"105 combinaciones y letra 200 % a 320, 390 y 1440 px"},
+{"rule_id":"DS-TOKEN-001","status":"pass","evidence":"sin colores literales"},
+{"rule_id":"VIS-HIERARCHY-001","status":"pass","evidence":"una acción llena por vista"}],
+"contraste_texto_min":6.0,
+"corregido_en_la_ronda":["el toque en Usar o Guardar se perdía al redibujar el aviso","la ola no llegaba al borde en tableta ni en monitores de 1920 o más (también en Inicio)"],
+"no_ejecutado":["teléfono real y su teclado","Safari","lector de pantalla","uso junto a la tina"],
+"pendientes":["M1 rangos","M2 otros datos","M3 veces al día","M4 sin señal","M5 historial de correcciones"]}

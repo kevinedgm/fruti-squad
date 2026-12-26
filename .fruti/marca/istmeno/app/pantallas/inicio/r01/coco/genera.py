@@ -20,7 +20,7 @@ def html(css,js): return f'''<!doctype html>
 <script type="application/json" id="dibujos">{json.dumps(dict(listo=dibujos.dia_cumplido(),vacio=dibujos.cuenco_vacio()))}</script>
 {js}</body></html>'''
 L=lambda f:open(f).read(); R=lambda f:os.path.relpath(f,A)
-CSS=[M+'/final/istmeno-tokens.css']+[f'{C}/{x}.css' for x in ('base','armazon/armazon','cargador/cargador')]+[A+'/inicio.css']; JS=[C+'/cargador/cargador.js',A+'/inicio.js']
+CSS=[M+'/final/istmeno-tokens.css']+[f'{C}/{x}.css' for x in ('base','armazon/armazon','pagina/pagina','cargador/cargador')]+[A+'/inicio.css']; JS=[C+'/cargador/cargador.js',C+'/pagina/pagina.js',A+'/inicio.js']
 ff=lambda src:'<style>'+''.join(f"@font-face{{font-family:Archivo;font-weight:{w};src:url({src(w)});font-display:swap}}" for w in (400,600,700))+'</style>'
 b=lambda w:'data:font/ttf;base64,'+base64.b64encode(open(f'{M}/fuentes/tipos/Archivo-{w}.ttf','rb').read()).decode()
 open(A+'/inicio.html','w').write(html(ff(lambda w:R(f'{M}/fuentes/tipos/Archivo-{w}.ttf'))+''.join(f'<link rel="stylesheet" href="{R(c)}">' for c in CSS),''.join(f'<script src="{R(j)}"></script>' for j in JS)))

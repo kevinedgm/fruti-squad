@@ -17,6 +17,7 @@ decisiones:
   app_estados: "aviso amarillo (91°), error carmesí (15°), info azul, terminado en grafito sólido con ✓ (sin verde); siempre icono y texto"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
+  pantalla_medir_r01: {proceso: [kiwi, lima, coco], idea: "dos campos, un botón y la gráfica responde al escribir", carpeta: "app/pantallas/medir/r01", estado: "propuesta, falta aprobación"}
   pantalla_inicio_r01: {proceso: [kiwi, lima, coco], idea: "lista de lo que toca hoy; la Jícara se llena con lo hecho", carpeta: "app/pantallas/inicio/r01", navegacion: "app/componentes/armazon: barra abajo, riel, lateral", estado: "propuesta, falta aprobación"}
   pantalla_pin_r01: {proceso: [kiwi, lima, coco], idea: "el disco de la Jícara sube con cada número", carpeta: "app/pantallas/pin/r01", reglas_propuestas: "4 números, 5 intentos, contraseña como salida", estado: "propuesta, falta aprobación"}
   cabecera_marca: {carpeta: "app/componentes/marca", cambio: "logo completo, símbolo y nombre, en Entrada y PIN (usuario)"}
@@ -50,3 +51,4 @@ unresolved:
   - "PIN: cuándo se vuelve a pedir; comprobación en teléfono o servidor; huella o rostro; si es obligatorio"
   - "Inicio: etapas de ISTMEÑO; si cada quien ve todo o solo lo suyo; registro sin señal; contenido de Más; iconos provisionales por Picto"
   - "Auditoría de dibujo mango-r01: M1 a M4 corregidos; validar iconos con el equipo; M5 y M6 son sugerencias abiertas (app/auditorias/mango-r01.yaml)"
+  - "Medir: rangos normales, otros datos, veces al día, guardar sin señal, historial de correcciones"

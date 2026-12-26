@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const out=process.argv[2],S=+process.argv[3]||1;
+(async()=>{const b=await chromium.launch(),u='file://'+__dirname+'/medir.html',E=['','abierta','escrita','raro','caliente','decimal','falta','guardada','corregir','todas','vacio','cargando','red','primera','largo'];
+await Promise.all([...E.map(k=>[k||'lista',390,844,k]),['chico',320,568,'escrita'],['bajo',844,390,'escrita'],['mediano',834,1112,'escrita'],['teclado',390,844,'escrita',470],['amplio',1440,900,'escrita'],['amplio-guardada',1440,900,'guardada'],['amplio-vacio',1440,900,'vacio']].map(async([n,w,h,k,t])=>{
+const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:S});p.on('pageerror',e=>console.log(n,e.message));await p.goto(u+'#'+k);if(t){await p.focus('#temp');await p.setViewportSize({width:w,height:t})}await p.waitForTimeout(1200);await p.screenshot({path:`${out}/${n}.png`});await p.close()}));await b.close()})()
