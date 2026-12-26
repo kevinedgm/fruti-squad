@@ -3,7 +3,7 @@ F="".join(f"@font-face{{font-family:Archivo;src:url(../../fuentes/tipos/Archivo-
 L=[('24-034','Espadín','46.8','980','Palenque 1','info','● Destilando'),('24-033','Cuishe','49.1','420','Palenque 2','info','● Destilando'),('24-031','Espadín','47.5','1 240','Palenque 2','neutro','◐ Reposo'),
    ('24-030','Tobalá','51.2','380','Palenque 1','neutro','◐ Reposo'),('24-029','Espadín','48.0','2 115','Palenque 2','exito','✓ Envasado'),('24-027','Tepeztate','50.4','260','Palenque 1','exito','✓ Envasado')]
 filas=''.join(f'<tr{" class=sel" if a=="24-029" else ""}><td><b>{a}</b></td><td>{b}</td><td class=n>{c} %</td><td class=n>{d} L</td><td>{e}</td><td><span class=chip style="background:var(--ist-{k}-100);color:var(--ist-{k}-800)">{s}</span></td></tr>' for a,b,c,d,e,k,s in L)
-open('pantalla.html','w').write(f'''<!doctype html><meta charset=utf-8><title>ISTMEÑO · pantalla de lotes</title><link rel=stylesheet href="../../final/istmeno-tokens.css"><style>{F}
+open('pantalla.html','w').write(f'''<!doctype html><meta charset=utf-8><title>ISTMEÑO · pantalla de lotes</title><link rel=stylesheet href="tokens-granate.css"><style>{F}
 body{{margin:0;background:var(--ist-s-fondo);font:15px/1.45 var(--ist-fuente);color:var(--ist-t-texto);font-variant-numeric:var(--ist-cifras)}}
 .banda{{background:var(--ist-s-marca);height:60px;display:flex;align-items:center;gap:36px;padding:0 28px}}.banda img{{height:30px}}nav{{display:flex;gap:26px;height:100%}}nav a{{color:var(--ist-t-sobre-marca-2);font-weight:600;display:flex;align-items:center;border-bottom:3px solid transparent}}nav a.on{{color:#fff;border-color:var(--ist-a-oro)}}
 main{{padding:28px;display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}}h1{{grid-column:1/-1;margin:0;font-size:26px}}
