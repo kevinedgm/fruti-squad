@@ -1,6 +1,9 @@
 # Demo del Cargador: demo.html (enlaza) y fuentes/cargador-istmeno.html (un solo archivo).
 import os,base64
 A=os.path.dirname(os.path.abspath(__file__)); M=os.path.normpath(A+'/../../..'); L=lambda f:open(f).read()
+import re
+S=L(M+'/app/isotipo/i05/jicara-cargando.svg').strip().replace('\n','')
+J=re.sub(r'const SIMBOLO=`[^`]*`',lambda m:'const SIMBOLO=`'+S+'`',L(A+'/cargador.js')); open(A+'/cargador.js','w').write(J)
 CSS=[M+'/final/istmeno-tokens.css',A+'/../base.css',A+'/cargador.css']
 LOC='''*{box-sizing:border-box}body{margin:0;background:var(--ist-s-fondo);color:var(--ist-t-texto);font:var(--ist-letra-texto)}main{max-width:480px;margin:auto;padding:var(--ist-esp-5)}h1{font:var(--ist-letra-titulo);margin:0 0 var(--ist-esp-2)}main>p{margin:0 0 var(--ist-esp-5);color:var(--ist-t-texto-2)}.lista{display:grid;gap:var(--ist-esp-3)}.caso{padding:var(--ist-esp-4);background:var(--ist-s-superficie);border:1px solid var(--ist-t-linea);border-radius:var(--ist-radio-control)}.caso p{margin:0 0 var(--ist-esp-3);color:var(--ist-t-texto-2);font:var(--ist-letra-chica)}'''
 CASOS=[('normal','Guardar lote','Tarda 2 segundos y confirma.'),('rapido','Guardar rápido','Tarda 0.2 segundos: el overlay no aparece.'),('lento','Guardado lento','A los 8 segundos avisa y deja cancelar.'),('falla','Guardar sin señal','Falla, explica y deja reintentar.'),('abrir','Abrir la app','Fondo completo, después de entrar.')]

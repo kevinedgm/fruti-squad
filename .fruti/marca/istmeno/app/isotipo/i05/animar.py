@@ -1,4 +1,5 @@
 # Jícara animada. Círculo (r<=30) y cuenco (30<=r<=46) son concéntricos: girar cada pieza sobre ese centro nunca las encima.
+# La holgura va en una capa aparte: Chromium ignora la propiedad «scale» animada junto a «transform» en SVG.
 # «holgura» encoge el círculo mientras se mueve para que se siga viendo la separación.
 import sys; sys.dont_write_bytecode=True; sys.path[:0]=['../i04','../i03','../i02']
 from jicara import V
@@ -11,19 +12,21 @@ def d(p):
 cir,cue=sorted(g.geoms,key=lambda p:p.centroid.y)
 ANIM={
 'entrada':'''.jic-entrada__cuenco{animation:jic-entrada-cuenco 2s ease-in-out both}
-.jic-entrada__circulo{animation:jic-entrada-circulo 2s ease-in-out both,jic-entrada-holgura 2s ease-in-out both}
+.jic-entrada__circulo{animation:jic-entrada-circulo 2s ease-in-out both}
+.jic-entrada__holgura{animation:jic-entrada-holgura 2s ease-in-out both}
 @keyframes jic-entrada-cuenco{0%{opacity:0;transform:rotate(10deg)}14%{opacity:1}30%{transform:rotate(0)}36%{transform:translateY(3px) rotate(-3deg)}50%{transform:rotate(-13deg)}66%{transform:rotate(8deg)}81%{transform:rotate(-4deg)}92%{transform:rotate(1.5deg)}100%{transform:none}}
 @keyframes jic-entrada-circulo{0%{opacity:0;transform:translateY(-44px) rotate(-38deg);animation-timing-function:cubic-bezier(.55,0,.9,.5)}14%{opacity:1}34%{opacity:1;transform:translateY(0) rotate(0)}46%{transform:rotate(17deg)}62%{transform:rotate(-12deg)}77%{transform:rotate(7deg)}90%{transform:rotate(-2.5deg)}100%{transform:none}}
-@keyframes jic-entrada-holgura{0%,82%{scale:.91}100%{scale:1}}''',
+@keyframes jic-entrada-holgura{0%,82%{transform:scale(.91)}100%{transform:scale(1)}}''',
 'cargando':'''.jic-cargando__cuenco{animation:jic-cargando-cuenco 2.4s ease-in-out infinite}
-.jic-cargando__circulo{animation:jic-cargando-circulo 2.4s cubic-bezier(.6,.05,.3,1) infinite,jic-cargando-holgura 2.4s ease-in-out infinite}
+.jic-cargando__circulo{animation:jic-cargando-circulo 2.4s cubic-bezier(.6,.05,.3,1) infinite}
+.jic-cargando__holgura{animation:jic-cargando-holgura 2.4s ease-in-out infinite}
 @keyframes jic-cargando-cuenco{0%,100%{transform:rotate(0)}25%{transform:rotate(-11deg)}65%{transform:rotate(9deg)}85%{transform:rotate(-2deg)}}
-@keyframes jic-cargando-holgura{0%,100%{scale:1}18%,80%{scale:.89}}
+@keyframes jic-cargando-holgura{0%,100%{transform:scale(1)}18%,80%{transform:scale(.89)}}
 @keyframes jic-cargando-circulo{to{transform:rotate(360deg)}}'''}
 def svg(n):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" class="jic-{n}" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><style>.jic-{n}{{overflow:visible}}.jic-{n}__cuenco,.jic-{n}__circulo{{transform-box:view-box;transform-origin:{cx}px {cy}px}}
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" class="jic-{n}" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><style>.jic-{n}{{overflow:visible}}.jic-{n}__cuenco,.jic-{n}__circulo,.jic-{n}__holgura{{transform-box:view-box;transform-origin:{cx}px {cy}px}}
 {ANIM[n]}
-@media (prefers-reduced-motion:reduce){{.jic-{n}__cuenco,.jic-{n}__circulo{{animation:none}}}}</style><path class="jic-{n}__cuenco" d="{d(cue)}"/><path class="jic-{n}__circulo" d="{d(cir)}"/></svg>'''
+@media (prefers-reduced-motion:reduce){{.jic-{n}__cuenco,.jic-{n}__circulo,.jic-{n}__holgura{{animation:none}}}}</style><path class="jic-{n}__cuenco" d="{d(cue)}"/><g class="jic-{n}__holgura"><path class="jic-{n}__circulo" d="{d(cir)}"/></g></svg>'''
 S={n:svg(n) for n in ANIM}
 for n,s in S.items(): open(f'jicara-{n}.svg','w').write(s); print(n,len(s),'bytes; centro',cx,cy)
 open('demo.html','w').write(f'''<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Jícara animada</title><style>
