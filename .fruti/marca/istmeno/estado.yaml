@@ -10,7 +10,9 @@ material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; 
 rondas:
   color_c01: {direcciones: [a terciopelo, b agave, c barro], contrastes: todos pasan AA, banco: color/c01/banco.html, resultado: B descartada; sin oscuro}
   color_c02: {direcciones: [a granate, c barro], solo_claro: true, banco: color/c02/banco.html}
+  color_c03: {escalas: color/c03/escalas.json, choques: [granate-error 13°, oro-aviso 18°], regla: marca solo en identidad; estados con su tono e icono; oro nunca es estado, decision_pendiente: acción principal tinta (recomendada) o granate}
 unresolved:
+  - "Skill refactoring-ui no instalada: principios aplicados desde conocimiento general"
   - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
   - "Supuesto: Istmo de Tehuantepec y huipil como origen del calado (confirmar)"
   - "El calado del logo se vuelve ruido por debajo de ~40 px de alto (cabecera de la app, icono): ¿se permite una versión pequeña sin calado?"
