@@ -1,5 +1,5 @@
 /* ISTMEÑO · piezas compartidas: botón, enlace, icono */
-.enlace{display:inline-flex;align-items:center;justify-content:center;min-width:var(--ist-objetivo);min-height:var(--ist-objetivo);padding:0;border:0;background:none;color:var(--ist-a-acento);font:var(--ist-letra-chica);font-weight:var(--ist-peso-medio);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer;border-radius:var(--ist-esp-1)}
+.enlace{display:inline-flex;align-items:center;justify-content:center;min-width:var(--ist-objetivo);flex:none;min-height:var(--ist-objetivo);padding:0;border:0;background:none;color:var(--ist-a-acento);font:var(--ist-letra-chica);font-weight:var(--ist-peso-medio);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer;border-radius:var(--ist-esp-1)}
 .enlace:hover{color:var(--ist-a-acento-hover)}
 :is(a,button):focus-visible{outline:2px solid var(--ist-t-foco);outline-offset:2px}
 .i{flex:none;width:1.25rem;height:1.25rem}
