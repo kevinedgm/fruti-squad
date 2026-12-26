@@ -1,0 +1,21 @@
+{
+ "id": "b",
+ "claro": {
+  "tinta": "#14201A",
+  "papel": "#F3F2EA",
+  "sup": "#14201A",
+  "marca": "#2D5A43",
+  "sobre": "#FFFFFF",
+  "oro_txt": "#7A5600",
+  "linea": "#DCDDD0"
+ },
+ "oscuro": {
+  "tinta": "#E9EEE8",
+  "papel": "#0F1713",
+  "sup": "#0A110D",
+  "marca": "#7DC4A0",
+  "sobre": "#0F1713",
+  "oro_txt": "#DFA015",
+  "linea": "#25302A"
+ }
+}

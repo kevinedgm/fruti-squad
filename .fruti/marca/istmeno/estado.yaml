@@ -1,0 +1,13 @@
+marca: istmeno
+etapa: color
+decisiones:
+  logo: se queda igual (oro #DFA015, calado de triángulos)
+  usuarios: equipo interno (producción, lotes, trazabilidad)
+  nombre: ISTMEÑO es la destilería
+material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
+rondas:
+  color_c01: {direcciones: [a terciopelo, b agave, c barro], contrastes: todos pasan AA, banco: color/c01/banco.html}
+unresolved:
+  - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
+  - "Supuesto: Istmo de Tehuantepec y huipil como origen del calado (confirmar)"
+  - "El calado del logo se vuelve ruido por debajo de ~40 px de alto (cabecera de la app, icono): ¿se permite una versión pequeña sin calado?"
