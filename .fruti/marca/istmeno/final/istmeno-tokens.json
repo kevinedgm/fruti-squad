@@ -1,0 +1,426 @@
+{
+ "nombre": "ISTMEÑO",
+ "tema": "claro",
+ "generado_de": "final/istmeno-tokens.css",
+ "tokens": {
+  "escala": {
+   "ist-grafito-50": {
+    "valor": "#F4F6F7"
+   },
+   "ist-grafito-100": {
+    "valor": "#E7ECF1"
+   },
+   "ist-grafito-200": {
+    "valor": "#D3D8DC"
+   },
+   "ist-grafito-300": {
+    "valor": "#B0B8C2"
+   },
+   "ist-grafito-400": {
+    "valor": "#8D96A1"
+   },
+   "ist-grafito-500": {
+    "valor": "#6F7A86"
+   },
+   "ist-grafito-600": {
+    "valor": "#58626C"
+   },
+   "ist-grafito-700": {
+    "valor": "#46505A"
+   },
+   "ist-grafito-800": {
+    "valor": "#2F363E"
+   },
+   "ist-grafito-900": {
+    "valor": "#1B2026"
+   },
+   "ist-cobre-50": {
+    "valor": "#FEF4F0"
+   },
+   "ist-cobre-100": {
+    "valor": "#FFE5DA"
+   },
+   "ist-cobre-200": {
+    "valor": "#F6C9B7"
+   },
+   "ist-cobre-300": {
+    "valor": "#E2A283"
+   },
+   "ist-cobre-400": {
+    "valor": "#C58269"
+   },
+   "ist-cobre-500": {
+    "valor": "#AC6247"
+   },
+   "ist-cobre-600": {
+    "valor": "#94492E"
+   },
+   "ist-cobre-700": {
+    "valor": "#723724"
+   },
+   "ist-cobre-800": {
+    "valor": "#572414"
+   },
+   "ist-cobre-900": {
+    "valor": "#3F1306"
+   },
+   "ist-error-50": {
+    "valor": "#FFF4F4"
+   },
+   "ist-error-100": {
+    "valor": "#FFE4E4"
+   },
+   "ist-error-200": {
+    "valor": "#FFC2C4"
+   },
+   "ist-error-300": {
+    "valor": "#FD959B"
+   },
+   "ist-error-400": {
+    "valor": "#EB6170"
+   },
+   "ist-error-500": {
+    "valor": "#D42F50"
+   },
+   "ist-error-600": {
+    "valor": "#B0173D"
+   },
+   "ist-error-700": {
+    "valor": "#8D032D"
+   },
+   "ist-error-800": {
+    "valor": "#680320"
+   },
+   "ist-error-900": {
+    "valor": "#480013"
+   },
+   "ist-aviso-50": {
+    "valor": "#F9F7EE"
+   },
+   "ist-aviso-100": {
+    "valor": "#F5EBC8"
+   },
+   "ist-aviso-200": {
+    "valor": "#E4D49D"
+   },
+   "ist-aviso-300": {
+    "valor": "#CDB66C"
+   },
+   "ist-aviso-400": {
+    "valor": "#AF922F"
+   },
+   "ist-aviso-500": {
+    "valor": "#927605"
+   },
+   "ist-aviso-600": {
+    "valor": "#755D07"
+   },
+   "ist-aviso-700": {
+    "valor": "#5C4800"
+   },
+   "ist-aviso-800": {
+    "valor": "#433300"
+   },
+   "ist-aviso-900": {
+    "valor": "#2D2100"
+   },
+   "ist-info-50": {
+    "valor": "#F1F8FF"
+   },
+   "ist-info-100": {
+    "valor": "#DDEDFF"
+   },
+   "ist-info-200": {
+    "valor": "#B4D8FE"
+   },
+   "ist-info-300": {
+    "valor": "#89BDF0"
+   },
+   "ist-info-400": {
+    "valor": "#5A9AD7"
+   },
+   "ist-info-500": {
+    "valor": "#2C7DC1"
+   },
+   "ist-info-600": {
+    "valor": "#1564A0"
+   },
+   "ist-info-700": {
+    "valor": "#014E80"
+   },
+   "ist-info-800": {
+    "valor": "#02385D"
+   },
+   "ist-info-900": {
+    "valor": "#01253F"
+   }
+  },
+  "superficie": {
+   "ist-s-fondo": {
+    "valor": "var(--ist-grafito-50)",
+    "resuelto": "#F4F6F7"
+   },
+   "ist-s-superficie": {
+    "valor": "#FFFFFF"
+   },
+   "ist-s-hundida": {
+    "valor": "var(--ist-grafito-100)",
+    "resuelto": "#E7ECF1"
+   },
+   "ist-s-hover": {
+    "valor": "var(--ist-grafito-50)",
+    "resuelto": "#F4F6F7"
+   },
+   "ist-s-seleccion": {
+    "valor": "var(--ist-cobre-50)",
+    "resuelto": "#FEF4F0"
+   },
+   "ist-s-marca": {
+    "valor": "var(--ist-grafito-900)",
+    "resuelto": "#1B2026"
+   },
+   "ist-s-inversa": {
+    "valor": "var(--ist-grafito-900)",
+    "resuelto": "#1B2026"
+   }
+  },
+  "acento": {
+   "ist-a-acento": {
+    "valor": "var(--ist-cobre-600)",
+    "resuelto": "#94492E"
+   },
+   "ist-a-acento-hover": {
+    "valor": "var(--ist-cobre-700)",
+    "resuelto": "#723724"
+   },
+   "ist-a-acento-suave": {
+    "valor": "var(--ist-cobre-100)",
+    "resuelto": "#FFE5DA"
+   },
+   "ist-a-acento-linea": {
+    "valor": "var(--ist-cobre-300)",
+    "resuelto": "#E2A283"
+   },
+   "ist-a-marca": {
+    "valor": "var(--ist-cobre-300)",
+    "resuelto": "#E2A283"
+   }
+  },
+  "texto-linea-foco": {
+   "ist-t-texto": {
+    "valor": "var(--ist-grafito-900)",
+    "resuelto": "#1B2026"
+   },
+   "ist-t-texto-2": {
+    "valor": "var(--ist-grafito-700)",
+    "resuelto": "#46505A"
+   },
+   "ist-t-deshabilitado": {
+    "valor": "var(--ist-grafito-400)",
+    "resuelto": "#8D96A1"
+   },
+   "ist-t-linea": {
+    "valor": "var(--ist-grafito-200)",
+    "resuelto": "#D3D8DC"
+   },
+   "ist-t-linea-fuerte": {
+    "valor": "var(--ist-grafito-300)",
+    "resuelto": "#B0B8C2"
+   },
+   "ist-t-borde-control": {
+    "valor": "var(--ist-grafito-500)",
+    "resuelto": "#6F7A86"
+   },
+   "ist-t-sobre-marca": {
+    "valor": "#FFFFFF"
+   },
+   "ist-t-sobre-marca-2": {
+    "valor": "var(--ist-grafito-200)",
+    "resuelto": "#D3D8DC"
+   },
+   "ist-t-sobre-inversa": {
+    "valor": "#FFFFFF"
+   },
+   "ist-t-sobre-inversa-2": {
+    "valor": "var(--ist-grafito-300)",
+    "resuelto": "#B0B8C2"
+   },
+   "ist-t-sobre-acento": {
+    "valor": "#FFFFFF"
+   },
+   "ist-t-foco": {
+    "valor": "var(--ist-cobre-600)",
+    "resuelto": "#94492E"
+   },
+   "ist-t-foco-sobre-marca": {
+    "valor": "var(--ist-cobre-300)",
+    "resuelto": "#E2A283"
+   }
+  },
+  "accion": {
+   "ist-accion": {
+    "valor": "var(--ist-grafito-900)",
+    "resuelto": "#1B2026"
+   },
+   "ist-accion-hover": {
+    "valor": "var(--ist-grafito-700)",
+    "resuelto": "#46505A"
+   },
+   "ist-sobre-accion": {
+    "valor": "#FFFFFF"
+   }
+  },
+  "estado": {
+   "ist-error": {
+    "valor": "var(--ist-error-700)",
+    "resuelto": "#8D032D"
+   },
+   "ist-error-fondo": {
+    "valor": "var(--ist-error-50)",
+    "resuelto": "#FFF4F4"
+   },
+   "ist-error-borde": {
+    "valor": "var(--ist-error-300)",
+    "resuelto": "#FD959B"
+   },
+   "ist-error-icono": {
+    "valor": "var(--ist-error-600)",
+    "resuelto": "#B0173D"
+   },
+   "ist-aviso": {
+    "valor": "var(--ist-aviso-800)",
+    "resuelto": "#433300"
+   },
+   "ist-aviso-fondo": {
+    "valor": "var(--ist-aviso-50)",
+    "resuelto": "#F9F7EE"
+   },
+   "ist-aviso-borde": {
+    "valor": "var(--ist-aviso-300)",
+    "resuelto": "#CDB66C"
+   },
+   "ist-aviso-icono": {
+    "valor": "var(--ist-aviso-600)",
+    "resuelto": "#755D07"
+   },
+   "ist-info": {
+    "valor": "var(--ist-info-800)",
+    "resuelto": "#02385D"
+   },
+   "ist-info-fondo": {
+    "valor": "var(--ist-info-100)",
+    "resuelto": "#DDEDFF"
+   },
+   "ist-info-borde": {
+    "valor": "var(--ist-info-300)",
+    "resuelto": "#89BDF0"
+   },
+   "ist-info-icono": {
+    "valor": "var(--ist-info-600)",
+    "resuelto": "#1564A0"
+   },
+   "ist-exito": {
+    "valor": "#FFFFFF"
+   },
+   "ist-exito-fondo": {
+    "valor": "var(--ist-grafito-700)",
+    "resuelto": "#46505A"
+   },
+   "ist-exito-borde": {
+    "valor": "var(--ist-grafito-700)",
+    "resuelto": "#46505A"
+   },
+   "ist-exito-icono": {
+    "valor": "#FFFFFF"
+   }
+  },
+  "sombra": {
+   "ist-sombra-1": {
+    "valor": "0 1px 2px rgba(27,32,38,.06),0 2px 8px rgba(27,32,38,.05)"
+   },
+   "ist-sombra-2": {
+    "valor": "0 6px 20px rgba(27,32,38,.25)"
+   }
+  },
+  "letra": {
+   "ist-fuente": {
+    "valor": "'Archivo',system-ui,sans-serif"
+   },
+   "ist-peso-texto": {
+    "valor": "400"
+   },
+   "ist-peso-medio": {
+    "valor": "600"
+   },
+   "ist-peso-fuerte": {
+    "valor": "700"
+   },
+   "ist-cifras": {
+    "valor": "tabular-nums"
+   },
+   "ist-letra-titulo": {
+    "valor": "700 1.875rem/2.125rem var(--ist-fuente)"
+   },
+   "ist-letra-bloque": {
+    "valor": "700 1.125rem/1.5rem var(--ist-fuente)"
+   },
+   "ist-letra-texto": {
+    "valor": "400 1rem/1.5rem var(--ist-fuente)"
+   },
+   "ist-letra-accion": {
+    "valor": "700 1rem/1.5rem var(--ist-fuente)"
+   },
+   "ist-letra-chica": {
+    "valor": "500 .875rem/1.25rem var(--ist-fuente)"
+   },
+   "ist-letra-etiqueta": {
+    "valor": "600 .8125rem/1rem var(--ist-fuente)"
+   }
+  },
+  "espacio": {
+   "ist-esp-1": {
+    "valor": "4px"
+   },
+   "ist-esp-2": {
+    "valor": "8px"
+   },
+   "ist-esp-3": {
+    "valor": "12px"
+   },
+   "ist-esp-4": {
+    "valor": "16px"
+   },
+   "ist-esp-5": {
+    "valor": "24px"
+   },
+   "ist-esp-6": {
+    "valor": "32px"
+   }
+  },
+  "forma": {
+   "ist-radio-control": {
+    "valor": "12px"
+   },
+   "ist-objetivo": {
+    "valor": "44px"
+   },
+   "ist-alto-control": {
+    "valor": "52px"
+   }
+  },
+  "movimiento": {
+   "ist-mov-rapido": {
+    "valor": "160ms"
+   },
+   "ist-mov-medio": {
+    "valor": "320ms"
+   },
+   "ist-mov-entrada": {
+    "valor": "1600ms"
+   },
+   "ist-mov-curva": {
+    "valor": "cubic-bezier(.2,.8,.2,1)"
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+// Revisa el manual de marca: PDF, desbordes por lámina y anchos; y guarda miniaturas.
+const {chromium}=require('playwright');const out=process.argv[2],F=__dirname+'/../fuentes/';(async()=>{const b=await chromium.launch(),u='file://'+F+'istmeno-manual-de-marca.html';let mal=0;const err=[];
+const p=await b.newPage({viewport:{width:1440,height:900}});p.on('pageerror',e=>err.push(e.message));await p.goto(u);await p.waitForTimeout(2600);
+const al=await p.evaluate(()=>[...document.querySelectorAll('.lam')].map(l=>[l.id,Math.round(l.getBoundingClientRect().height)]).filter(x=>x[1]>901));console.log(al.length?'FAIL':'pass','láminas dentro de 900 px',JSON.stringify(al));mal+=al.length;
+await p.addStyleTag({content:'.ir{display:none}'});const n=await p.locator('.lam').count();for(let i=0;i<n;i++)await p.locator('.lam').nth(i).screenshot({path:`${out}/l${String(i+1).padStart(2,'0')}.png`});
+await p.pdf({path:F+'istmeno-manual-de-marca.pdf',preferCSSPageSize:true,printBackground:true});
+for(const w of[320,390,768,1024,1440,1920]){await p.setViewportSize({width:w,height:900});const o=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('main *')].filter(e=>!e.closest('svg,.no div')&&e.getBoundingClientRect().right>innerWidth+1).map(e=>e.closest('.lam').id+' '+e.tagName).slice(0,4)]);const f=o[0]>0||o[1].length;mal+=f?1:0;console.log(f?'FAIL':'pass','ancho',w,JSON.stringify(o));if(w===390)await p.screenshot({path:out+'/m.png',fullPage:true})}
+console.log(err.length?'FAIL':'pass','sin errores',err.join());await b.close();process.exit(mal?1:0)})()

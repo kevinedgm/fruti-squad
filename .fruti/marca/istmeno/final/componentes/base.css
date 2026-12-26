@@ -1,0 +1,14 @@
+/* ISTMEÑO · piezas compartidas: botón, enlace, aviso, icono */
+.enlace{display:inline-flex;align-items:center;justify-content:center;min-width:var(--ist-objetivo);flex:none;min-height:var(--ist-objetivo);padding:0;border:0;background:none;color:var(--ist-a-acento);font:var(--ist-letra-chica);font-weight:var(--ist-peso-medio);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer;border-radius:var(--ist-esp-1)}
+.enlace:hover{color:var(--ist-a-acento-hover)}
+:is(a,button):focus-visible{outline:2px solid var(--ist-t-foco);outline-offset:2px}
+.i{flex:none;width:1.25rem;height:1.25rem}
+.boton{display:flex;align-items:center;justify-content:center;gap:var(--ist-esp-3);width:100%;min-height:var(--ist-alto-control);padding:var(--ist-esp-3) var(--ist-esp-4);border:0;border-radius:var(--ist-radio-control);background:var(--ist-accion);color:var(--ist-sobre-accion);font:var(--ist-letra-accion);cursor:pointer;transition:background-color var(--ist-mov-rapido),transform var(--ist-mov-rapido)}
+.boton:hover{background:var(--ist-accion-hover)}.boton:active{transform:scale(.98)}
+.boton i{display:flex}
+.boton svg{width:1.5rem;height:1.5rem;color:var(--ist-a-marca)}
+.aviso{display:flex;gap:var(--ist-esp-3);padding:var(--ist-esp-3) var(--ist-esp-4);border:1px solid var(--ist-error-borde);border-radius:var(--ist-radio-control);background:var(--ist-error-fondo)}
+.aviso .i{color:var(--ist-error-icono);margin-top:2px}
+.aviso b{display:block;color:var(--ist-error)}
+.aviso[data-tono=aviso]{border-color:var(--ist-aviso-borde);background:var(--ist-aviso-fondo)}
+.aviso[data-tono=aviso] .i{color:var(--ist-aviso-icono)}.aviso[data-tono=aviso] b{color:var(--ist-aviso)}

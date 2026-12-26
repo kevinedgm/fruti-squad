@@ -1,0 +1,3 @@
+// PNG del icono de la app y del logo, desde los SVG de final/
+const {chromium}=require('playwright'),fs=require('fs'),F=__dirname+'/../final/';(async()=>{const b=await chromium.launch(),p=await b.newPage();
+for(const[s,o,w,h,bg]of[['icono-app/icono.svg','icono-app/icono-512.png',512,512],['icono-app/icono.svg','icono-app/icono-192.png',192,192],['icono-app/icono.svg','icono-app/apple-touch-icon-180.png',180,180],['icono-app/favicon.svg','icono-app/favicon-32.png',32,32]]){await p.setViewportSize({width:w,height:h});await p.setContent(`<style>*{margin:0}svg{display:block;width:${w}px;height:${h}px}</style>`+fs.readFileSync(F+s,'utf8'));await p.screenshot({path:F+o,omitBackground:true})}await b.close()})()

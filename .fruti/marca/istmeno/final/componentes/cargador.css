@@ -1,0 +1,30 @@
+/* ISTMEÑO · Cargador r02. El isotipo Jícara animado, solo y al centro */
+.cargador{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden auto;color:var(--ist-t-sobre-marca);font:var(--ist-letra-texto);opacity:0;transition:opacity var(--ist-mov-medio)}
+.cargador::backdrop{background:none}
+.cargador:focus{outline:0}
+.cargador[data-visible]{opacity:1}
+.cargador[data-fondo=opaco]{transition:none}
+.cargador__velo{position:fixed;inset:0;background:var(--ist-s-marca);opacity:.95}
+.cargador[data-fondo=opaco] .cargador__velo{opacity:1}
+.cargador__cuerpo{--d:136px;position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ist-esp-5);padding:var(--ist-esp-5) var(--ist-esp-5) calc(var(--ist-esp-5) + env(safe-area-inset-bottom));text-align:center}
+.cargador__simbolo{width:var(--d);color:var(--ist-a-marca);transform:scale(.8);transition:transform var(--ist-mov-medio) var(--ist-mov-curva)}
+.cargador[data-visible] .cargador__simbolo{transform:none}
+.cargador__simbolo{position:relative}
+.cargador__simbolo svg{display:block;width:100%;height:auto}
+.cargador__texto{display:flex;align-items:center;justify-content:center;gap:var(--ist-esp-2);font:var(--ist-letra-bloque);margin:0;overflow-wrap:anywhere}
+.cargador__texto svg{flex:none;width:1.5rem;height:1.5rem;color:var(--ist-a-marca)}
+.cargador__detalle{margin:var(--ist-esp-1) auto 0;max-width:20rem;color:var(--ist-t-sobre-marca-2);text-wrap:balance}
+.cargador__acciones{display:grid;justify-items:center;gap:var(--ist-esp-2);width:100%;max-width:320px}
+.cargador .boton{background:var(--ist-s-superficie);color:var(--ist-t-texto)}
+.cargador .boton:hover{background:var(--ist-s-hundida)}
+.cargador .enlace,.cargador .enlace:hover{color:var(--ist-a-marca)}
+.cargador button:focus-visible{outline-color:var(--ist-t-foco-sobre-marca)}
+.cargador [hidden]{display:none}
+/* enjambre: lo dibuja cargador.js, detrás del isotipo */
+.cargador__enjambre{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* al terminar, el símbolo vuelve a su forma exacta */
+.cargador:is([data-estado=listo],[data-estado=fallo]) :is(.jic-cargando__cuenco,.jic-cargando__circulo,.jic-cargando__holgura){animation:none}
+@media (min-width:600px){.cargador__cuerpo{--d:168px}}
+@media (max-height:480px){.cargador__cuerpo{--d:88px;gap:var(--ist-esp-3)}}
+@media (prefers-reduced-motion:reduce){.cargador,.cargador *{animation:none!important;transition:none!important}}
+@media (forced-colors:active){.cargador__velo{background:Canvas;opacity:1}.cargador .boton{border:1.5px solid ButtonText}}
