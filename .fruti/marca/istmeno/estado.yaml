@@ -18,7 +18,7 @@ decisiones:
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
   manual_marca_v1: {fuente: "manual/ (kit.py, laminas.py, sistema.py)", laminas: 16, salida: "fuentes/istmeno-manual-de-marca.{html,pdf}", estado: "propuesta, falta aprobación"}
-  sistema_diseno_v1: {componentes: 18, recursos: 50, artifact: "https://claude.ai/artifact/DSTVQQGkz8gpzY9VmzDceJ (privado)", fuera: "logo de la destilería, Entrada y PIN", estado: "propuesta, falta aprobación"}
+  sistema_diseno_v1: {componentes: 18, laminas_de_recursos: 2, recursos: 50, artifact: "https://claude.ai/artifact/DSTVQQGkz8gpzY9VmzDceJ (privado)", fuera: "logo de la destilería, Entrada y PIN", estado: "propuesta, falta aprobación"}
   pantalla_medir_r01: {proceso: [kiwi, lima, coco], idea: "dos campos, un botón y la gráfica responde al escribir", carpeta: "app/pantallas/medir/r01", estado: "propuesta, falta aprobación"}
   pantalla_inicio_r01: {proceso: [kiwi, lima, coco], idea: "lista de lo que toca hoy; la Jícara se llena con lo hecho", carpeta: "app/pantallas/inicio/r01", navegacion: "app/componentes/armazon: barra abajo, riel, lateral", estado: "propuesta, falta aprobación"}
   pantalla_pin_r01: {proceso: [kiwi, lima, coco], idea: "el disco de la Jícara sube con cada número", carpeta: "app/pantallas/pin/r01", reglas_propuestas: "4 números, 5 intentos, contraseña como salida", estado: "propuesta, falta aprobación"}
