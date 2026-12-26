@@ -1,5 +1,5 @@
 /* ISTMEÑO · Cargador r02. El isotipo Jícara animado, solo y al centro */
-.cargador{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:auto;color:var(--ist-t-sobre-marca);font:var(--ist-letra-texto);opacity:0;transition:opacity var(--ist-mov-medio)}
+.cargador{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden auto;color:var(--ist-t-sobre-marca);font:var(--ist-letra-texto);opacity:0;transition:opacity var(--ist-mov-medio)}
 .cargador::backdrop{background:none}
 .cargador:focus{outline:0}
 .cargador[data-visible]{opacity:1}
@@ -20,21 +20,11 @@
 .cargador .enlace,.cargador .enlace:hover{color:var(--ist-a-marca)}
 .cargador button:focus-visible{outline-color:var(--ist-t-foco-sobre-marca)}
 .cargador [hidden]{display:none}
-/* burbujas: avanzan con la misma curva y el mismo ciclo (2.4 s) que el giro del isotipo */
-.cargador .cargador__burbujas{position:absolute;inset:0;overflow:visible;transform-origin:49% 42%;transition:opacity var(--ist-mov-medio),transform var(--ist-mov-medio) var(--ist-mov-curva)}
-.cargador__simbolo>svg:last-child{position:relative}
-.cargador__burbujas circle{fill:currentColor;opacity:0;animation:cargador-burbuja 7.2s infinite both}
-.cargador__burbujas .aro{fill-opacity:.14;stroke:currentColor;stroke-width:1.3}
-@keyframes cargador-burbuja{
-0%{transform:translate(var(--x0),var(--y0)) scale(0);opacity:0;animation-timing-function:cubic-bezier(.6,.05,.3,1)}
-33.33%{transform:translate(var(--x1),var(--y1)) scale(1);opacity:var(--o);animation-timing-function:cubic-bezier(.6,.05,.3,1)}
-66.67%{transform:translate(var(--x2),var(--y2)) scale(.92);opacity:var(--o);animation-timing-function:cubic-bezier(.6,.05,.3,1)}
-100%{transform:translate(var(--x3),var(--y3)) scale(.3);opacity:0}}
-.cargador:is([data-estado=listo],[data-estado=fallo]) .cargador__burbujas{opacity:0}
-.cargador[data-estado=listo] .cargador__burbujas{transform:scale(1.25)}
+/* enjambre: lo dibuja cargador.js, detrás del isotipo */
+.cargador__enjambre{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 /* al terminar, el símbolo vuelve a su forma exacta */
 .cargador:is([data-estado=listo],[data-estado=fallo]) :is(.jic-cargando__cuenco,.jic-cargando__circulo,.jic-cargando__holgura){animation:none}
 @media (min-width:600px){.cargador__cuerpo{--d:168px}}
 @media (max-height:480px){.cargador__cuerpo{--d:88px;gap:var(--ist-esp-3)}}
-@media (prefers-reduced-motion:reduce){.cargador,.cargador *{animation:none!important;transition:none!important}.cargador__burbujas circle{transform:translate(var(--x1),var(--y1));opacity:var(--o)}}
+@media (prefers-reduced-motion:reduce){.cargador,.cargador *{animation:none!important;transition:none!important}}
 @media (forced-colors:active){.cargador__velo{background:Canvas;opacity:1}.cargador .boton{border:1.5px solid ButtonText}}

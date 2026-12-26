@@ -1,6 +1,6 @@
 pieza: Cargador
 ronda: r02
-cambio_r02b: "burbujas de cobre al ritmo del giro (usuario); desaparecen al terminar"
+cambio_r02b: "enjambre de 750 a 1100 partículas de cobre al ritmo del giro (usuario); listo: las absorbe el isotipo; fallo: se dispersan; baja la cantidad si el teléfono no alcanza"
 cambio: "el usuario pidió el isotipo animado: se usa i05/jicara-cargando.svg exacto, al centro sobre velo grafito; r01 (hoja con onda) queda en r01/"
 kiwi:
   tarea: "Quien guarda o abre algo necesita saber que la app sigue trabajando, para no tocar dos veces ni cerrar."

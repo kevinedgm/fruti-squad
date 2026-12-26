@@ -17,7 +17,7 @@ decisiones:
   app_estados: "aviso amarillo (91°), error carmesí (15°), info azul, terminado en grafito sólido con ✓ (sin verde); siempre icono y texto"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
-  cargador_r02: {carpeta: "app/componentes/cargador", cambio: "isotipo animado al centro con burbujas al ritmo del giro (usuario)", estado: "propuesto"}
+  cargador_r02: {carpeta: "app/componentes/cargador", cambio: "isotipo animado al centro con enjambre de partículas al ritmo del giro (usuario)", estado: "propuesto"}
   isotipo_i05b: "corregido: la separación entre piezas se cerraba en movimiento; la holgura va en capa aparte"
   cargador_r01: {carpeta: "app/componentes/cargador", estados: [espera, cargando, lento, listo, fallo], estado: "propuesto, falta aprobación"}
   pantalla_produccion: {estado: "en pausa por el usuario antes de dibujar", flujo: "maguey, horneado, molienda, fermentación, destilación, lote (fuente: skill pulz)"}
