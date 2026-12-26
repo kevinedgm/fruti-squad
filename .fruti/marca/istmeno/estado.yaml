@@ -13,7 +13,8 @@ material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; 
   descartado: verde (dirección B agave)
   app_marca: nueva identidad propia para la app, inspirada en el logo ISTMEÑO (moderna, disruptiva), con logo pictórico
 rondas:
-  simbolo_s01: {direcciones: [a piña calada, b gota y tilde, c agave de triángulos, d jícara bordada], banco: app/simbolo/s01/banco.html}
+  simbolo_s02: {direcciones: [a istmo, b ñ calada, c tres cortes, d un solo calado], variantes_ñ: [flota, corte, borde], banco: app/simbolo/s02/banco.html, lectura: A pesa/molécula, C cono de tráfico, D pantalón; B con potencial}
+  simbolo_s01: {direcciones: [a piña calada, b gota y tilde, c agave de triángulos, d jícara bordada], banco: app/simbolo/s01/banco.html, resultado: rechazada por genérica}
   color_c04: {roles: color/c04/roles.py, contrastes: 21 pares AA, banco: color/c04/banco.html}
   tipo_t01: {opciones: [a nunito, b ibm plex sans, c archivo], banco: tipografia/t01/banco.html, fuentes: fuentes/tipos (no versionadas)}
   color_c01: {direcciones: [a terciopelo, b agave, c barro], contrastes: todos pasan AA, banco: color/c01/banco.html, resultado: B descartada; sin oscuro}
