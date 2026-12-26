@@ -1,0 +1,22 @@
+pieza: Cargador
+ronda: r01
+kiwi:
+  tarea: "Quien guarda o abre algo necesita saber que la app sigue trabajando, para no tocar dos veces ni cerrar."
+  cuando_si: ["guardar algo que no debe repetirse", "abrir la app después de entrar"]
+  cuando_no: ["cargar una lista: esqueleto en su lugar", "acciones de menos de 0.4 s: nada", "acción de un solo botón que no bloquea: el botón muestra «Guardando…»"]
+  dominante: "qué se está haciendo, con el nombre del lote"
+  estados:
+    espera: "0 a 0.4 s: bloquea toques, no se ve nada; evita un parpadeo"
+    cargando: "onda corre, disco flota; mínimo visible 0.7 s"
+    lento: "a los 8 s cambia el texto; ofrece Cancelar solo si la operación se puede cancelar"
+    listo: "confirma con ✓ y se cierra solo a los 1.1 s"
+    fallo: "se detiene; dice causa, qué pasó con lo capturado, y ofrece Reintentar y Volver"
+  adaptacion: {compact: "hoja abajo", medium: "igual, disco mayor", expanded: "igual; hoja más alta para acercar el texto al centro"}
+  fuente: {tiempos: "inferencia, por medir en uso real", bloqueo: regla}
+lima:
+  disposicion: new
+  reutiliza: [Boton, Enlace, tokens]
+  api: {abrir: [texto, detalle, fondo, alCancelar], metodos: [listo, fallo, cerrar], fondo: {velo: "se ve la pantalla atrás", opaco: "no hay nada atrás"}}
+  excepcion: "reglas-construccion prohíbe el indicador a pantalla completa; el usuario lo pidió y queda limitado a cuando_si"
+  accesibilidad: "dialog modal nativo; foco entra y regresa; estado anunciado; Escape solo si se puede cancelar o ya falló; movimiento reducido estático"
+estado: propuesto

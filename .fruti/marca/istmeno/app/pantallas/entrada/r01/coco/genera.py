@@ -26,6 +26,6 @@ def html(css,js): return f'''<!doctype html>
 {js}</body></html>'''
 L=lambda f:open(f).read()
 ff=lambda src:'<style>'+''.join(f"@font-face{{font-family:Archivo;font-weight:{w};src:url({src(w)});font-display:swap}}" for w in (400,600,700))+'</style>'
-open(A+'/entrada.html','w').write(html(ff(lambda w:f'../../../../../fuentes/tipos/Archivo-{w}.ttf')+'<link rel="stylesheet" href="../../../../../final/istmeno-tokens.css"><link rel="stylesheet" href="entrada.css">','<script src="entrada.js"></script>'))
+open(A+'/entrada.html','w').write(html(ff(lambda w:f'../../../../../fuentes/tipos/Archivo-{w}.ttf')+'<link rel="stylesheet" href="../../../../../final/istmeno-tokens.css"><link rel="stylesheet" href="../../../../componentes/base.css"><link rel="stylesheet" href="entrada.css">','<script src="entrada.js"></script>'))
 b=lambda w:'data:font/ttf;base64,'+base64.b64encode(open(f'{M}/fuentes/tipos/Archivo-{w}.ttf','rb').read()).decode()
-open(M+'/fuentes/entrada-istmeno.html','w').write(html(ff(b)+f"<style>{L(M+'/final/istmeno-tokens.css')}{L(A+'/entrada.css')}</style>",f"<script>{L(A+'/entrada.js')}</script>"))
+open(M+'/fuentes/entrada-istmeno.html','w').write(html(ff(b)+f"<style>{L(M+'/final/istmeno-tokens.css')}{L(M+'/app/componentes/base.css')}{L(A+'/entrada.css')}</style>",f"<script>{L(A+'/entrada.js')}</script>"))

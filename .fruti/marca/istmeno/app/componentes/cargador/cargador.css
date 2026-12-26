@@ -1,0 +1,35 @@
+/* ISTMEÑO · Cargador. La hoja es el cuenco, el disco flota, la onda corre */
+.cargador{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:var(--ist-t-texto);font:var(--ist-letra-texto);opacity:0}
+.cargador::backdrop{background:none}
+.cargador:focus{outline:0}
+.cargador[data-visible]{opacity:1}
+.cargador__velo{position:absolute;inset:0;background:var(--ist-s-marca);opacity:0;transition:opacity var(--ist-mov-medio)}
+.cargador[data-visible] .cargador__velo{opacity:.88}
+.cargador[data-fondo=opaco] .cargador__velo{opacity:1;transition:none}
+.cargador__cuerpo{--d:200px;position:absolute;inset:auto 0 0;transform:translateY(100%);transition:transform var(--ist-mov-medio) var(--ist-mov-curva)}
+.cargador[data-visible] .cargador__cuerpo{transform:none}
+.cargador__jicara{display:block;width:var(--d);height:calc(var(--d)*5/6);margin:0 auto -1px;overflow:visible}
+.cargador__disco{fill:var(--ist-a-marca)}
+.cargador__onda{fill:var(--ist-s-superficie)}
+.cargador__check{fill:none;stroke:var(--ist-s-marca);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32;stroke-dashoffset:32}
+.cargador__hoja{background:var(--ist-s-superficie);display:flex;flex-direction:column;align-items:center;gap:var(--ist-esp-1);min-height:148px;padding:var(--ist-esp-4) var(--ist-esp-5) calc(var(--ist-esp-5) + env(safe-area-inset-bottom));text-align:center}
+.cargador__texto{font:var(--ist-letra-bloque);margin:0;max-width:24rem;text-wrap:balance;overflow-wrap:anywhere}
+.cargador__detalle{margin:0;max-width:24rem;color:var(--ist-t-texto-2);text-wrap:balance}
+.cargador__acciones{display:grid;justify-items:center;gap:var(--ist-esp-2);width:100%;max-width:400px;margin-top:var(--ist-esp-3)}
+.cargador [hidden]{display:none}
+/* movimiento: un ciclo de onda = una subida y bajada del disco */
+.cargador:is([data-estado=cargando],[data-estado=lento]) .cargador__corre{animation:cargador-onda 2.4s linear infinite}
+.cargador:is([data-estado=cargando],[data-estado=lento]) .cargador__flota{animation:cargador-flota 2.4s ease-in-out infinite}
+.cargador__flota{transition:transform var(--ist-mov-medio) var(--ist-mov-curva)}
+.cargador[data-estado=listo] .cargador__flota{transform:translateY(-9px)}
+.cargador[data-estado=listo] .cargador__check{stroke-dashoffset:0;transition:stroke-dashoffset var(--ist-mov-medio) var(--ist-mov-rapido)}
+.cargador__alto{fill:none;stroke:var(--ist-s-marca);stroke-width:4;stroke-linecap:round;opacity:0}
+.cargador[data-estado=fallo] .cargador__alto{opacity:1}
+.cargador[data-estado=fallo] .cargador__flota{transform:translateY(6px)}
+@keyframes cargador-onda{to{transform:translateX(-60px)}}
+@keyframes cargador-flota{0%,50%,100%{transform:none}25%{transform:translateY(2.5px)}75%{transform:translateY(-2.5px)}}
+@media (min-width:600px){.cargador__cuerpo{--d:240px}}
+@media (min-width:1024px){.cargador__cuerpo{--d:280px}.cargador__hoja{min-height:32vh}}
+@media (max-height:480px){.cargador__cuerpo{--d:120px}.cargador__hoja{min-height:0}}
+@media (prefers-reduced-motion:reduce){.cargador,.cargador *{animation:none!important;transition:none!important}}
+@media (forced-colors:active){.cargador__disco{fill:CanvasText}.cargador__onda{fill:Canvas}.cargador__hoja{border-top:1px solid CanvasText}}

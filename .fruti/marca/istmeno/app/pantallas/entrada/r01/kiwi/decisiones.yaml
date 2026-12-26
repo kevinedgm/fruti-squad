@@ -17,7 +17,7 @@ supuestos:
   - "Se entra con correo y contraseña; el sistema recuerda el correo de la última persona en ese teléfono"
   - "La señal en el palenque puede fallar"
 incognitas:
-  - {id: Q1, pregunta: "¿Cada quien usa su celular o comparten uno?", cambia: "si se comparte, la entrada empieza por elegir persona y la sesión no se queda abierta"}
+  - {id: Q1, pregunta: "¿Cada quien usa su celular o comparten uno?", respuesta: "propio (usuario)", cambia: "si se comparte, la entrada empieza por elegir persona y la sesión no se queda abierta"}
   - {id: Q2, pregunta: "¿Cómo se recupera la contraseña: por correo o la restablece el administrador?", cambia: "destino del enlace"}
   - {id: Q3, pregunta: "¿Hay bloqueo por intentos?", cambia: "un estado más; hoy no se dibuja"}
 riesgo: {entrar: reversible, cambiar_de_persona: reversible}

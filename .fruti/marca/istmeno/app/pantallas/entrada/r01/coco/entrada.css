@@ -34,23 +34,15 @@ h1:focus{outline:0}
 .caja input{flex:1;min-width:0;border:0;background:none;color:inherit;font:var(--ist-letra-texto);padding:0 var(--ist-esp-4);border-radius:inherit;outline:0}
 .caja:has(input:focus-visible){border-color:var(--ist-t-foco);outline:2px solid var(--ist-t-foco);outline-offset:1px}
 .caja:has([aria-invalid=true]){border-color:var(--ist-error-icono);background:var(--ist-error-fondo)}
-.enlace{display:inline-flex;align-items:center;min-height:var(--ist-objetivo);padding:0;border:0;background:none;color:var(--ist-a-acento);font:var(--ist-letra-chica);font-weight:var(--ist-peso-medio);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer;border-radius:var(--ist-esp-1)}
-.enlace:hover{color:var(--ist-a-acento-hover)}
 .caja .enlace{padding:0 var(--ist-esp-4)}
-:is(a,button):focus-visible{outline:2px solid var(--ist-t-foco);outline-offset:2px}
 .caja .enlace:focus-visible{outline-offset:-4px}
 .olvido{justify-self:start;margin:calc(var(--ist-esp-3)*-1) 0}
 .falta{display:flex;gap:var(--ist-esp-2);margin:var(--ist-esp-2) 0 0;font:var(--ist-letra-chica);color:var(--ist-error)}
-.i{flex:none;width:1.25rem;height:1.25rem}
 .aviso{display:flex;gap:var(--ist-esp-3);padding:var(--ist-esp-3) var(--ist-esp-4);border:1px solid var(--ist-error-borde);border-radius:var(--ist-radio-control);background:var(--ist-error-fondo)}
 .aviso .i{color:var(--ist-error-icono);margin-top:2px}
 .aviso b{display:block;color:var(--ist-error)}
 .aviso[data-tono=aviso]{border-color:var(--ist-aviso-borde);background:var(--ist-aviso-fondo)}
 .aviso[data-tono=aviso] .i{color:var(--ist-aviso-icono)}.aviso[data-tono=aviso] b{color:var(--ist-aviso)}
-.boton{display:flex;align-items:center;justify-content:center;gap:var(--ist-esp-3);width:100%;min-height:var(--ist-alto-control);padding:var(--ist-esp-3) var(--ist-esp-4);border:0;border-radius:var(--ist-radio-control);background:var(--ist-accion);color:var(--ist-sobre-accion);font:var(--ist-letra-accion);cursor:pointer;transition:background-color var(--ist-mov-rapido),transform var(--ist-mov-rapido)}
-.boton:hover{background:var(--ist-accion-hover)}.boton:active{transform:scale(.98)}
-.boton i{display:flex}
-.boton svg{width:1.5rem;height:1.5rem;color:var(--ist-a-marca)}
 
 /* teclado abierto o pantalla muy baja: la marca se reduce a una franja */
 .teclado .entrada{min-height:0;grid-template-rows:56px auto}

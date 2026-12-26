@@ -11,11 +11,14 @@ decisiones:
   logo_pequeno: "autorizado; mismas letras y tilde con el calado relleno (9 de 426 contornos); original ≥48 px de alto, pequeña por debajo; archivos en fuentes/ (ignorado): logo-pequeno.svg, logo-recorte.svg"
   descartado: "verde (dirección B agave)"
   app_marca: "nueva identidad propia para la app, inspirada en el logo ISTMEÑO (moderna, disruptiva), con logo pictórico"
+  dispositivo: "cada persona usa su propio celular (decisión del usuario)"
   app_nombre: "ISTMEÑO (decisión del usuario)"
   app_color: "C · Cobre y grafito (decisión del usuario); reemplaza granate y oro → final/istmeno-tokens.css"
   app_estados: "aviso amarillo (91°), error carmesí (15°), info azul, terminado en grafito sólido con ✓ (sin verde); siempre icono y texto"
 material_cliente: "fuentes/ (logo y capturas que lo muestran) ignorado por git; no publicar páginas con el logo"
 rondas:
+  cargador_r01: {carpeta: "app/componentes/cargador", estados: [espera, cargando, lento, listo, fallo], estado: "propuesto, falta aprobación"}
+  pantalla_produccion: {estado: "en pausa por el usuario antes de dibujar", flujo: "maguey, horneado, molienda, fermentación, destilación, lote (fuente: skill pulz)"}
   pantalla_entrada_r01: {proceso: [kiwi, lima, coco], idea: "la pantalla es la Jícara: disco arriba, hoja como cuenco", carpeta: "app/pantallas/entrada/r01", estado: "propuesta, falta aprobación"}
   app_color_p02: {tokens: "app/color/p02/tokens.py", contrastes: "33 pares AA", pantalla: "app/color/p02/pantalla.html"}
   app_logo_l01: {nombre: "Unbounded 700 en trazos, E propia, tilde = onda del símbolo", archivos: "app/logo/l01/istmeno-app-*.svg"}
@@ -38,4 +41,4 @@ unresolved:
   - "Skill refactoring-ui no instalada: principios aplicados desde conocimiento general"
   - "Relación con PULZ: ¿la app interna es PULZ con la marca de la destilería?"
   - "Supuesto: Istmo de Tehuantepec y huipil como origen del calado (confirmar)"
-  - "Entrada: ¿celular propio o compartido?; recuperación de contraseña; bloqueo por intentos; tokens de medida y movimiento por aprobar"
+  - "Entrada: recuperación de contraseña; bloqueo por intentos; tokens de medida y movimiento por aprobar"
