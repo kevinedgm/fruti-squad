@@ -42,4 +42,3 @@ Decisiones / correcciones:
 
 - 2026-11-04: TarjetaCategoria → sello circular en tres tamaños (categorias/r02); tercer color «tinta» en lugar de azul-medicalmanik. DS versión 10.
 - 2026-11-04: Anuncio → promoción patrocinada de Impulsa (promocion/r02). DS versión 11.
-- 2026-12-28: avatares nuevos (`../avatares-r01`, bata blanca sobre cuadro de luz) en lugar de la silueta gris; se suman versiones `-mini`. Copia local igualada antes con la de línea (nombre «Mi Médico Manik», 2026-11-12). `build.py` no tiene esos textos de noviembre: actualizarlo antes de regenerar. En `prototipo.html` y `../directorio-manual/manual.html` se cambiaron las imágenes a mano (faltan aquí los insumos de sus `gen.py`).

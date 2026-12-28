@@ -227,46 +227,25 @@
       "order": [
         "avatar-mujer.svg",
         "avatar-hombre.svg",
-        "avatar-neutro.svg",
-        "avatar-mujer-mini.svg",
-        "avatar-hombre-mini.svg",
-        "avatar-neutro-mini.svg"
+        "avatar-neutro.svg"
       ],
       "files": {
         "avatar-mujer.svg": {
           "name": "avatar-mujer.svg",
-          "blob": "ccc85ba465362522c756e21a2341e743",
-          "size": 1765,
+          "blob": "5763706af92fba364ea1dc94fdb3780f",
+          "size": 993,
           "type": "image/svg+xml"
         },
         "avatar-hombre.svg": {
           "name": "avatar-hombre.svg",
-          "blob": "e2847d6503e5c2e6d1139c380a6515bc",
-          "size": 1757,
+          "blob": "0a2985b245746061f88acc11fd1493e7",
+          "size": 991,
           "type": "image/svg+xml"
         },
         "avatar-neutro.svg": {
           "name": "avatar-neutro.svg",
-          "blob": "4a2a707f091d887549a0d785fca367c2",
-          "size": 1781,
-          "type": "image/svg+xml"
-        },
-        "avatar-mujer-mini.svg": {
-          "name": "avatar-mujer-mini.svg",
-          "blob": "065e8054c7bfdc2f41360829a02b454f",
-          "size": 1468,
-          "type": "image/svg+xml"
-        },
-        "avatar-hombre-mini.svg": {
-          "name": "avatar-hombre-mini.svg",
-          "blob": "81b5d07e7b69ff55310e68d250ea4952",
-          "size": 1460,
-          "type": "image/svg+xml"
-        },
-        "avatar-neutro-mini.svg": {
-          "name": "avatar-neutro-mini.svg",
-          "blob": "08ead22e09afe8bcf64a0fe4639a3e31",
-          "size": 1484,
+          "blob": "e90aec85c1eaced6d13e1aef3c2cd58c",
+          "size": 894,
           "type": "image/svg+xml"
         }
       }
@@ -289,9 +268,9 @@
   ],
   "lastChange": {
     "by": "Claude",
-    "at": "2026-12-28T17:22:52Z",
+    "at": "2026-12-28T17:24:33Z",
     "via": "Claude Code",
-    "note": "Avatares nuevos para perfiles sin foto; reemplazan la silueta gris."
+    "note": "Se restauran los avatares de silueta: el cambio del 28 de diciembre no era para este sistema."
   },
   "layout": "files",
   "libraries": [],

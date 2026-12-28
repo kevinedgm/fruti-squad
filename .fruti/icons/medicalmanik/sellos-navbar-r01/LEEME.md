@@ -9,4 +9,5 @@ Cambios que pide a `EncabezadoApp` si se aprueba un solo color [propuesta]:
 3. Mosaico del ecosistema en azul, no en seis colores.
 4. App actual en el selector con borde azul, no con «manik-soft»: el cuadro de luz se pierde encima.
 5. Pestaña del navegador: silueta azul sin cuadro.
+6. Perfil sin foto: avatar de `../avatares-r01` (36 px, círculo con borde azul al 20 %) en lugar de las iniciales sobre gris.
 Comprobado: 320, 390 y 1240 px sin desborde en las seis variantes; selector con Esc y foco de regreso. Sin probar: lector de pantalla, teléfono real.

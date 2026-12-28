@@ -99,7 +99,7 @@ Un médico puede atender en varios consultorios. **Precio, horarios y forma de a
 ## Fotografía
 
 - **Retratos de médicos:** los sube cada médico. 3:4 vertical, mínimo 900 × 1200 px; servidos en WebP a 176 × 234 en la ficha de celular (≤ 20 KB) y a 480 × 640 en perfil y ficha amplia (≤ 120 KB). Luz natural, fondo liso y claro, sin filtros. Revisión antes de publicar: solo bloquea lo que confunde al paciente (que no sea la persona o no se vea su cara); la calidad se sugiere.
-- **Sin foto:** avatar de médica o médico (o neutro si el perfil no lo indica), con bata blanca y sin rasgos, sobre el cuadro de luz. Decisión 2026-12-28; reemplaza la silueta gris. La foto se sigue pidiendo en el panel.
+- **Sin foto:** avatar de silueta de médica o médico (o neutro si el perfil no lo indica) sobre el degradado `foto-inicio` → `foto-fin`. Decisión 2026-11-04; reemplaza la regla anterior de iniciales. La foto se sigue pidiendo en el panel.
 - **Fotos de marca:** personas cuidándose en su vida diaria, México real; portada 4:5 en escritorio y 1:1 en celular.
 
 ## Accesibilidad
