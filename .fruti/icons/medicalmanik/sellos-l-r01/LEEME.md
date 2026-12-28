@@ -1,4 +1,4 @@
-# Sellos · línea · r01 (propuesta 2026-12-28, sin aprobar)
+# Sellos · línea · r01 (propuesta 2026-12-28, no elegida: se prefirieron las siluetas vigentes, ver ../sellos-i-r01)
 
 Pedido: «vamos a rediseñar los sellos e las aplicaciones basados en el logo original», a partir de la página «Sellos con la M original».
 `python3 gen.py` → `svg/` (7 en color y 7 a una tinta). `python3 pagina.py` → `propuesta.html`. `node ver.cjs salida.png 300` → vista rápida.
