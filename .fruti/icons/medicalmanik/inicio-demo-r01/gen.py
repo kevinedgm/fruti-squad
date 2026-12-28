@@ -1,0 +1,6 @@
+# Demo de la pantalla Inicio con sellos y avatares. Uso: python3 sellos.py && python3 gen.py → inicio.html
+import os,json,base64
+D=os.path.dirname(os.path.abspath(__file__));u=lambda p,c=None:'data:image/svg+xml;base64,'+base64.b64encode((open(f'{D}/{p}').read().replace('currentColor',c) if c else open(f'{D}/{p}').read()).encode()).decode()
+IMG={**{k:u(f'svg/{k}.svg') for k in('medicalmanik','dental','prevent','suscripciones')},**{k:u(f'../final/svg/{k}.svg') for k in('agenda','impulsa')},'eco':u('../final/svg/ecosistema.svg'),'logo':u('../final/svg/medicalmanik-logotipo.svg')}
+AV={k:[u(f'../avatares-r01/svg/{k}{v}.svg') for v in('-mini','')] for k in('dra','dr','neutro')}
+h=open(D+'/plantilla.html').read().replace('/*DATOS*/','const IMG='+json.dumps(IMG)+',AV='+json.dumps(AV)+';');open(D+'/inicio.html','w').write(h);print('ok',len(h))
