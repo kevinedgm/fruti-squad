@@ -1,0 +1,56 @@
+{
+ "expediente": [
+  [
+   "<path d=\"M22 -10 V26 A22 22 0 0 0 66 26 V-10 M44 48 V66 A20 20 0 0 0 78 80\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"80\" cy=\"62\" r=\"20\"/>",
+   "<circle cx=\"80\" cy=\"62\" r=\"8.5\"/>"
+  ]
+ ],
+ "agenda": [
+  [
+   "<path d=\"M34 30 H120 V120 H20 V44 A14 14 0 0 1 34 30 Z\"/><rect x=\"40\" y=\"12\" width=\"12\" height=\"30\" rx=\"6\"/><rect x=\"76\" y=\"12\" width=\"12\" height=\"30\" rx=\"6\"/>",
+   "<path d=\"M20 50 H120 V58 H20 Z\"/><rect x=\"34\" y=\"69\" width=\"15\" height=\"13\" rx=\"4.5\"/><rect x=\"57\" y=\"69\" width=\"60\" height=\"13\" rx=\"4.5\"/><rect x=\"34\" y=\"89\" width=\"60\" height=\"13\" rx=\"4.5\"/>"
+  ]
+ ],
+ "compras": [
+  [
+   "<path d=\"M18 44 H82 A12 12 0 0 1 94 55 L100 120 H0 L6 55 A12 12 0 0 1 18 44 Z\"/><path d=\"M27 48 V40 A23 23 0 0 1 73 40 V48\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+   "<path d=\"M27 58 A23 21 0 0 0 73 58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+  ]
+ ],
+ "farmacia": [
+  [
+   "<g transform=\"rotate(-45 50 50)\"><path d=\"M46.5 25 H10 A25 25 0 0 0 10 75 H46.5 Z\"/><path d=\"M53.5 25 H75 A25 25 0 0 1 75 75 H53.5 Z\"/></g>",
+   "<g transform=\"rotate(-45 50 50)\"><path d=\"M62 34 H75 A16 16 0 0 1 75 66 H62 Z\"/></g>"
+  ]
+ ],
+ "impulsa": [
+  [
+   "<path d=\"M60 10 V94 C46 76 24 70 -10 70 V34 C24 34 46 28 60 10 Z\"/><path d=\"M12 76 H32 L36 120 H12 Z\"/><path d=\"M75 37 A20 20 0 0 1 75 67\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+   ""
+  ]
+ ],
+ "grupos": [
+  [
+   "<path d=\"M44 16 H82 A10 10 0 0 1 92 26 V120 H34 V26 A10 10 0 0 1 44 16 Z\"/><path d=\"M18 54 H28 V120 H-10 V54 Z\"/>",
+   "<rect x=\"47\" y=\"30\" width=\"12\" height=\"12\" rx=\"4\"/><rect x=\"67\" y=\"30\" width=\"12\" height=\"12\" rx=\"4\"/><rect x=\"47\" y=\"51\" width=\"12\" height=\"12\" rx=\"4\"/><rect x=\"67\" y=\"51\" width=\"12\" height=\"12\" rx=\"4\"/><path d=\"M53 120 V84 A10 10 0 0 1 73 84 V120 Z\"/><rect x=\"8\" y=\"66\" width=\"11\" height=\"11\" rx=\"3.5\"/>"
+  ]
+ ],
+ "dental": [
+  [
+   "<path d=\"M50 32 C45 32 41 25 33 25 C24 25 19 32 19 42 C19 53 25 56 27 66 C28 74 29 83 35 83 C43 83 40 63 50 63 C60 63 57 83 65 83 C71 83 72 74 73 66 C75 56 81 53 81 42 C81 32 76 25 67 25 C59 25 55 32 50 32 Z\" transform=\"translate(-19 -19) scale(1.4)\"/>",
+   ""
+  ]
+ ],
+ "administracion": [
+  [
+   "<rect x=\"14\" y=\"17.5\" width=\"120\" height=\"11\" rx=\"5.5\"/><circle cx=\"68\" cy=\"23\" r=\"13.5\"/><rect x=\"14\" y=\"45.5\" width=\"120\" height=\"11\" rx=\"5.5\"/><circle cx=\"36\" cy=\"51\" r=\"13.5\"/><rect x=\"14\" y=\"73.5\" width=\"120\" height=\"11\" rx=\"5.5\"/><circle cx=\"64\" cy=\"79\" r=\"13.5\"/>",
+   "<circle cx=\"68\" cy=\"23\" r=\"5\"/><circle cx=\"36\" cy=\"51\" r=\"5\"/><circle cx=\"64\" cy=\"79\" r=\"5\"/>"
+  ]
+ ],
+ "suscripciones": [
+  [
+   "<rect x=\"16\" y=\"22\" width=\"130\" height=\"60\" rx=\"12\"/>",
+   "<rect x=\"16\" y=\"36\" width=\"130\" height=\"12\" rx=\"0\"/><rect x=\"28\" y=\"60\" width=\"26\" height=\"10\" rx=\"4\"/>"
+  ]
+ ]
+}

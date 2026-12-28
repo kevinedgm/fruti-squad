@@ -1,8 +1,8 @@
 {
   "ecosistema": "Ecosistema Manik",
   "empresa": "MedicalManik",
-  "patron_nombre": "<Producto> Manik",
-  "linea": "#F6F8FC",
+  "patron_nombre": "<Producto>Manik, producto en 400 y Manik en 600",
+  "linea": "#F8FAFD",
   "acento_marca": {
     "hex": "#00BDD0",
     "uso": "acento gráfico; no como fondo de texto ni de producto (2.29:1 con blanco)"
@@ -18,37 +18,49 @@
     },
     "Expediente": {
       "hex": "#234899",
-      "para": "médicos",
+      "para": "médicos: historial de pacientes y consultas",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },
     "Agenda": {
       "hex": "#234899",
-      "para": "asistentes",
+      "para": "asistentes: citas y recordatorios de sus médicos",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },
     "Compras": {
       "hex": "#234899",
-      "para": "compras y facturación",
+      "para": "médicos: paquetes, suscripciones y facturas a pacientes",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },
     "Farmacia": {
       "hex": "#234899",
-      "para": "farmacia",
+      "para": "médicos con farmacia: surtir recetas",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },
     "Impulsa": {
       "hex": "#234899",
-      "para": "campañas de prevención y marketing",
+      "para": "médicos: campañas para atraer y recuperar pacientes",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },
     "Grupos": {
       "hex": "#234899",
-      "para": "administradores de clínicas y hospitales",
+      "para": "administradores de grupos: médicos, consultorios y configuración",
+      "contraste_blanco": 8.54,
+      "contraste_noche": 1.95
+    },
+    "Dental": {
+      "hex": "#234899",
+      "para": "consultorio dental",
+      "contraste_blanco": 8.54,
+      "contraste_noche": 1.95
+    },
+    "Mis suscripciones": {
+      "hex": "#234899",
+      "para": "planes y pagos de la cuenta",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },
@@ -57,30 +69,40 @@
       "para": "uso interno, equipo MedicalManik",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
-    },
-    "DentalManik": {
-      "hex": "#234899",
-      "para": "consultorio dental",
-      "contraste_blanco": 8.54,
-      "contraste_noche": 1.95
-    },
-    "ManikPrevent": {
-      "hex": "#234899",
-      "para": "promociones y campañas de prevención para pacientes",
-      "contraste_blanco": 8.54,
-      "contraste_noche": 1.95
-    },
-    "Mis suscripciones": {
-      "hex": "#234899",
-      "para": "planes, pagos y facturas de la cuenta",
-      "contraste_blanco": 8.54,
-      "contraste_noche": 1.95
     }
   },
-  "cuadro_luz": {
-    "css": "radial-gradient(circle at 76% 20%, rgba(62,206,221,.25), transparent 34%), linear-gradient(rgba(35,67,156,.1), rgba(35,67,156,.1)), #fff",
-    "borde": "1px solid rgba(35,67,156,.1)",
-    "radio": "13px a 46px (28 % del lado)",
-    "silueta": "#234899"
+  "sello": {
+    "fondo": "#234899",
+    "objeto": "#F8FAFD",
+    "contraste_objeto": 8.17,
+    "m_tenue": "#FFFFFF al 14 %, desde 32 px",
+    "radio": "21 % del lado",
+    "madre_degradado": [
+      [
+        0.25,
+        "#1D4B9D"
+      ],
+      [
+        0.4,
+        "#2467AE"
+      ],
+      [
+        0.51,
+        "#2F7DB8"
+      ],
+      [
+        0.66,
+        "#3C9EC4"
+      ],
+      [
+        0.8,
+        "#4AC0D3"
+      ],
+      [
+        1,
+        "#4DC5D5"
+      ]
+    ],
+    "barra": "#FFFFFF"
   }
 }
