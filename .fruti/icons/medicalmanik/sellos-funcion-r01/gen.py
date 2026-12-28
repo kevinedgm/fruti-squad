@@ -1,0 +1,33 @@
+# Sellos por función · r01 (2026-12-28): Agenda y Compras según lo que hacen. Uso: python3 gen.py → svg/ y propuesta.html
+import os,json,base64,importlib.util
+D=os.path.dirname(os.path.abspath(__file__));sp=importlib.util.spec_from_file_location('fa',D+'/../sellos-familia-r01/gen.py');g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g);fu=g.fu
+W='#F8FAFD';TK=fu.APP['compras'][0];ARG=fu.APP['agenda'][1];BOLSA='M22 0 H78 A15 15 0 0 1 92.9 13.2 L98.9 80 A18 18 0 0 1 81 100 H19 A18 18 0 0 1 1.1 80 L7.1 13.2 A15 15 0 0 1 22 0 Z'
+P=lambda d:f'<path d="{d}" fill="{W}" fill-rule="evenodd"/>'
+L=lambda d,w,c=W:f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+R=lambda x,y,o=1:f'<rect x="{x}" y="{y}" width="17" height="17" rx="4.5" fill="{W}" fill-opacity="{o}"/>'
+CAMPANA='M50 23 C36 23 28.5 33 28.5 47 C28.5 57 25.5 61 21 65.5 C18.5 68 19.5 71.5 23 71.5 H77 C80.5 71.5 81.5 68 79 65.5 C74.5 61 71.5 57 71.5 47 C71.5 33 64 23 50 23 Z M39 78 H61 C60 84.5 56 88 50 88 C44 88 40 84.5 39 78 Z'
+CUBO=''.join(f'<path d="{d}" fill="{W}" stroke="{W}" stroke-width="4" stroke-linejoin="round"/>' for d in('M50 20 L74 32 L50 44 L26 32 Z','M23 40 L45.5 51.3 V78 L23 66.7 Z','M77 40 L54.5 51.3 V78 L77 66.7 Z'))
+RECIBO='M36 24 H64 A6 6 0 0 1 70 30 V82 L63.3 76 L56.6 82 L50 76 L43.4 82 L36.7 76 L30 82 V30 A6 6 0 0 1 36 24 Z M39.5 35 H60.5 A3 3 0 0 1 60.5 42 H39.5 A3 3 0 0 1 39.5 35 Z M39.5 50 H52.5 A3 3 0 0 1 52.5 57 H39.5 A3 3 0 0 1 39.5 50 Z'
+X={'agenda':{'actual':(fu.CU,ARG,P(fu.INT['agenda'])),
+ 'campana':(fu.CU,ARG,P(CAMPANA)),
+ 'reloj':(fu.CU,ARG,f'<circle cx="50" cy="54" r="31" fill="{W}"/>'+L('M50 37 V55 L62 63',9,'#2467AE')),
+ 'horarios':(fu.CU,ARG,''.join(R(x,y,1 if(x,y)==(41.5,55) else .45) for y in(29,55) for x in(17,41.5,66)).replace('x="41.5" y="55" width="17" height="17" rx="4.5"','x="37" y="50.5" width="26" height="26" rx="7"'))},
+ 'compras':{'actual':(TK,None,P(fu.INT['compras'])),
+ 'bolsa':(BOLSA,'asa',P(RECIBO)),
+ 'paquete':(TK,None,CUBO),
+ 'pesos':(TK,None,L('M64 34 C61 29 56 27 50 27 C42 27 36 31.5 36 38 C36 45 42 47 50 48.5 C58 50 64.5 52.5 64.5 60 C64.5 67 58 71 50 71 C43 71 38 68.5 35 63 M50 17 V26 M50 72 V80',9))}}
+def svg(a,k):
+    d,p,x=X[a][k];i=a+k;asa=p=='asa';p=None if asa else p;cor=fu.FON+(fu.pieza(p,'#000',True) if p else '')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -18 126 126" role="img" aria-label="{a}"><defs>{g.grad("g"+i,g.APPS)}<mask id="m{i}" {fu.CAJA}>{cor}</mask></defs>{L('M28 6 C28 -20 72 -20 72 6',8,g.PZ) if asa else ''}<g mask="url(#m{i})"><path d="{d}" fill="url(#g{i})"/>{x}</g>{fu.pieza(p,g.PZ) if p else ""}</svg>'
+u=lambda s:'data:image/svg+xml;base64,'+base64.b64encode(s.encode()).decode()
+T={'agenda':('AgendaManik','Agenda<b>Manik</b>','La asistente programa las citas de sus médicos y les ayuda con los recordatorios.',{'actual':('Palomita','La de ahora. Dice «tarea terminada», no «cita» ni «recordatorio».'),'campana':('Calendario con campana','El calendario es la cita y la campana, el recordatorio. Cuenta las dos cosas.'),'reloj':('Calendario con reloj','Cita a una hora. Es la más común en otras apps y no menciona los recordatorios.'),'horarios':('Horarios con uno apartado','Cuenta el momento exacto de programar. A 24 px los cuadros se confunden.')},'campana'),
+ 'compras':('ComprasManik','Compras<b>Manik</b>','El médico compra paquetes y suscripciones de MedicalManik, y factura las citas a sus pacientes.',{'actual':('Ticket','El de ahora. Habla de facturar y deja fuera la compra.'),'bolsa':('Bolsa con recibo','La bolsa es la compra y el recibo, la factura. Cuenta las dos cosas.'),'paquete':('Ticket con paquete','Se entiende como envío o almacén, y aquí no se envía nada.'),'pesos':('Ticket con signo de pesos','Muy claro como cobro. No dice que también se compra.')},'bolsa')}
+def sec(a):
+    n,nm,q,o,rec=T[a];li=''.join(f'<li class="{"rec" if k==rec else ""}"><img src="{u(svg(a,k))}" width="112" height="112" alt=""><h3>{t}</h3><p>{d}</p><div class="tam">'+''.join(f'<img src="{u(svg(a,k))}" width="{z}" height="{z}" alt="">' for z in(46,32,24,16))+f'</div><p class="et">{"Mi recomendación" if k==rec else "Actual" if k=="actual" else ""}</p></li>' for k,(t,d) in o.items())
+    return f'<section><h2>{n}</h2><p>{q}</p><ul class="op">{li}</ul></section>'
+if __name__=='__main__':
+    os.makedirs(D+'/svg',exist_ok=True)
+    for a in X:
+        for k in X[a]: open(f'{D}/svg/{a}-{k}.svg','w').write(svg(a,k))
+    MA=u(g.madre());nav=''.join(f'<div class="nav"><span class="mm"><img src="{u(svg(a,T[a][4]))}" width="46" height="46" alt="">{T[a][1]}</span><img src="{MA}" width="28" height="28" alt="MedicalManik"></div>' for a in T)
+    open(D+'/propuesta.html','w').write(open(D+'/plantilla.html').read().replace('/*SEC*/',''.join(map(sec,T))).replace('/*NAV*/',nav))
