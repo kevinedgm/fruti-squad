@@ -1,7 +1,7 @@
 # Manik · paquete final: sello madre, 6 productos y el identificador del ecosistema
 # Uso: python3 gen.py <scratchpad>  → svg/ (color y una tinta, fondo transparente), tema.json, lamina.html
 # Los cortes (separación de piezas, tarjeta de Grupos, línea a una tinta) son máscaras: el SVG sirve sobre cualquier fondo.
-import sys, os, json, math
+import sys, os, json, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from m_original import convertir, M_ORIGINAL  # M original (2026-11-05)
 INTERIOR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../sellos-i-r02/interiores.json')))  # dibujo propio de cada producto (2026-12-28)
 S = sys.argv[1]; F = f'file://{S}/fuentes'
@@ -41,17 +41,28 @@ def simbolo(p, mono=False):
     return s
 
 ORDEN = [p for p in PROD if p != 'MedicalManik']
+# Cuadro de luz (aprobado 2026-12-28): un solo color de marca. PROD conserva los colores anteriores solo para construir las siluetas.
+TODOS = ORDEN + ['Administración']; ARCH = {p: p.lower().replace('ó', 'o') for p in TODOS}; R2 = '../sellos-i-r02/svg/'
+CAJA = {'expediente': (0,-12,100,100), 'agenda': (0,-15,100,100), 'compras': (0,0,100,100), 'farmacia': (0,-12,112,100), 'impulsa': (0,-9,109,100), 'grupos': (0,-12,112,100), 'administracion': (0,-12,108,100)}
+def silueta(k): return open(f'{R2}{k}-1tinta.svg').read().replace('currentColor', AZ)
+def cuadro_luz(k):
+    s = silueta(k); titulo = re.search(r'<title>.*?</title>', s)[0]; c = s[s.index('</title>') + 8:-6]; e = .265; x0, y0, x1, y1 = CAJA[k]
+    # base blanca opaca debajo de la receta: sobre blanco se ve igual y aguanta fondos oscuros
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46" role="img" aria-label="{titulo[7:-8]}">{titulo}<defs><radialGradient id="luz-{k}" cx=".76" cy=".2" r=".375"><stop offset="0" stop-color="#3ECEDD" stop-opacity=".25"/><stop offset="1" stop-color="#3ECEDD" stop-opacity="0"/></radialGradient></defs>'
+            f'<rect width="46" height="46" rx="13" fill="#fff"/><rect width="46" height="46" rx="13" fill="#23439C" fill-opacity=".1"/><rect width="46" height="46" rx="13" fill="url(#luz-{k})"/><rect x=".5" y=".5" width="45" height="45" rx="12.5" fill="none" stroke="#23439C" stroke-opacity=".1"/>'
+            f'<g transform="translate({23 - e*(x0+x1)/2:.2f} {23 - e*(y0+y1)/2:.2f}) scale({e})">{c}</g></svg>')
 def ecosistema(mono=False):  # A · mosaico: emblema fijo de la familia (siempre seis cuadros, aunque haya más apps)
     c, g, x0 = 5.6, 1.6, 2.8; y0 = 12 - c - g / 2; out = ''
     for i, p in enumerate(ORDEN):
         x = x0 + (i % 3) * (c + g); y = y0 + (i // 3) * (c + g)
-        out += f'<rect x="{x:.2f}" y="{y:.2f}" width="{c}" height="{c}" rx="1.6" fill="{"currentColor" if mono else PROD[p][2]}"/>'
+        out += f'<rect x="{x:.2f}" y="{y:.2f}" width="{c}" height="{c}" rx="1.6" fill="{"currentColor" if mono else AZ}"/>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">{out}</svg>'
 
 os.makedirs('svg', exist_ok=True)
-for p in PROD:
-    open(f'svg/{p.lower()}.svg', 'w').write(simbolo(p))
-    open(f'svg/{p.lower()}-1tinta.svg', 'w').write(simbolo(p, True))
+for suf, mono in (('', False), ('-1tinta', True)): open(f'svg/medicalmanik{suf}.svg', 'w').write(simbolo('MedicalManik', mono))
+for k in ARCH.values():
+    open(f'svg/{k}.svg', 'w').write(cuadro_luz(k)); open(f'svg/{k}-silueta.svg', 'w').write(silueta(k))
+    open(f'svg/{k}-1tinta.svg', 'w').write(open(f'{R2}{k}-1tinta.svg').read())
 open('svg/ecosistema.svg', 'w').write(ecosistema())
 open('svg/ecosistema-1tinta.svg', 'w').write(ecosistema(True))
 
@@ -62,25 +73,26 @@ def cr(a, b): la, lb = sorted([lum(a), lum(b)], reverse=True); return round((la 
 tema = {'ecosistema': 'Ecosistema Manik', 'empresa': 'MedicalManik', 'patron_nombre': '<Producto> Manik',
         'linea': PAPEL, 'acento_marca': {'hex': CI, 'uso': 'acento gráfico; no como fondo de texto ni de producto (2.29:1 con blanco)'},
         'tinta': TINTA, 'noche': NOCHE,
-        'productos': {p: {'hex': PROD[p][2], 'para': PROD[p][3], 'contraste_blanco': cr(PROD[p][2], '#FFFFFF'), 'contraste_noche': cr(PROD[p][2], NOCHE)} for p in PROD}}
-if os.path.exists('tema.json'):  # conserva productos que agregan otros generadores (Administración, de ../administracion-r1)
-    for k, v in json.load(open('tema.json'))['productos'].items(): tema['productos'].setdefault(k, v)
+        'productos': {p: {'hex': AZ, 'para': PROD[p][3] if p in PROD else 'uso interno, equipo MedicalManik', 'contraste_blanco': cr(AZ, '#FFFFFF'), 'contraste_noche': cr(AZ, NOCHE)} for p in ['MedicalManik'] + TODOS}}
+tema['cuadro_luz'] = {'css': 'radial-gradient(circle at 76% 20%, rgba(62,206,221,.25), transparent 34%), linear-gradient(rgba(35,67,156,.1), rgba(35,67,156,.1)), #fff', 'borde': '1px solid rgba(35,67,156,.1)', 'radio': '13px a 46px (28 % del lado)', 'silueta': AZ}
 json.dump(tema, open('tema.json', 'w'), ensure_ascii=False, indent=2)
 
 def img(f, z): return f'<img src="svg/{f}.svg" width="{z}" height="{z}">'
-grande = ''.join(f'<figure>{img(p.lower(), 112)}<figcaption>{"<b>MedicalManik</b>" if p == "MedicalManik" else f"<b>{p}</b> Manik"}<small>{PROD[p][2]}</small></figcaption></figure>' for p in PROD)
-tinta = ''.join(f'<span style="color:{TINTA}">{open(f"svg/{p.lower()}-1tinta.svg").read()}</span>' for p in PROD)
-osc = ''.join(img(p.lower(), 60) for p in PROD)
+grande = ''.join(f'<figure>{img(ARCH.get(p, 'medicalmanik'), 92)}<figcaption>{"<b>MedicalManik</b>" if p == "MedicalManik" else f"<b>{p}</b> Manik"}</figcaption></figure>' for p in ['MedicalManik'] + TODOS)
+tinta = ''.join(f'<span style="color:{TINTA}">{open(f"svg/{ARCH.get(p, "medicalmanik")}-1tinta.svg").read()}</span>' for p in ['MedicalManik'] + TODOS)
+osc = ''.join(img(ARCH.get(p, 'medicalmanik'), 56) for p in ['MedicalManik'] + TODOS)
+sil = ''.join(img(ARCH[p] + '-silueta', 28) for p in TODOS)
 eco = f'<div class="eco">{img("ecosistema", 64)}<span style="color:{TINTA}" class="m">{ecosistema(True)}</span><div class="ew"><b>Ecosistema</b> Manik</div></div>'
 open('lamina.html', 'w').write(f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lexend:wght@400;500&display=swap');
 body{{margin:0;background:{PAPEL};color:{TINTA};font:14px/1.45 Lexend,sans-serif;padding:36px;width:1140px}}h1{{font:600 28px Outfit;color:{AZ};margin:0}}.i{{margin:2px 0 20px;color:#4A5674}}
 section{{background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:20px 22px;margin-bottom:14px}}h2{{font:600 16px Outfit;color:{AZ};margin:0 0 14px}}
 .row{{display:flex;gap:16px;align-items:end}}figure{{margin:0;display:grid;justify-items:center;gap:6px;font:13px Outfit;color:#4A5674;text-align:center}}figure b{{color:{TINTA};font-weight:600}}figure small{{display:block;font:11px Lexend;color:#8A93A8}}
-.dos{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.f{{display:flex;gap:14px}}.f span svg,.f img{{width:56px;height:56px;display:block}}.dark{{background:{NOCHE}}}.dark h2{{color:#fff}}
+.dos{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.f{{display:flex;gap:14px}}.f span svg,.f img{{width:56px;height:56px;display:block}}.f.chica img{{width:28px;height:28px}}.f{{flex-wrap:wrap}}.dark{{background:{NOCHE}}}.dark h2{{color:#fff}}
 .eco{{display:flex;gap:22px;align-items:center}}.m svg{{width:64px;height:64px;display:block}}.ew{{font:30px Outfit;color:#4A5674}}.ew b{{color:{TINTA};font-weight:600}}
-</style></head><body><h1>Ecosistema Manik · paquete final</h1><p class="i">Sello madre MedicalManik, seis productos «Producto + Manik» y el identificador del ecosistema. Fondos transparentes: los cortes son máscaras.</p>
+</style></head><body><h1>Ecosistema Manik · paquete final</h1><p class="i">Sello madre MedicalManik, siete aplicaciones en cuadro de luz y el identificador del ecosistema. Un solo color de marca.</p>
 <section><h2>Sello madre y productos</h2><div class="row">{grande}</div></section>
 <div class="dos"><section><h2>A una tinta</h2><div class="f">{tinta}</div></section><section class="dark"><h2>Sobre fondo oscuro</h2><div class="f">{osc}</div></section></div>
+<section><h2>Silueta sola, para menos de 32 px</h2><div class="f chica">{sil}</div></section>
 <section><h2>Identificador del ecosistema · color y una tinta</h2>{eco}</section></body></html>""")
 print('ok')

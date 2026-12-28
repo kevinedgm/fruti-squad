@@ -1,5 +1,5 @@
 import os, base64
-D=os.path.dirname(os.path.abspath(__file__)); F=os.path.join(D,'../final/svg')
+D=os.path.dirname(os.path.abspath(__file__)); F=os.path.join(D,'../sellos-i-r02/svg')
 u=lambda p:'data:image/svg+xml;base64,'+base64.b64encode(open(p).read().encode()).decode()
 A=[('expediente','Expediente'),('agenda','Agenda'),('compras','Compras'),('farmacia','Farmacia'),('impulsa','Impulsa'),('grupos','Grupos'),('administracion','Administración')]
 P=[(1,'Cuadro de luz','Tu fondo tal cual, con la silueta en azul encima. El cuadro es igual en todos y la silueta dice qué aplicación es.','Es tu CSS sin cambios. A menos de 32 px la silueta queda muy chica.'),

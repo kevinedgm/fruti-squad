@@ -1,4 +1,4 @@
-# Sellos · color · r01 (propuesta 2026-12-28, sin aprobar)
+# Sellos · color · r01 (aprobada la 1, Cuadro de luz, 2026-12-28; vigente en ../final)
 
 Pedido: a quienes revisan no les agrada un color distinto por producto; experimentar con los colores de marca y el fondo de luz que pasó el usuario (radial cian 25 % en 76 % 20 % sobre azul al 10 %, borde azul al 10 %, radio 13, 46 px). Cinco propuestas.
 `python3 gen.py` → `svg/<n>-<producto>.svg` y contrastes · `python3 pagina.py` → `propuesta.html`.

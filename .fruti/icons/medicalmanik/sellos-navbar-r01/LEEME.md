@@ -1,4 +1,4 @@
-# Sellos en la barra de cada app · r01 (propuesta 2026-12-28, sin aprobar)
+# Sellos en la barra de cada app · r01 (color aprobado: 1, Cuadro de luz; los cambios a EncabezadoApp siguen por llevar al sistema de diseño)
 
 Pedido: «quiero ver como van a lucir en el navbar como deberían usarse en el navbar de cada app».
 `python3 gen.py` → `navbar.html`: interactiva, cinco propuestas de `../sellos-color-r01` más la vigente, siete apps, selector, celular y usos. Barra según `EncabezadoApp` (64 px). Menús y búsquedas de ejemplo.

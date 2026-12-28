@@ -1,4 +1,4 @@
-# Sellos · interior · r02 pulido (aprobado 2026-12-28, vigente en `../final`)
+# Sellos · interior · r02 pulido (aprobado 2026-12-28, siluetas vigentes; su color por producto se retiró el mismo día y queda aquí como respaldo)
 
 Pedido: «sí, aprueba los dibujos propios y reemplaza los archivos finales pero antes hay que pulirlos».
 `python3 gen.py` → `svg/` + `interiores.json` (lo lee `../final/gen.py`). `python3 pagina.py` → `sellos.html`.

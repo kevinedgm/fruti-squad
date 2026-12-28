@@ -1,8 +1,8 @@
-# Sellos · color r01 (2026-12-28): un solo color de marca para todos. Siluetas y dibujos de ../final/svg sin cambio.
+# Sellos · color r01 (2026-12-28): un solo color de marca para todos. Siluetas y dibujos de ../sellos-i-r02/svg sin cambio.
 # Uso: python3 gen.py → svg/<1..5>-<producto>.svg y contrastes. La «luz» es la receta CSS del usuario pasada a SVG.
 import os, re, json
-D = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(D, '../final')
-T = {k.lower().replace('ó','o'): v['hex'] for k, v in json.load(open(F+'/tema.json'))['productos'].items()}
+D = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(D, '../sellos-i-r02')  # respaldo con color por producto
+T = {k.lower().replace('ó','o'): v['hex'] for k, v in json.load(open(F+'/tema-colores.json'))['productos'].items()}
 ORDEN = ['expediente','agenda','compras','farmacia','impulsa','grupos','administracion']
 AZ, CI, PAPEL = '#234899', '#3ECEDD', '#F6F8FC'
 # caja real de cada silueta (x0, y0, x1, y1) para centrarla en el cuadro
