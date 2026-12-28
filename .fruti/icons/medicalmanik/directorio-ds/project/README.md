@@ -1,6 +1,6 @@
 # Directorio Manik
 
-Manik es lo que conoce el paciente: un directorio para encontrar médico, leer opiniones y agendar. Lema: «Tu médico, a la mano». En textos se escribe «Manik» (con mayúscula, sin «Mi» ni «Directorio» delante); en el logotipo, «manik». Se respalda con «de MedicalManik».
+Mi Médico Manik es lo que conoce el paciente: un directorio para encontrar médico, leer opiniones y agendar. Lema: «Tu médico, a la mano». En textos se escribe siempre el nombre completo, «Mi Médico Manik»: separado, con acento en «Médico» y mayúscula en cada palabra; nunca solo «Manik», ni junto («MiMédicoManik»), ni con «Directorio» delante. En el logotipo, «manik» (ver Pendientes). Se respalda con «de MedicalManik».
 
 Este sistema sigue el manual de marca del directorio (dirección «bienestar», versión 2) y el prototipo de búsqueda y resultados. Tema claro único y deliberado.
 
@@ -28,7 +28,7 @@ El 70 % del uso será en celular y tableta, el 30 % en escritorio. Se diseña pr
 
 - **MedicalManik**: la empresa, sello madre.
 - **Herramientas de la clínica** («Producto Manik»: Expediente, Agenda…): su propio sistema, Ecosistema Manik. Comparten con el directorio Urbanist, el cian del pin y los fondos de luz en marca y portada; dentro de las apps usan Atkinson y el botón azul Manik.
-- **Manik**: el directorio para pacientes. Aquí el texto es **Onest**, porque el paciente escanea y decide; en las herramientas es Atkinson, porque el médico lee dosis y claves.
+- **Mi Médico Manik**: el directorio para pacientes. Aquí el texto es **Onest**, porque el paciente escanea y decide; en las herramientas es Atkinson, porque el médico lee dosis y claves.
 
 ## Marca
 
@@ -99,7 +99,7 @@ Un médico puede atender en varios consultorios. **Precio, horarios y forma de a
 ## Fotografía
 
 - **Retratos de médicos:** los sube cada médico. 3:4 vertical, mínimo 900 × 1200 px; servidos en WebP a 176 × 234 en la ficha de celular (≤ 20 KB) y a 480 × 640 en perfil y ficha amplia (≤ 120 KB). Luz natural, fondo liso y claro, sin filtros. Revisión antes de publicar: solo bloquea lo que confunde al paciente (que no sea la persona o no se vea su cara); la calidad se sugiere.
-- **Sin foto:** avatar de silueta de médica o médico (o neutro si el perfil no lo indica) sobre el degradado `foto-inicio` → `foto-fin`. Decisión 2026-11-04; reemplaza la regla anterior de iniciales. La foto se sigue pidiendo en el panel.
+- **Sin foto:** avatar de médica o médico (o neutro si el perfil no lo indica), con bata blanca y sin rasgos, sobre el cuadro de luz. Decisión 2026-12-28; reemplaza la silueta gris. La foto se sigue pidiendo en el panel.
 - **Fotos de marca:** personas cuidándose en su vida diaria, México real; portada 4:5 en escritorio y 1:1 en celular.
 
 ## Accesibilidad
@@ -114,5 +114,6 @@ WCAG 2.2 AA: texto 4.5:1 en su fondo, controles de 42 px o más (objetivo mínim
 - Estado del perfil público: propuesta del panel de usuario, por confirmar (¿clínicas con perfil?, ¿verificación de cédula?).
 - Perfil público con la lista de consultorios: por diseñar.
 - Varios precios en un mismo consultorio (primera vez / subsecuente): sin decidir.
-- Dominio `manik.mx` sin confirmar; datos de médicos, precios y teléfonos son de ejemplo.
+- Nombre: se fijó «Mi Médico Manik» (2026-11-12). Falta decidir si el logotipo «manik» cambia y si la función «Agenda en Manik» pasa a «Agenda en Mi Médico Manik».
+- Dominio: el sitio en línea usa `mimedicomanik.com`; `manik.mx` queda descartado salvo que se decida otra cosa. Datos de médicos, precios y teléfonos son de ejemplo.
 - Escala de espacio tomada del prototipo; confirmar con desarrollo.

@@ -8,13 +8,7 @@ NOMBRES = ['search', 'map-pin', 'calendar-check', 'phone', 'badge-check', 'x', '
            'flower-2', 'baby', 'stethoscope', 'message-circle-heart', 'shield-check', 'clock', 'circle-check', 'copy', 'bell', 'chevron-right', 'locate-fixed', 'menu']
 ICONS = {n: ''.join(re.findall(r'<(?:path|circle|rect|line|polyline|ellipse|polygon)[^>]*/>', open(L + n + '.svg').read())) for n in NOMBRES}
 uri = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(os.path.join(M, p), 'rb').read()).decode()
-def avatar(p):
-    # Paleta «Mi Médico Manik» (2026-11-10): degradado avatar-inicio → luz-calida, silueta en tinta al 28 %.
-    s = open(os.path.join(M, p)).read().replace('#CDEEF2', '#9FE3EC').replace('#FBE7C9', '#F5C9A6')
-    a = s.index('/>', s.index('<rect')) + 2; b = s.rfind('<path', 0, s.index('#E9F3F3'))
-    sil = re.sub(r' fill="#(93AAB9|7F97A7)"', '', s[a:b])
-    s = s[:a] + '<g fill="#14213D" opacity=".28">' + sil + '</g>' + s[b:]
-    return 'data:image/svg+xml;base64,' + base64.b64encode(s.encode()).decode()
+avatar = uri  # desde 2026-12-28 el avatar trae su propio fondo y colores (../avatares-r01)
 # Logo «Mi Médico Manik» (2026-11-10): PNG tomado de https://claude.ai/artifact/Dr8bDjHnA7Yn1MKZ4SG3kM (img/logo.png).
 # Material externo: vive en externo/ (fuera del repo). Sin él, se usa el logotipo Manik anterior.
 EXT = os.path.join(D, 'externo', 'logo-mi-medico-manik.png')
