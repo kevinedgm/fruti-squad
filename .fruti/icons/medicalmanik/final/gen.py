@@ -2,7 +2,8 @@
 # Uso: python3 gen.py <scratchpad>  → svg/ (color y una tinta, fondo transparente), tema.json, lamina.html
 # Los cortes (separación de piezas, tarjeta de Grupos, línea a una tinta) son máscaras: el SVG sirve sobre cualquier fondo.
 import sys, os, json, math
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from m_original import convertir  # M original (2026-11-05)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from m_original import convertir, M_ORIGINAL  # M original (2026-11-05)
+INTERIOR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../sellos-i-r02/interiores.json')))  # dibujo propio de cada producto (2026-12-28)
 S = sys.argv[1]; F = f'file://{S}/fuentes'
 AZ, CI, PAPEL, TINTA, NOCHE = '#234899', '#00BDD0', '#F6F8FC', '#14213D', '#0F1C3F'
 LINEA = 'M-6 63 L13 63 L27 12 L49 86 L71 25 L84 64 L106 64'
@@ -35,7 +36,9 @@ def simbolo(p, mono=False):
     cuerpo += '</g>'
     if pieza: cuerpo += f'<path d="{pieza}" fill="none" stroke="{c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
     titulo = 'MedicalManik' if p == 'MedicalManik' else f'{p} Manik'
-    return convertir(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VB}" role="img" aria-label="{titulo}"><title>{titulo}</title>{defs}{cuerpo}</svg>')[0]
+    s = convertir(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VB}" role="img" aria-label="{titulo}"><title>{titulo}</title>{defs}{cuerpo}</svg>')[0]
+    if k in INTERIOR: s = s.replace(f'd="{M_ORIGINAL}"', f'fill-rule="evenodd" d="{INTERIOR[k]}"')  # la M queda solo en el sello madre
+    return s
 
 ORDEN = [p for p in PROD if p != 'MedicalManik']
 def ecosistema(mono=False):  # A · mosaico: emblema fijo de la familia (siempre seis cuadros, aunque haya más apps)
@@ -70,12 +73,12 @@ tinta = ''.join(f'<span style="color:{TINTA}">{open(f"svg/{p.lower()}-1tinta.svg
 osc = ''.join(img(p.lower(), 60) for p in PROD)
 eco = f'<div class="eco">{img("ecosistema", 64)}<span style="color:{TINTA}" class="m">{ecosistema(True)}</span><div class="ew"><b>Ecosistema</b> Manik</div></div>'
 open('lamina.html', 'w').write(f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{{font-family:'Sora';src:url('{F}/Sora[wght].ttf');font-weight:100 800}}@font-face{{font-family:'Inst';src:url('{F}/InstrumentSans[wdth,wght].ttf');font-weight:400 700}}
-body{{margin:0;background:{PAPEL};color:{TINTA};font:14px/1.45 Inst,sans-serif;padding:36px;width:1140px}}h1{{font:600 28px Sora;color:{AZ};margin:0}}.i{{margin:2px 0 20px;color:#4A5674}}
-section{{background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:20px 22px;margin-bottom:14px}}h2{{font:600 16px Sora;color:{AZ};margin:0 0 14px}}
-.row{{display:flex;gap:16px;align-items:end}}figure{{margin:0;display:grid;justify-items:center;gap:6px;font:13px Sora;color:#4A5674;text-align:center}}figure b{{color:{TINTA};font-weight:600}}figure small{{display:block;font:11px Inst;color:#8A93A8}}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lexend:wght@400;500&display=swap');
+body{{margin:0;background:{PAPEL};color:{TINTA};font:14px/1.45 Lexend,sans-serif;padding:36px;width:1140px}}h1{{font:600 28px Outfit;color:{AZ};margin:0}}.i{{margin:2px 0 20px;color:#4A5674}}
+section{{background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:20px 22px;margin-bottom:14px}}h2{{font:600 16px Outfit;color:{AZ};margin:0 0 14px}}
+.row{{display:flex;gap:16px;align-items:end}}figure{{margin:0;display:grid;justify-items:center;gap:6px;font:13px Outfit;color:#4A5674;text-align:center}}figure b{{color:{TINTA};font-weight:600}}figure small{{display:block;font:11px Lexend;color:#8A93A8}}
 .dos{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.f{{display:flex;gap:14px}}.f span svg,.f img{{width:56px;height:56px;display:block}}.dark{{background:{NOCHE}}}.dark h2{{color:#fff}}
-.eco{{display:flex;gap:22px;align-items:center}}.m svg{{width:64px;height:64px;display:block}}.ew{{font:30px Sora;color:#4A5674}}.ew b{{color:{TINTA};font-weight:600}}
+.eco{{display:flex;gap:22px;align-items:center}}.m svg{{width:64px;height:64px;display:block}}.ew{{font:30px Outfit;color:#4A5674}}.ew b{{color:{TINTA};font-weight:600}}
 </style></head><body><h1>Ecosistema Manik · paquete final</h1><p class="i">Sello madre MedicalManik, seis productos «Producto + Manik» y el identificador del ecosistema. Fondos transparentes: los cortes son máscaras.</p>
 <section><h2>Sello madre y productos</h2><div class="row">{grande}</div></section>
 <div class="dos"><section><h2>A una tinta</h2><div class="f">{tinta}</div></section><section class="dark"><h2>Sobre fondo oscuro</h2><div class="f">{osc}</div></section></div>

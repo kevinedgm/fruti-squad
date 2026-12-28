@@ -1,4 +1,4 @@
-# Sellos · interior · r01 (propuesta 2026-12-28, sin aprobar)
+# Sellos · interior · r01 (opción 1 aprobada; pulida en ../sellos-i-r02)
 
 Pedido: «me gustan los diseños de hoy pero tal vez en vez de que tengan la M de marca que sea otra cosa para no saturar de la forma del logo».
 Contenedores, rasgos y colores de `../final/svg` sin cambio; solo se sustituye la M de adentro. La M queda en el sello madre.

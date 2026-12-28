@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1300,height:Number(process.argv[3]||560)}});
+const o=['expediente','agenda','compras','farmacia','impulsa','grupos','administracion'],u=f=>'data:image/svg+xml;base64,'+fs.readFileSync(f).toString('base64');
+const fila=d=>'<div style="display:flex;gap:14px;margin:8px">'+['../final/svg/medicalmanik.svg',...o.map(n=>`${d}${n}.svg`)].map(n=>{const s=u(__dirname+"/"+n);return `<div style="width:146px"><img src="${s}" width=130 height=130><br>`+[40,24,16].map(z=>`<img src="${s}" width=${z} height=${z} style="margin:6px">`).join('')+'</div>'}).join('')+'</div>';
+await p.setContent('<body style="background:#fff;margin:6px">'+(process.argv[4]||'svg/').split(',').map(fila).join(''));await p.screenshot({path:process.argv[2]});await b.close()})()
