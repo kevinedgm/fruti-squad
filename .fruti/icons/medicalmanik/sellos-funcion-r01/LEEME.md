@@ -5,9 +5,11 @@ Qué hace cada aplicación, según el usuario (2026-12-28):
 - **Agenda:** las asistentes programan las citas de los médicos y les ayudan con su agenda y recordatorios.
 - **Compras:** comprar paquetes y suscripciones de MedicalManik, y facturar las citas a los pacientes.
 - **Farmacia:** los médicos que cuentan con farmacia despachan ahí las recetas de sus pacientes.
-- Faltan por describir: Impulsa, Grupos, Dental, Prevent.
+- **Impulsa:** el médico crea campañas para atraer pacientes nuevos, recuperar a los que no han venido y anunciar promociones.
+- Faltan por describir: Grupos, Dental.
+- **Prevent ya no existe como aplicación:** pasó a ser Impulsa (usuario, 2026-12-28).
 
 `python3 gen.py` → `svg/` y `propuesta.html`. Colores y marco de `../sellos-familia-r01/`.
 Regla: la forma de afuera dice qué es; el dibujo de adentro, qué haces ahí.
-Recomendadas: `farmacia-frasco`, `expediente-estetoscopio`, `agenda-campana`, `compras-bolsa`. Descartada en la ronda: bolsa cuadrada con asa separada (parecía portapapeles).
+Recomendadas: `impulsa-megafono`, `farmacia-frasco`, `expediente-estetoscopio`, `agenda-campana`, `compras-bolsa`. Descartada en la ronda: bolsa cuadrada con asa separada (parecía portapapeles).
 Dudas abiertas: «Compras» no anuncia que ahí se factura a pacientes · «Mis suscripciones» repite parte de Compras y quizá no necesita sello.

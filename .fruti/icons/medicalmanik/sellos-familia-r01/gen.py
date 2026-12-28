@@ -20,4 +20,4 @@ def app(t,k,eme=True,dib=True):
 if __name__=='__main__':
     os.makedirs(D+'/svg',exist_ok=True);w=lambda n,s:open(f'{D}/svg/{n}.svg','w').write(s);w('madre',madre())
     for t in('luz','liso'):
-        for k in fu.APP: w(f'{t}-{k}',app(t,k));w(f'{t}-{k}-sinm',app(t,k,False))
+        for k in [k for k in fu.APP if k!='prevent']: w(f'{t}-{k}',app(t,k));w(f'{t}-{k}-sinm',app(t,k,False))

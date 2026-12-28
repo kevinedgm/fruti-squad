@@ -28,6 +28,6 @@ MedicalManik es la empresa y el sello madre. Cada producto se nombra «<Producto
 
 ## Pendiente
 - Nombres: la pantalla Inicio dice «DentalManik», «ManikPrevent» y «AgendaManik en línea»; el patrón de este paquete es «<Producto> Manik». Falta decidir cuál manda.
-- Prevent e Impulsa se solapan: los dos dicen llevar campañas de prevención.
+- Prevent pasó a ser Impulsa (usuario, 2026-12-28): retirar `prevent*` de svg, png, `tema.json` y `gen.py` al reemplazar los finales.
 - Confirmar si existe un inicio de sesión único entre apps (la maqueta del selector lo menciona como supuesto).
 - La tipografía de la palabra MedicalManik original no está identificada; las láminas usan Outfit.
