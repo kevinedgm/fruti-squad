@@ -57,6 +57,24 @@
       "para": "uso interno, equipo MedicalManik",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
+    },
+    "DentalManik": {
+      "hex": "#234899",
+      "para": "consultorio dental",
+      "contraste_blanco": 8.54,
+      "contraste_noche": 1.95
+    },
+    "ManikPrevent": {
+      "hex": "#234899",
+      "para": "promociones y campañas de prevención para pacientes",
+      "contraste_blanco": 8.54,
+      "contraste_noche": 1.95
+    },
+    "Mis suscripciones": {
+      "hex": "#234899",
+      "para": "planes, pagos y facturas de la cuenta",
+      "contraste_blanco": 8.54,
+      "contraste_noche": 1.95
     }
   },
   "cuadro_luz": {

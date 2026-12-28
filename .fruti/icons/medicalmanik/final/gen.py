@@ -42,9 +42,12 @@ def simbolo(p, mono=False):
 
 ORDEN = [p for p in PROD if p != 'MedicalManik']
 # Cuadro de luz (aprobado 2026-12-28): un solo color de marca. PROD conserva los colores anteriores solo para construir las siluetas.
-TODOS = ORDEN + ['Administración']; ARCH = {p: p.lower().replace('ó', 'o') for p in TODOS}; R2 = '../sellos-i-r02/svg/'
-CAJA = {'expediente': (0,-12,100,100), 'agenda': (0,-15,100,100), 'compras': (0,0,100,100), 'farmacia': (0,-12,112,100), 'impulsa': (0,-9,109,100), 'grupos': (0,-12,112,100), 'administracion': (0,-12,108,100)}
-def silueta(k): return open(f'{R2}{k}-1tinta.svg').read().replace('currentColor', AZ)
+# Aprobados 2026-12-28 para la pantalla Inicio; la silueta es el objeto mismo. Fuente: ../inicio-demo-r01/sellos.py
+NUEVOS = {'DentalManik': ('dental', 'consultorio dental', (0,0,100,100)), 'ManikPrevent': ('prevent', 'promociones y campañas de prevención para pacientes', (0,0,100,93)), 'Mis suscripciones': ('suscripciones', 'planes, pagos y facturas de la cuenta', (0,0,100,80))}
+TODOS = ORDEN + ['Administración'] + list(NUEVOS); ARCH = {p: NUEVOS[p][0] if p in NUEVOS else p.lower().replace('ó', 'o') for p in TODOS}
+def fuente(k): return ('../inicio-demo-r01/svg/' if k in {v[0] for v in NUEVOS.values()} else '../sellos-i-r02/svg/') + k + '-1tinta.svg'
+CAJA = {'expediente': (0,-12,100,100), 'agenda': (0,-15,100,100), 'compras': (0,0,100,100), 'farmacia': (0,-12,112,100), 'impulsa': (0,-9,109,100), 'grupos': (0,-12,112,100), 'administracion': (0,-12,108,100), **{v[0]: v[2] for v in NUEVOS.values()}}
+def silueta(k): return open(fuente(k)).read().replace('currentColor', AZ)
 def cuadro_luz(k):
     s = silueta(k); titulo = re.search(r'<title>.*?</title>', s)[0]; c = s[s.index('</title>') + 8:-6]; e = .265; x0, y0, x1, y1 = CAJA[k]
     # base blanca opaca debajo de la receta: sobre blanco se ve igual y aguanta fondos oscuros
@@ -62,7 +65,7 @@ os.makedirs('svg', exist_ok=True)
 for suf, mono in (('', False), ('-1tinta', True)): open(f'svg/medicalmanik{suf}.svg', 'w').write(simbolo('MedicalManik', mono))
 for k in ARCH.values():
     open(f'svg/{k}.svg', 'w').write(cuadro_luz(k)); open(f'svg/{k}-silueta.svg', 'w').write(silueta(k))
-    open(f'svg/{k}-1tinta.svg', 'w').write(open(f'{R2}{k}-1tinta.svg').read())
+    open(f'svg/{k}-1tinta.svg', 'w').write(open(fuente(k)).read())
 open('svg/ecosistema.svg', 'w').write(ecosistema())
 open('svg/ecosistema-1tinta.svg', 'w').write(ecosistema(True))
 
@@ -73,12 +76,12 @@ def cr(a, b): la, lb = sorted([lum(a), lum(b)], reverse=True); return round((la 
 tema = {'ecosistema': 'Ecosistema Manik', 'empresa': 'MedicalManik', 'patron_nombre': '<Producto> Manik',
         'linea': PAPEL, 'acento_marca': {'hex': CI, 'uso': 'acento gráfico; no como fondo de texto ni de producto (2.29:1 con blanco)'},
         'tinta': TINTA, 'noche': NOCHE,
-        'productos': {p: {'hex': AZ, 'para': PROD[p][3] if p in PROD else 'uso interno, equipo MedicalManik', 'contraste_blanco': cr(AZ, '#FFFFFF'), 'contraste_noche': cr(AZ, NOCHE)} for p in ['MedicalManik'] + TODOS}}
+        'productos': {p: {'hex': AZ, 'para': PROD[p][3] if p in PROD else NUEVOS[p][1] if p in NUEVOS else 'uso interno, equipo MedicalManik', 'contraste_blanco': cr(AZ, '#FFFFFF'), 'contraste_noche': cr(AZ, NOCHE)} for p in ['MedicalManik'] + TODOS}}
 tema['cuadro_luz'] = {'css': 'radial-gradient(circle at 76% 20%, rgba(62,206,221,.25), transparent 34%), linear-gradient(rgba(35,67,156,.1), rgba(35,67,156,.1)), #fff', 'borde': '1px solid rgba(35,67,156,.1)', 'radio': '13px a 46px (28 % del lado)', 'silueta': AZ}
 json.dump(tema, open('tema.json', 'w'), ensure_ascii=False, indent=2)
 
 def img(f, z): return f'<img src="svg/{f}.svg" width="{z}" height="{z}">'
-grande = ''.join(f'<figure>{img(ARCH.get(p, 'medicalmanik'), 92)}<figcaption>{"<b>MedicalManik</b>" if p == "MedicalManik" else f"<b>{p}</b> Manik"}</figcaption></figure>' for p in ['MedicalManik'] + TODOS)
+grande = ''.join(f'<figure>{img(ARCH.get(p, 'medicalmanik'), 92)}<figcaption>{"<b>MedicalManik</b>" if p == "MedicalManik" else f"<b>{p}</b>" if p in NUEVOS else f"<b>{p}</b> Manik"}</figcaption></figure>' for p in ['MedicalManik'] + TODOS)
 tinta = ''.join(f'<span style="color:{TINTA}">{open(f"svg/{ARCH.get(p, "medicalmanik")}-1tinta.svg").read()}</span>' for p in ['MedicalManik'] + TODOS)
 osc = ''.join(img(ARCH.get(p, 'medicalmanik'), 56) for p in ['MedicalManik'] + TODOS)
 sil = ''.join(img(ARCH[p] + '-silueta', 28) for p in TODOS)
@@ -87,10 +90,10 @@ open('lamina.html', 'w').write(f"""<!doctype html><html><head><meta charset="utf
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Lexend:wght@400;500&display=swap');
 body{{margin:0;background:{PAPEL};color:{TINTA};font:14px/1.45 Lexend,sans-serif;padding:36px;width:1140px}}h1{{font:600 28px Outfit;color:{AZ};margin:0}}.i{{margin:2px 0 20px;color:#4A5674}}
 section{{background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:20px 22px;margin-bottom:14px}}h2{{font:600 16px Outfit;color:{AZ};margin:0 0 14px}}
-.row{{display:flex;gap:16px;align-items:end}}figure{{margin:0;display:grid;justify-items:center;gap:6px;font:13px Outfit;color:#4A5674;text-align:center}}figure b{{color:{TINTA};font-weight:600}}figure small{{display:block;font:11px Lexend;color:#8A93A8}}
+.row{{display:flex;flex-wrap:wrap;gap:20px 16px;align-items:end}}.row figure{{min-width:124px}}figure{{margin:0;display:grid;justify-items:center;gap:6px;font:13px Outfit;color:#4A5674;text-align:center}}figure b{{color:{TINTA};font-weight:600}}figure small{{display:block;font:11px Lexend;color:#8A93A8}}
 .dos{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.f{{display:flex;gap:14px}}.f span svg,.f img{{width:56px;height:56px;display:block}}.f.chica img{{width:28px;height:28px}}.f{{flex-wrap:wrap}}.dark{{background:{NOCHE}}}.dark h2{{color:#fff}}
 .eco{{display:flex;gap:22px;align-items:center}}.m svg{{width:64px;height:64px;display:block}}.ew{{font:30px Outfit;color:#4A5674}}.ew b{{color:{TINTA};font-weight:600}}
-</style></head><body><h1>Ecosistema Manik · paquete final</h1><p class="i">Sello madre MedicalManik, siete aplicaciones en cuadro de luz y el identificador del ecosistema. Un solo color de marca.</p>
+</style></head><body><h1>Ecosistema Manik · paquete final</h1><p class="i">Sello madre MedicalManik, diez aplicaciones en cuadro de luz y el identificador del ecosistema. Un solo color de marca.</p>
 <section><h2>Sello madre y productos</h2><div class="row">{grande}</div></section>
 <div class="dos"><section><h2>A una tinta</h2><div class="f">{tinta}</div></section><section class="dark"><h2>Sobre fondo oscuro</h2><div class="f">{osc}</div></section></div>
 <section><h2>Silueta sola, para menos de 32 px</h2><div class="f chica">{sil}</div></section>

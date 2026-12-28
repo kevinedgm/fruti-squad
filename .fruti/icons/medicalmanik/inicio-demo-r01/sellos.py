@@ -1,4 +1,4 @@
-# Tres sellos nuevos para la pantalla de inicio: dental, prevent, suscripciones. Propuesta 2026-12-28.
+# Tres sellos nuevos para la pantalla de inicio: dental, prevent, suscripciones. Aprobados 2026-12-28; ../final/gen.py arma el cuadro, la silueta y los PNG.
 # Misma regla que ../final: silueta del objeto en un solo azul, un corte adentro, cuadro de luz. Uso: python3 sellos.py → svg/
 import os
 D=os.path.dirname(os.path.abspath(__file__)); AZ='#234899'
@@ -17,7 +17,7 @@ if __name__=='__main__':
         if v:
             t,d,l,caja=v
             c=f'<defs><mask id="m-{k}" maskUnits="userSpaceOnUse" x="-8" y="-18" width="126" height="126"><rect x="-8" y="-18" width="126" height="126" fill="#fff"/><path d="{l}" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path mask="url(#m-{k})" d="{d}" fill="{AZ}"/>'
-            for suf,x in(('-silueta',c),('-1tinta',c.replace(f'fill="{AZ}"','fill="currentColor"'))): open(f'{D}/svg/{k}{suf}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -18 126 126" role="img" aria-label="{t}"><title>{t}</title>{x}</svg>')
+            c=c.replace(f'fill="{AZ}"','fill="currentColor"'); open(f'{D}/svg/{k}-1tinta.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -18 126 126" role="img" aria-label="{t}"><title>{t}</title>{c}</svg>')
         else:  # sello madre sin cambio, puesto en el mismo cuadro
             t='MedicalManik';s=open(D+'/../final/svg/medicalmanik.svg').read();c=s[s.index('</title>')+8:-6];caja=(0,0,100,100)
-        open(f'{D}/svg/{k}.svg','w').write(cuadro(k,t,c,caja))
+            open(f'{D}/svg/{k}.svg','w').write(cuadro(k,t,c,caja))
