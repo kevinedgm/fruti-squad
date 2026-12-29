@@ -1,7 +1,7 @@
-# Íconos de tipos de evento · Nisa Nabani · r02 (propuesta 2026-12-29)
+# Íconos de tipos de evento · Nisa Nabani · r02 (aprobada 2026-12-29)
 
 Pedido: «cada evento está asociado a un color». Mismos dibujos que `../eventos-r01`. `python3 gen.py` → `svg/` y `eventos.html`.
-**Los colores son propuesta:** el usuario no ha dicho si ya existe una asignación. Se cambian en la tabla `COL` de `gen.py`.
+Colores aprobados por el usuario el 2026-12-29. Viven en la tabla `COL` de `gen.py`.
 
 | Tipo | Color |
 |---|---|
