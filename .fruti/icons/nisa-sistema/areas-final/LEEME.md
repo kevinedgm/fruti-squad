@@ -24,6 +24,7 @@
 
 4. Bebidas de agave es el único con dibujo oscuro: el blanco sobre lima da 1.7:1. El manual también lo dibuja en verde.
 5. La cruz de Farmacia nunca va en rojo (emblema protegido).
+6. Tipografía: Poppins (usuario, 2026-12-29; es la del manual). Nombre del área en 600, textos en 400.
 
 ## Pendiente
 - Definir qué va en Bebidas alcohólicas y qué en Bebidas de agave (el mezcal cabe en las dos).
