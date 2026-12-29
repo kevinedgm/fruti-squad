@@ -6,7 +6,8 @@
     "oscuro": "#075F7F",
     "claro": "#A9E3F5",
     "color_manual": "#00B4D8",
-    "contraste_blanco": 3.85
+    "dibujo": "#FFFFFF",
+    "contraste_dibujo": 3.85
   },
   "bebidas": {
     "nombre": "Bebidas alcohólicas",
@@ -15,7 +16,8 @@
     "oscuro": "#264682",
     "claro": "#BDD0F2",
     "color_manual": "#3D67AE",
-    "contraste_blanco": 5.6
+    "dibujo": "#FFFFFF",
+    "contraste_dibujo": 5.6
   },
   "alimentos": {
     "nombre": "Alimentos",
@@ -24,7 +26,8 @@
     "oscuro": "#963C00",
     "claro": "#FFD3A6",
     "color_manual": "#F48C06",
-    "contraste_blanco": 4.21
+    "dibujo": "#FFFFFF",
+    "contraste_dibujo": 4.21
   },
   "suelos": {
     "nombre": "Suelos",
@@ -33,6 +36,47 @@
     "oscuro": "#38221F",
     "claro": "#DDB88F",
     "color_manual": "#553739",
-    "contraste_blanco": 10.54
+    "dibujo": "#FFFFFF",
+    "contraste_dibujo": 10.54
+  },
+  "ambiental": {
+    "nombre": "Ambiental",
+    "division_manual": "Ambiental",
+    "color": "#2B8A00",
+    "oscuro": "#1C5E00",
+    "claro": "#C4EBA9",
+    "color_manual": "#38B000",
+    "dibujo": "#FFFFFF",
+    "contraste_dibujo": 4.43
+  },
+  "agave": {
+    "nombre": "Bebidas de agave",
+    "division_manual": "Bebidas de agave",
+    "color": "#C2D225",
+    "oscuro": "#3E7A33",
+    "claro": "#F7FBD9",
+    "color_manual": "#C2D225",
+    "dibujo": "#0F4227",
+    "contraste_dibujo": 6.86
+  },
+  "farmacia": {
+    "nombre": "Farmacia",
+    "division_manual": "Farmacia",
+    "color": "#3D0066",
+    "oscuro": "#26003F",
+    "claro": "#DDBDF5",
+    "color_manual": "#3D0066",
+    "dibujo": "#FFFFFF",
+    "contraste_dibujo": 15.1
+  },
+  "consultoria": {
+    "nombre": "Consultoría",
+    "division_manual": "Consultoría",
+    "color": "#052A76",
+    "oscuro": "#031B4D",
+    "claro": "#B4C9F7",
+    "color_manual": "#052A76",
+    "dibujo": "#FFFFFF",
+    "contraste_dibujo": 13.13
   }
 }
