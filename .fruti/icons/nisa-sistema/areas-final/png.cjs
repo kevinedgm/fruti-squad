@@ -1,0 +1,4 @@
+// node png.cjs → png/<area>-{16,24,32,64,128,512}.png (24 y menos usan -chico) y lamina.png
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const D=__dirname,b=await chromium.launch(),p=await b.newPage();fs.mkdirSync(D+'/png',{recursive:true});
+for(const k of['aguas','bebidas','alimentos','suelos'])for(const z of[16,24,32,64,128,512]){await p.setViewportSize({width:z,height:z});await p.setContent(`<style>body{margin:0}img{display:block}</style><img width=${z} height=${z} src="data:image/svg+xml;base64,${fs.readFileSync(`${D}/svg/${k}${z<=24?'-chico':''}.svg`).toString('base64')}">`);await p.screenshot({path:`${D}/png/${k}-${z}.png`,omitBackground:true})}
+await p.setViewportSize({width:1100,height:900});await p.goto('file://'+D+'/areas.html');await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:D+'/lamina.png',fullPage:true});await b.close()})()

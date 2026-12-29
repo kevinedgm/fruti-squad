@@ -1,0 +1,38 @@
+{
+  "aguas": {
+    "nombre": "Aguas",
+    "division_manual": "Aguas",
+    "color": "#0C8CB7",
+    "oscuro": "#075F7F",
+    "claro": "#A9E3F5",
+    "color_manual": "#00B4D8",
+    "contraste_blanco": 3.85
+  },
+  "bebidas": {
+    "nombre": "Bebidas alcohólicas",
+    "division_manual": "Bebidas",
+    "color": "#3D67AE",
+    "oscuro": "#264682",
+    "claro": "#BDD0F2",
+    "color_manual": "#3D67AE",
+    "contraste_blanco": 5.6
+  },
+  "alimentos": {
+    "nombre": "Alimentos",
+    "division_manual": "Alimentos",
+    "color": "#CE5708",
+    "oscuro": "#963C00",
+    "claro": "#FFD3A6",
+    "color_manual": "#F48C06",
+    "contraste_blanco": 4.21
+  },
+  "suelos": {
+    "nombre": "Suelos",
+    "division_manual": "Agrícolas",
+    "color": "#553739",
+    "oscuro": "#38221F",
+    "claro": "#DDB88F",
+    "color_manual": "#553739",
+    "contraste_blanco": 10.54
+  }
+}
