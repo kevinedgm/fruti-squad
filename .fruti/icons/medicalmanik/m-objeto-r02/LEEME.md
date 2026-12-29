@@ -1,7 +1,7 @@
 # Los ocho sellos en azul sólido · r02 (Picto, 2026-12-29)
 
 - **Aprobado por el usuario:** concepto «el cuadro se vuelve el objeto» y azul sólido #234899.
-- **Falta su visto bueno:** Grupos (equipo de tres personas) y Dental (contorno de muela). `../final` y `../barra-final` siguen vigentes hasta entonces.
+- **Aprobados los ocho** el 2026-12-29: la versión vigente está en `../final`. Esta carpeta es historial.
 - `svg/<app>.svg`; `-chico` (16 px, sin M); `-1tinta` (`currentColor`); `-blanco` (fondo oscuro, M calada).
 - El degradado queda solo para el logotipo de MedicalManik.
 - Probados y descartados, en `descartes/`: clínica (parece un banco), gafete (parece un insecto), cepillo (no se entiende), espejo dental (parece una lupa).

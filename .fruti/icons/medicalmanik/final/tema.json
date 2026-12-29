@@ -69,7 +69,8 @@
     "fondo": "#234899",
     "objeto": "#F8FAFD",
     "contraste_objeto": 8.17,
-    "m_tenue": "#FFFFFF al 14 %, desde 32 px",
+    "m": "la del logotipo, completa; desde 24 px",
+    "separacion_piezas": 4.5,
     "radio": "21 % del lado",
     "madre_degradado": [
       [
