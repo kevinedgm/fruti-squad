@@ -15,5 +15,5 @@
 | 3 · Un solo trazo | sí | se lee como pulso | sí; agenda y frasco parecen aparatos | no, la simplifica |
 
 Descartada durante la ronda: M completa al frente con el objeto detrás (el objeto se perdía a 24 px).
-En la 1, a 16 px el carrito se empasta: hará falta una versión chica. El cian del logotipo sobre blanco da 2.01:1; el manubrio, las ruedas, las argollas y la tapa van en azul #234899, y la 3 usa un degradado que termina en #2F7DB8.
+En la 1, a 16 px el carrito se empasta: hará falta una versión chica. El cian del logotipo sobre blanco da 2.05:1; el manubrio, las ruedas, las argollas y la tapa van en azul #234899, y la 3 usa un degradado que termina en #2F7DB8.
 Sin prueba con personas.
