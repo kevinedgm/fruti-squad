@@ -1,0 +1,4 @@
+// node gen.cjs → avatar.html, svg/ y png/ (24 y 32 en encuadre chico; 40, 64, 128 y 256 normal)
+const fs=require('fs'),D=__dirname,a=require('./avatar.js'),{chromium}=require('playwright');for(const d of['svg','png'])fs.mkdirSync(`${D}/${d}`,{recursive:true});
+(async()=>{const b=await chromium.launch(),p=await b.newPage();for(const k in a.FIGURAS)for(const l of[0,1]){const n=k+(l?'-lentes':'');for(const c of[0,1]){const s=a({figura:k,lentes:l,chico:c,id:n+c});fs.writeFileSync(`${D}/svg/${n}${c?'-chico':''}.svg`,s);for(const z of c?[24,32]:[40,64,128,256]){await p.setViewportSize({width:z,height:z});await p.setContent(`<style>*{margin:0}svg{display:block;width:${z}px;height:${z}px}</style>${s}`);await p.screenshot({path:`${D}/png/${n}-${z}.png`,omitBackground:true})}}}await b.close()})();
+fs.writeFileSync(D+'/avatar.html',fs.readFileSync(D+'/plantilla.html','utf8').replace('/*AVATAR*/',()=>fs.readFileSync(D+'/avatar.js','utf8')));
