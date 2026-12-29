@@ -1,7 +1,7 @@
 # Avatar de usuario · Nisa Nabani · FINAL (elegido 2026-12-29)
 
 «1 · Persona de laboratorio». Reemplaza a `../nabi-avatar-final/` (cara de línea, se conserva como historial). Exploración: `../avatar-usuario-r01/`.
-`node gen.cjs` → `svg/`, `png/`, `avatar.html`. En código: `avatar({figura, lentes, chico})`.
+`node gen.cjs` → `svg/` (32), `png/` (96: 24, 32, 40, 64, 128 y 256 px) y `avatar.html`. En código, `avatar.cjs`: `avatar({figura, lentes, chico})`; en una página, pegado en un `<script>`, queda como `window.avatar`.
 
 Reglas
 1. Ocho figuras (corto, largo, chongo, coleta, rizado, barba, canas, cofia), cada una con o sin lentes: 16 combinaciones. Se guardan dos datos por usuario: `figura` y `lentes`.
