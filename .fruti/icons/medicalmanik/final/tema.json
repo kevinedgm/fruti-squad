@@ -30,7 +30,7 @@
     },
     "Compras": {
       "hex": "#234899",
-      "para": "médicos: paquetes, suscripciones y facturas a pacientes",
+      "para": "médicos: suscripciones, compra de paquetes y facturación",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },

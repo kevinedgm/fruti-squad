@@ -23,6 +23,8 @@ MedicalManik es la aplicación principal y el sello madre. Las demás la complem
 8. Administración es interna: no aparece en el selector.
 9. Para incrustar SVG en línea, cada archivo se usa una sola vez por página (comparten ids); si no, `<img>`.
 
+10. Compras lleva carrito desde el 2026-12-29 (elegido por el usuario; antes, bolsa). Reúne suscripciones, compra de paquetes y facturación.
+
 ## Pendiente
 - Dental es provisional: falta saber si reemplaza a Expediente.
 - Suscripciones y Administración se dibujaron para completar la familia; el usuario no las había visto antes. Definir si Suscripciones se integra a Compras.
