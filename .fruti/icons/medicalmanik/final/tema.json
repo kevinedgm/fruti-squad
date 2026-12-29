@@ -28,7 +28,7 @@
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },
-    "Compras": {
+    "Suscripciones y facturación": {
       "hex": "#234899",
       "para": "médicos: suscripciones, compra de paquetes y facturación",
       "contraste_blanco": 8.54,
@@ -55,12 +55,6 @@
     "Dental": {
       "hex": "#234899",
       "para": "consultorio dental",
-      "contraste_blanco": 8.54,
-      "contraste_noche": 1.95
-    },
-    "Mis suscripciones": {
-      "hex": "#234899",
-      "para": "planes y pagos de la cuenta",
       "contraste_blanco": 8.54,
       "contraste_noche": 1.95
     },

@@ -7,8 +7,8 @@ AZ,BL,CI,TINTA,NOCHE='#234899','#F8FAFD','#00BDD0','#14213D','#0F1C3F'
 LUZ=[(.25,'#1D4B9D'),(.4,'#2467AE'),(.51,'#2F7DB8'),(.66,'#3C9EC4'),(.8,'#4AC0D3'),(1,'#4DC5D5')]
 CU='M21 0 H79 A21 21 0 0 1 100 21 V79 A21 21 0 0 1 79 100 H21 A21 21 0 0 1 0 79 V21 A21 21 0 0 1 21 0 Z'
 F=json.load(open('dibujos.json'))
-APPS={'expediente':('Expediente','médicos: historial de pacientes y consultas'),'agenda':('Agenda','asistentes: citas y recordatorios de sus médicos'),'compras':('Compras','médicos: suscripciones, compra de paquetes y facturación'),'farmacia':('Farmacia','médicos con farmacia: surtir recetas'),'impulsa':('Impulsa','médicos: campañas para atraer y recuperar pacientes'),'grupos':('Grupos','administradores de grupos: médicos, consultorios y configuración'),'dental':('Dental','consultorio dental'),'suscripciones':('Mis suscripciones','planes y pagos de la cuenta'),'administracion':('Administración','uso interno, equipo MedicalManik')}
-nombre=lambda k:APPS[k][0]+('' if k=='suscripciones' else 'Manik')
+APPS={'expediente':('Expediente','médicos: historial de pacientes y consultas'),'agenda':('Agenda','asistentes: citas y recordatorios de sus médicos'),'compras':('Suscripciones y facturación','médicos: suscripciones, compra de paquetes y facturación'),'farmacia':('Farmacia','médicos con farmacia: surtir recetas'),'impulsa':('Impulsa','médicos: campañas para atraer y recuperar pacientes'),'grupos':('Grupos','administradores de grupos: médicos, consultorios y configuración'),'dental':('Dental','consultorio dental'),'administracion':('Administración','uso interno, equipo MedicalManik')}
+nombre=lambda k:APPS[k][0]+('' if k=='compras' else 'Manik')
 CAJA='maskUnits="userSpaceOnUse" x="-30" y="-30" width="160" height="160"';neg=lambda s:s.replace('#fff','#000')
 def svg(k,modo=''):
     i=f'{k}{modo}';n=nombre(k);cab=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="{n}"><title>{n}</title><defs><clipPath id="c-{i}"><path d="{CU}"/></clipPath>'
@@ -38,7 +38,7 @@ json.dump({'ecosistema':'Ecosistema Manik','empresa':'MedicalManik','patron_nomb
  'productos':{n:{'hex':AZ,'para':q,'contraste_blanco':cr(AZ,'#FFFFFF'),'contraste_noche':cr(AZ,NOCHE)} for n,q in [('MedicalManik','sello madre')]+list(APPS.values())},
  'sello':{'fondo':AZ,'objeto':BL,'contraste_objeto':cr(AZ,BL),'m_tenue':'#FFFFFF al 14 %, desde 32 px','radio':'21 % del lado','madre_degradado':LUZ,'barra':'#FFFFFF'}},open('tema.json','w'),ensure_ascii=False,indent=2)
 im=lambda f,z:f'<img src="svg/{f}.svg" width="{z}" height="{z}" alt="">';T=list(APPS)
-nm=lambda k:APPS[k][0]+('' if k=='suscripciones' else '<b>Manik</b>')
+nm=lambda k:APPS[k][0]+('' if k=='compras' else '<b>Manik</b>')
 open('lamina.html','w').write(f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Sellos finales</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet"><style>
 body{{margin:0;background:#F4F6FB;color:{TINTA};font:16px/1.4 Outfit,sans-serif;padding:36px;width:1140px;box-sizing:border-box}}h1{{font-weight:600;font-size:30px;margin:0 0 20px}}h2{{font-weight:600;font-size:17px;margin:0 0 16px}}section{{background:#fff;border:1px solid #DDE2EC;border-radius:16px;padding:22px;margin-bottom:14px}}.g{{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 10px}}figure{{margin:0;display:grid;justify-items:center;gap:10px;color:{AZ};font-size:18px}}b{{font-weight:600}}.f{{display:flex;gap:16px;align-items:center;flex-wrap:wrap}}.f svg{{width:52px;height:52px}}img{{display:block}}.d{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 </style></head><body><h1>Sellos finales</h1><section>{im('medicalmanik-logotipo',1).replace('width="1" height="1"','width="386" height="66"')}</section><section><div class="g">{''.join(f'<figure>{im(k,104)}<span>{nm(k)}</span></figure>' for k in T)}</div></section>
