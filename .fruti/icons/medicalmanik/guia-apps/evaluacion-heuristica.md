@@ -18,7 +18,7 @@ Severidad: 4 catástrofe, 3 grave, 2 menor, 1 cosmético, 0 sin problema.
 | 10 | Ayuda | 2 | El botón deshabilitado no dice por qué, aunque la regla lo pide. El interruptor omite «Activado», que pide `Interruptor`. | Mostrar ambos textos en la guía. |
 
 Medido: ningún texto por debajo de 4.5:1 (mínimo 4.57); foco visible de 2 px en los 12 controles probados; borde de campo 3.05:1 sobre `canvas`, apenas sobre el mínimo de 3:1.
-Además: los contadores del menú y de la campana van a 11 y 12 px, bajo el piso de 13; los botones de icono de la barra en celular miden 38 px de ancho, no 44.
+Además: los contadores del menú y de la campana van a 11 y 12 px, bajo el piso de 13; los botones de icono de la barra miden 38 px de ancho, no 44, en pantallas de menos de 375 px (a 390 sí miden 44).
 
 ## Arreglado en la guía (2026-12-30)
 - 6: alergia en franja propia, con «Sin alergias conocidas» y «Alergias sin registrar».
