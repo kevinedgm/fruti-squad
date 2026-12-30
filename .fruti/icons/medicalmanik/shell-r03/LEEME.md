@@ -20,3 +20,9 @@ Sin probar: lector de pantalla, teléfono real, personas.
 
 ## Al aprobar
 Pasar a `../design-system/` (AppShell, BarraLateral, AppPequena, EncabezadoApp). `base.css` es copia de esos estilos.
+
+## Overlays y loaders (aprobados e integrados 2026-12-30)
+- `flotar.js` y `marco.css` ponen las piezas de `../overlays-r01/` dentro del marco. HTML compartido: `../overlays-r01/piezas.py`; textos por app y por fila: `../overlays-r01/casos.py`.
+- El botón principal abre el diálogo, los tres puntos de cada fila abren el menú, la búsqueda abre el buscador (Ctrl K), cambiar de sección muestra la línea y cambiar de app muestra su apertura.
+- **En la app real los diálogos usan `showModal()`.** Aquí se abren dentro del marco para verlos en los tres anchos.
+- Los tiempos de carga de la demostración son simulados.

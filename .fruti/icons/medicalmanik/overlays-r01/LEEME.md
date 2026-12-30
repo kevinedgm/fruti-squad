@@ -1,4 +1,4 @@
-# Overlays y loaders de las apps · r01 (2026-12-30, por aprobar)
+# Overlays y loaders de las apps · r01 (2026-12-30, aprobado 2026-12-30, integrado en guía y shell r03)
 
 Pedido: «antes diseña overlays y loaders modernos». `python3 gen.py` → `overlays.html` (interactivo). Componentes en `flotantes.css` y `flotantes.js`; usa la letra, el ámbar y los ajustes de `../shell-r03/`.
 
