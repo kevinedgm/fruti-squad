@@ -1,86 +1,69 @@
 # CitaCalendario: cómo aparece una cita en los espacios del calendario (Expediente y Agenda).
 # Lo importa build.py; escribe project/components/CitaCalendario/.
-import json, os
+import json, os, re
 
-LU = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lucide-cita.json')))
-def li(n, cls='li'):
-    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{LU[n]}</svg>'
+AQUI = os.path.dirname(os.path.abspath(__file__)); FIN = os.path.join(AQUI, '../citas-final')
+EST = json.load(open(f'{FIN}/estados.json'))  # nombre, descripcion, color, suave
+PATH = {k: re.search(r'd="([^"]+)"', open(f'{FIN}/svg/{k}.svg').read())[1] for k in EST}
+def ic(k, z=20):
+    return f'<svg width="{z}" height="{z}" viewBox="0 0 24 24" fill="{EST[k]["color"]}" fill-rule="evenodd" aria-hidden="true"><path d="{PATH[k]}"/></svg>'
 
-# estado: (clase, texto, sistema, icono, cuándo cambia)
-EST = {
-    'term': ('Terminada', 'exito', 'circle-check', 'El médico cerró la consulta.'),
-    'conf': ('Confirmó', 'exito', 'calendar-check', 'El paciente respondió que sí al recordatorio, o la asistente lo marcó.'),
-    'sala': ('En sala', 'info', 'armchair', 'La asistente registró su llegada.'),
-    'sinr': ('Sin respuesta', 'info', 'clock', 'Se envió el recordatorio y aún no contesta.'),
-    'noco': ('No confirmó', 'aviso', 'calendar-x', 'Pasó el plazo para confirmar sin respuesta.'),
-    'canc': ('Cancelada', 'error', 'circle-x', 'La canceló el paciente o la clínica. El espacio queda libre.'),
-}
-ALERTA = ('Signos fuera de rango', 'error', 'triangle-alert', 'Se capturaron signos fuera del rango. Se suma al estado; no lo reemplaza.')
 ROW = 24  # 15 min
 
-def cita(k, ini, fin, pac, motivo, top, mins, alerta=False):
-    txt, sis, icon, _ = EST[k]
-    h = mins // 15 * ROW
+def cita(e, ini, fin, pac, motivo, top, mins):
+    """e: indicadores; el primero es el estado actual y la alerta va al final."""
+    k = e[0]; v = EST[k]; h = mins // 15 * ROW
     size = 's' if mins <= 15 else ('m' if mins <= 30 else 'l')
-    label = f'{ini} a {fin}, {pac}, {motivo}. Estado: {txt}.' + (' Alerta: signos fuera de rango.' if alerta else '')
-    al = f'<span class="al" title="Signos fuera de rango">{li("triangle-alert")}</span>' if alerta else ''
-    if size == 's':
-        inner = f'{li(icon)}<span class="h num">{ini}</span><span class="p">{pac}</span>'
-    elif size == 'm':
-        inner = f'<span class="p"><span class="h num">{ini}</span> {pac}</span><span class="e">{li(icon)}{txt}</span>'
-    else:
-        inner = f'<span class="h num">{ini} – {fin}</span><span class="p">{pac}</span><span class="mo">{motivo}</span><span class="e">{li(icon)}{txt}</span>'
-    return (f'<button type="button" class="ci {size} k-{k}{" con-al" if alerta else ""}" style="top:{top * ROW // 15 + 1}px;height:{h - 3}px" '
-            f'aria-label="{label}">{inner}{al}</button>')
+    label = f'{ini} a {fin}, {pac}, {motivo}. ' + ', '.join(EST[x]['nombre'] for x in e) + '.'
+    hora = f'{ini} – {fin}' if size == 'l' else ini
+    hh = f'<span class="h num">{hora}</span>'
+    tx = f'{hh}<span class="p">{pac}</span>' if size == 'l' else f'<span class="p">{hh}{pac}</span>'
+    if size == 'l': tx += f'<span class="mo">{motivo}</span>'
+    if size != 's': tx += f'<span class="e">{v["nombre"]}</span>'
+    barra = EST['sin-cita' if 'sin-cita' in e else k]['color']
+    return (f'<button type="button" class="ci {size} k-{k}" style="top:{top * ROW // 15 + 1}px;height:{h - 3}px;--k:{barra};--kt:{v["color"]};--kf:{v["suave"]}" '
+            f'aria-label="{label}"><span class="tx">{tx}</span><span class="in">{"".join(ic(x, 18 if size == "s" else 20) for x in e)}</span></button>')
 
 DIA = [
-    ('term', '8:00', '8:30', 'Ana Lucía Pérez', 'Control de presión', 0, 30, False),
-    ('canc', '8:30', '8:45', 'Jorge Méndez', 'Receta', 30, 15, False),
-    ('sala', '8:45', '9:15', 'Rosa Martínez', 'Revisión de glucosa', 45, 30, True),
-    ('conf', '9:15', '9:30', 'Luis Hernández', 'Certificado médico', 75, 15, False),
-    ('conf', '9:30', '10:30', 'Mariana Ruiz Ortega', 'Primera vez · dolor de cabeza', 90, 60, False),
-    ('sinr', '10:30', '11:00', 'Pedro Sánchez', 'Seguimiento', 150, 30, False),
-    ('noco', '11:00', '11:30', 'Elena Torres', 'Resultados de laboratorio', 180, 30, False),
+    (['atendida', 'confirmo'], '8:00', '8:30', 'Ana Lucía Pérez', 'Control de presión', 0, 30),
+    (['cancelada'], '8:30', '8:45', 'Jorge Méndez', 'Receta', 30, 15),
+    (['en-sala', 'confirmo', 'alerta'], '8:45', '9:15', 'Rosa Martínez', 'Revisión de glucosa', 45, 30),
+    (['en-sala', 'sin-cita', 'alerta'], '9:15', '9:30', 'Inés Vera', 'Certificado médico', 75, 15),
+    (['confirmo'], '9:30', '10:30', 'Mariana Ruiz Ortega', 'Primera vez · dolor de cabeza', 90, 60),
+    (['programada'], '10:30', '11:00', 'Pedro Sánchez', 'Seguimiento', 150, 30),
+    (['no-confirmo'], '11:00', '11:30', 'Elena Torres', 'Resultados de laboratorio', 180, 30),
 ]
 HORAS = ['8:00', '9:00', '10:00', '11:00']
 ALTO = 210 // 15 * ROW
 
 CSS = '''body{padding:20px}.wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
-.dh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}.dh b{font:600 18px/24px var(--font-display,"Urbanist",sans-serif)}.dh span{font-size:14px;color:var(--muted,#4A5674)}
-.dia{display:grid;grid-template-columns:48px 1fr}.gut{position:relative}.gut span{position:absolute;right:8px;transform:translateY(-8px);font:500 12px/16px var(--font-sans,sans-serif);color:var(--muted,#4A5674);font-variant-numeric:tabular-nums}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}.dh b{font:600 18px/24px var(--font-display,Outfit,sans-serif)}.dh span{font-size:14px;color:var(--muted,#4A5674)}
+.dia{display:grid;grid-template-columns:48px 1fr}.gut{position:relative}.gut span{position:absolute;right:8px;transform:translateY(-8px);font:500 12px/16px var(--font-sans,Lexend,sans-serif);color:var(--muted,#4A5674);font-variant-numeric:tabular-nums}
 .col{position:relative;background:var(--surface,#fff);border:1px solid var(--line,#E1E6F0);border-radius:14px;background-image:repeating-linear-gradient(to bottom,transparent 0 23px,rgba(20,33,61,.06) 23px 24px)}
-.ci{position:absolute;left:6px;right:6px;border-radius:10px;background:var(--surface,#fff);border:1px solid var(--line,#E1E6F0);border-left:4px solid var(--k);padding:3px 8px 3px 9px;display:grid;align-content:start;text-align:left;font:inherit;color:var(--ink,#14213D);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-card,0 1px 2px rgba(20,33,61,.05))}
+.ci{position:absolute;left:6px;right:6px;border-radius:10px;background:var(--surface,#fff);border:1px solid var(--line,#E1E6F0);border-left:4px solid var(--k);padding:0 8px 0 9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;text-align:left;font:inherit;color:var(--ink,#14213D);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-card,0 1px 2px rgba(20,33,61,.05))}
 .ci:hover{box-shadow:var(--shadow-hover,0 8px 20px rgba(20,33,61,.08));z-index:2}.ci:focus-visible{outline:2px solid var(--focus,#234899);outline-offset:2px;z-index:2}
-.ci .li{width:14px;height:14px;flex:none}.ci .h{font:600 12px/18px var(--font-sans,sans-serif);color:var(--muted,#4A5674)}
-.ci .p{font:600 14px/20px var(--font-sans,sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ci .mo{font:400 13px/18px var(--font-sans,sans-serif);color:var(--muted,#4A5674);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ci .e{display:flex;align-items:center;gap:4px;font:600 12px/18px var(--font-sans,sans-serif);color:var(--kt)}
-.ci.s{border-radius:6px;grid-auto-flow:column;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:6px;padding-block:0}.ci.s .li{color:var(--kt)}
-.ci.con-al{padding-right:30px}.ci .al{position:absolute;top:2px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--error-soft,#F9ECED);color:var(--error,#C33F4E);display:grid;place-items:center}.ci .al .li{width:13px;height:13px}
-.k-term{--k:var(--exito,#15814B);--kt:var(--on-exito-soft,#157C4A);box-shadow:none}.k-term .p{color:var(--muted,#4A5674);font-weight:500}
-.k-conf{--k:var(--exito,#15814B);--kt:var(--on-exito-soft,#157C4A)}
-.k-sala{--k:var(--info,#3F7695);--kt:var(--on-info-soft,#3D7291);background:var(--info-soft,#ECF1F4)}
-.k-sinr{--k:var(--info,#3F7695);--kt:var(--on-info-soft,#3D7291)}
-.k-noco{--k:var(--aviso,#A75F00);--kt:var(--on-aviso-soft,#A05C03)}
-.k-canc{--k:var(--error,#C33F4E);--kt:var(--on-error-soft,#BA3D4D);right:50%;background:var(--error-soft,#F9ECED);border-style:dashed;border-left-style:solid;box-shadow:none}.k-canc .p{text-decoration:line-through;color:var(--muted,#4A5674);font-weight:500}
-.lg{display:grid;gap:14px}.lg table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}.lg th,.lg td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#E1E6F0);vertical-align:top}.lg th{font-weight:600;color:var(--muted,#4A5674);background:var(--surface-soft,#EEF1F7)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}.chip .li{width:16px;height:16px}.sis{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted,#4A5674);white-space:nowrap}
-.tm{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.tm .ci{position:relative;left:auto;right:auto;width:180px}.tm figure{margin:0;display:grid;gap:4px}.tm figcaption{font-size:12px;color:var(--muted,#4A5674)}
-@media (max-width:760px){.wrap{grid-template-columns:1fr}}'''
+.tx{display:grid;min-width:0}.in{display:flex;gap:7px}.in svg,.chip svg{display:block;flex:none}
+.ci .h{font-size:13px;font-weight:400;color:var(--muted,#4A5674);margin-right:7px}
+.ci .p,.ci .mo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ci .p{font-size:14px;line-height:20px;font-weight:600}.ci .mo{font-size:13px;line-height:18px;color:var(--muted,#4A5674)}
+.ci .e{font-size:13px;line-height:18px;font-weight:500;color:var(--kt)}
+.ci.s{border-radius:6px}.ci.l{align-items:start;padding-block:8px}
+.k-atendida{box-shadow:none}.k-atendida .p,.k-cancelada .p{color:var(--muted,#4A5674);font-weight:500}
+.k-en-sala{background:var(--kf)}
+.k-cancelada{right:42%;border-style:dashed;border-left-style:solid;box-shadow:none}.k-cancelada .p{text-decoration:line-through}
+.lg{display:grid;gap:18px;min-width:0}.lg table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}.lg th,.lg td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#E1E6F0);vertical-align:top}.lg th{font-weight:600;color:var(--muted,#4A5674);background:var(--surface-soft,#EEF1F7)}
+.chip{display:inline-flex;align-items:center;gap:10px;font-weight:500;white-space:nowrap}.sis{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted,#4A5674);white-space:nowrap}
+.tm{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.tm .ci{position:relative;top:auto!important;left:auto;right:auto;width:250px}.tm figure{margin:0;display:grid;gap:4px}.tm figcaption{font-size:13px;line-height:18px;color:var(--muted,#4A5674);max-width:250px}
+@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.lg .sis,.lg .co{display:none}}'''
 
 def build(P, page_head):
     gut = ''.join(f'<span style="top:{i * 4 * ROW}px">{hh}</span>' for i, hh in enumerate(HORAS))
     col = ''.join(cita(*c) for c in DIA)
-    rows = ''.join(f'<tr><td><span class="chip" style="color:var(--{"on-" + s + "-soft"})">{li(i)}{t}</span></td><td class="sis">{s}</td><td class="sis">{i}</td><td>{w}</td></tr>' for t, s, i, w in EST.values())
-    t, s, i, w = ALERTA
-    rows += f'<tr><td><span class="chip" style="color:var(--error)">{li(i)}{t}</span><br><small style="color:var(--muted)">alerta clínica</small></td><td class="sis">{s}</td><td class="sis">{i}</td><td>{w}</td></tr>'
-    tam = (f'<figure>{cita("conf", "9:15", "9:30", "Luis Hernández", "Certificado médico", 0, 15).replace("style=", "data-s=")}<figcaption>15 min: icono, hora y paciente</figcaption></figure>'
-           f'<figure style="height:auto">{cita("conf", "9:15", "9:45", "Luis Hernández", "Certificado médico", 0, 30).replace("style=", "data-s=")}<figcaption>30 min: + estado en texto</figcaption></figure>'
-           f'<figure>{cita("conf", "9:15", "10:15", "Luis Hernández", "Certificado médico", 0, 60).replace("style=", "data-s=")}<figcaption>60 min: + horario y motivo</figcaption></figure>')
-    tam = tam.replace('class="ci s ', 'style="height:21px" class="ci s ').replace('class="ci m ', 'style="height:45px" class="ci m ').replace('class="ci l ', 'style="height:93px" class="ci l ')
+    rows = ''.join(f'<tr><td><span class="chip">{ic(k, 22)}{v["nombre"]}</span></td><td>{v["descripcion"]}</td><td class="sis">{k}</td><td class="sis">{v["color"]}</td></tr>' for k, v in EST.items())
+    tam = ''.join(f'<figure>{cita(e, "9:15", f, "Luis Hernández", "Certificado médico", 0, m)}<figcaption>{t}</figcaption></figure>' for e, f, m, t in [
+        (['confirmo'], '9:30', 15, '15 min: hora, paciente e iconos'), (['en-sala', 'confirmo'], '9:45', 30, '30 min: suma el estado en texto'), (['en-sala', 'confirmo', 'alerta'], '10:15', 60, '60 min: suma horario completo y motivo')])
     body = (f'<div class="wrap"><div><div class="dh"><b>Martes 28</b><span>Dra. Ramírez · Consultorio 2</span></div>'
             f'<div class="dia"><div class="gut" aria-hidden="true">{gut}</div><div class="col" style="height:{ALTO}px">{col}</div></div></div>'
-            f'<div class="lg"><table><thead><tr><th>Estado de la cita</th><th>Sistema</th><th>Lucide</th><th>Cuándo cambia</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<div class="lg"><table><thead><tr><th>Indicador</th><th>Qué significa</th><th class="co">Icono</th><th class="co">Color</th></tr></thead><tbody>{rows}</tbody></table>'
             f'<div><p style="margin:0 0 8px;font-weight:600">Según la duración</p><div class="tm">{tam}</div></div></div></div>')
     os.makedirs(f'{P}/components/CitaCalendario', exist_ok=True)
     html = page_head('Datos', 720, body, CSS).replace('height=720 -->', 'height=720 width=1040 -->', 1)
@@ -89,12 +72,15 @@ def build(P, page_head):
 
 Cómo aparece una cita en los espacios del calendario de Expediente y de Agenda.
 
-- **Anatomía:** tarjeta blanca dentro del espacio, con una barra izquierda de 4 px en el color del estado (`exito`, `info`, `aviso` o `error`). El estado siempre lleva icono de Lucide y, si cabe, texto: nunca solo color.
-- **Según la duración** (15 min = 24 px): 15 min muestra icono del estado, hora y paciente en una línea; 30 min agrega el estado en texto; 60 min o más agrega horario completo y motivo.
-- **Estados** (uno a la vez): Terminada (`exito`, circle-check, sin sombra y nombre en «muted»: ya pasó), Confirmó (`exito`, calendar-check), En sala (`info`, armchair, fondo `info-soft` para que se note quién espera), Sin respuesta (`info`, clock), No confirmó (`aviso`, calendar-x), Cancelada (`error`, circle-x).
-- **Cancelada** ocupa solo la mitad izquierda del espacio, con borde punteado y el nombre tachado: el resto del espacio se puede volver a agendar.
-- **Signos fuera de rango** es una alerta clínica, no un estado: un círculo `error-soft` con triangle-alert en la esquina superior derecha. Se suma al estado (por ejemplo, En sala + alerta) y no cambia la barra.
-- **Accesibilidad:** cada cita es un botón con `aria-label` completo («8:45 a 9:15, Rosa Martínez, Revisión de glucosa. Estado: En sala. Alerta: signos fuera de rango.»). En 15 min el texto del estado no cabe; está en el `aria-label` y en el detalle al abrir la cita.
-- **Pendiente de definir:** el plazo de «No confirmó», el estado de una cita recién creada antes del recordatorio, y si «En consulta» y «No asistió» siguen existiendo.
-- El consumidor provee: hora de inicio y fin, paciente, motivo, estado y alertas.
+- **Iconos:** los ocho aprobados el 2026-12-30, en `../../../../citas-final/`. No usar Lucide para estos estados.
+- **Anatomía:** tarjeta blanca con una barra izquierda de 4 px, texto a la izquierda e iconos a la derecha.
+- **Estado actual** (uno a la vez, siempre el primer icono): Programada, Confirmó, No confirmó, En sala, Atendida o Cancelada. Da el color a la barra y es el único escrito con texto.
+- **Se le suman:** Confirmó (si ya llegó o fue atendida), Sin cita y Alerta. Máximo tres; la alerta siempre al final, pegada a la orilla derecha.
+- **Sin cita** pinta la barra de violeta aunque el estado actual sea otro.
+- **Según la duración** (15 min = 24 px): 15 min muestra hora, paciente e iconos; 30 min suma el estado en texto; 60 min suma horario completo y motivo.
+- **Vista de semana** (columna de unos 120 px): iconos arriba junto a la hora, luego nombre y motivo; el estado en texto solo desde 60 min. En 15 min solo caben el estado y la alerta; el resto se ve al abrir la cita. Ejemplo: `../../../../calendario/agenda.html`.
+- **En sala** lleva fondo suave para que se note quién espera. **Cancelada** deja libre parte del espacio en la vista de día, con borde punteado y nombre tachado, para volver a agendar.
+- **Accesibilidad:** cada cita es un botón cuyo `aria-label` dice hora, paciente, motivo y todos los indicadores, aunque no quepan a la vista. Colores ≥4.5:1 sobre blanco y sobre el fondo de En sala.
+- **Pendiente de definir:** si «En consulta» y «No asistió», que estaban en versiones anteriores, siguen existiendo.
+- El consumidor provee: hora de inicio y fin, paciente, motivo e indicadores en orden.
 ''')
