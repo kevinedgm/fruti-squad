@@ -4,8 +4,9 @@
   "patron_nombre": "<Producto>Manik, producto en 400 y Manik en 600",
   "linea": "#F8FAFD",
   "acento_marca": {
-    "hex": "#00BDD0",
-    "uso": "acento gráfico; no como fondo de texto ni de producto (2.29:1 con blanco)"
+    "hex": "#009BB0",
+    "sobre_oscuro": "#3ECEDD",
+    "uso": "objeto que rodea al cuadro en los sellos de apps; nunca texto pequeño ni botón (3.33:1 con blanco)"
   },
   "tinta": "#14213D",
   "noche": "#0F1C3F",
@@ -67,8 +68,10 @@
   },
   "sello": {
     "fondo": "#234899",
-    "objeto": "#F8FAFD",
-    "contraste_objeto": 8.17,
+    "m_color": "#F8FAFD",
+    "contraste_m": 8.17,
+    "objeto": "#009BB0",
+    "objeto_sobre_oscuro": "#3ECEDD",
     "m": "la del logotipo, completa; desde 24 px",
     "separacion_piezas": 4.5,
     "radio": "21 % del lado",

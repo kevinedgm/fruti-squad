@@ -1,11 +1,12 @@
-# Paquete final · «El cuadro se vuelve el objeto», azul sólido (aprobado 2026-12-29). Uso: python3 gen.py && node png.cjs
+# Paquete final · «El cuadro se vuelve el objeto», cuadro azul y objeto cian (aprobado 2026-12-30). Uso: python3 gen.py && node png.cjs
 # dibujos.json: por app, posición y lado del cuadro del logotipo, y las piezas que lo rodean, en retícula de 100. {A} = color.
 # Piezas que empiezan con F: una tapa que sigue el contorno del cuadro a SEP de distancia; después de | van piezas sueltas.
 # Salidas: normal, -chico (sin M, 16 px), -1tinta (currentColor), -blanco (fondo oscuro) y el sello madre.
 import os,json,re
+CN='#3ECEDD'  # cian del objeto sobre fondo oscuro
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
 from m_original import M_ORIGINAL
-AZ,BL,CI,TINTA,NOCHE='#234899','#F8FAFD','#00BDD0','#14213D','#0F1C3F'
+AZ,BL,CI,TINTA,NOCHE='#234899','#F8FAFD','#009BB0','#14213D','#0F1C3F'
 LUZ=[(.25,'#1D4B9D'),(.4,'#2467AE'),(.51,'#2F7DB8'),(.66,'#3C9EC4'),(.8,'#4AC0D3'),(1,'#4DC5D5')]
 CU='M21 0 H79 A21 21 0 0 1 100 21 V79 A21 21 0 0 1 79 100 H21 A21 21 0 0 1 0 79 V21 A21 21 0 0 1 21 0 Z'
 F=json.load(open('dibujos.json'))
@@ -20,7 +21,7 @@ def svg(k,modo=''):
     if p[0]=='F':
         d,_,r=p[1:].partition('|');df+=f'<mask id="r-{i}" {CAJA}><rect x="-30" y="-30" width="160" height="160" fill="#fff"/><g transform="{tr}"><path d="{CU}" fill="#000" stroke="#000" stroke-width="{200*SEP/e:.2f}"/></g></mask>'
         p=f'<path mask="url(#r-{i})" d="{d}" fill="{{A}}"/>'+r
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="{n}"><title>{n}</title>'+(f'<defs>{df}</defs>' if df else '')+p.replace('{A}',c)+f'<g transform="{tr}">{cu}</g></svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="{n}"><title>{n}</title>'+(f'<defs>{df}</defs>' if df else '')+p.replace('{A}',{'1tinta':c,'blanco':CN}.get(modo,CI))+f'<g transform="{tr}">{cu}</g></svg>'
 GR=lambda i:f'<linearGradient id="{i}" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="100" y2="0">'+''.join(f'<stop offset="{a}" stop-color="{b}"/>' for a,b in LUZ)+'</linearGradient>'
 def madre(mono=False):
     cab=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MedicalManik"><title>MedicalManik</title><defs>'
@@ -33,9 +34,9 @@ if 'g-lt' not in L: a=f'<path d="{CU}" fill="#234899"/>';assert L.count(a)==1;W(
 for k in APPS: W(k,svg(k));W(k+'-chico',svg(k,'chico'));W(k+'-1tinta',svg(k,'1tinta'));W(k+'-blanco',svg(k,'blanco'))
 def lum(h): c=[int(h[i:i+2],16)/255 for i in(1,3,5)];c=[x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in c];return .2126*c[0]+.7152*c[1]+.0722*c[2]
 cr=lambda a,b:round((max(lum(a),lum(b))+.05)/(min(lum(a),lum(b))+.05),2)
-json.dump({'ecosistema':'Ecosistema Manik','empresa':'MedicalManik','patron_nombre':'<Producto>Manik, producto en 400 y Manik en 600','linea':BL,'acento_marca':{'hex':CI,'uso':'acento gráfico; no como fondo de texto ni de producto (2.29:1 con blanco)'},'tinta':TINTA,'noche':NOCHE,
+json.dump({'ecosistema':'Ecosistema Manik','empresa':'MedicalManik','patron_nombre':'<Producto>Manik, producto en 400 y Manik en 600','linea':BL,'acento_marca':{'hex':CI,'sobre_oscuro':CN,'uso':f'objeto que rodea al cuadro en los sellos de apps; nunca texto pequeño ni botón ({cr(CI,"#FFFFFF")}:1 con blanco)'},'tinta':TINTA,'noche':NOCHE,
  'productos':{n:{'hex':AZ,'para':q,'contraste_blanco':cr(AZ,'#FFFFFF'),'contraste_noche':cr(AZ,NOCHE)} for n,q in [('MedicalManik','sello madre')]+list(APPS.values())},
- 'sello':{'fondo':AZ,'objeto':BL,'contraste_objeto':cr(AZ,BL),'m':'la del logotipo, completa; desde 24 px','separacion_piezas':SEP,'radio':'21 % del lado','madre_degradado':LUZ,'barra':'#FFFFFF'}},open('tema.json','w'),ensure_ascii=False,indent=2)
+ 'sello':{'fondo':AZ,'m_color':BL,'contraste_m':cr(AZ,BL),'objeto':CI,'objeto_sobre_oscuro':CN,'m':'la del logotipo, completa; desde 24 px','separacion_piezas':SEP,'radio':'21 % del lado','madre_degradado':LUZ,'barra':'#FFFFFF'}},open('tema.json','w'),ensure_ascii=False,indent=2)
 im=lambda f,z:f'<img src="svg/{f}.svg" width="{z}" height="{z}" alt="">';T=list(APPS)
 nm=lambda k:APPS[k][0]+('' if k=='compras' else '<b>Manik</b>')
 open('lamina.html','w').write(f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Sellos finales</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet"><style>

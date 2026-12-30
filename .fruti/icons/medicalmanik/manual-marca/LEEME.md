@@ -45,3 +45,10 @@ Pedido: «el diseño de superficies para todo el ecosistema (colores de superfic
 - Subsección «Controles, formularios y diálogos» con 6 reglas y enlace al sistema de diseño; las medidas viven allá.
 
 - **2026-11-09 · Tipografía:** Outfit (en lugar de Filson Pro: títulos, subtítulos, botones) + Lexend (en lugar de Scandia: texto y datos), misma «a» de un piso. Reemplaza la decisión del 5 de noviembre (Urbanist + Atkinson), que queda como historial en el manual. Directorio pendiente de alinear.
+
+## Sellos nuevos (2026-12-30)
+Aprobado: cuadro azul con la M y todo el objeto en cian. Base: el manual que envió el usuario (versión del 9 de noviembre), no la edición intermedia de diciembre.
+- Cambian: sección Ecosistema (ocho sellos, versión sobre oscuro, 5 reglas), tabla «Interfaz y productos», reglas de superficies, cabecera y botón de correos (azul en vez de color de producto), cambios y pendientes. Se retira la Alternativa B.
+- El logotipo y el sello madre siguen sólidos, como en ese manual: copias en `img/`, porque `../final/svg/medicalmanik*.svg` llevan degradado. Contradicción por resolver.
+- Corregido: a 320 px la firma de correo desbordaba la página.
+- El artifact público 9CXk9mHzwGdy8bow3Q9VsV no se ha actualizado.

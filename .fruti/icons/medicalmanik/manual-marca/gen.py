@@ -5,11 +5,12 @@ import sys, os, base64
 D = os.path.dirname(os.path.abspath(__file__)); M = os.path.join(D, '..')
 def uri(p): return ('data:image/png;base64,' if p.endswith('.png') else 'data:image/svg+xml;base64,') + base64.b64encode(open(os.path.join(M, p), 'rb').read()).decode()  # PNG o SVG
 A = {
- 'LOGO': 'final/svg/medicalmanik-logotipo.svg', 'LOGOB': 'final/svg/medicalmanik-logotipo-blanco.svg', 'SELLO': 'final/svg/medicalmanik.svg',
+ 'LOGO': 'manual-marca/img/logotipo.svg', 'LOGOB': 'manual-marca/img/logotipo-blanco.svg', 'SELLO': 'manual-marca/img/sello.svg',
  'SELLO1': 'final/svg/medicalmanik-1tinta.svg', 'ECO': 'final/svg/ecosistema.svg',
  'EXP': 'final/svg/expediente.svg', 'AGE': 'final/svg/agenda.svg', 'COM': 'final/svg/compras.svg', 'FAR': 'final/svg/farmacia.svg',
  'IMP': 'final/svg/impulsa.svg', 'GRU': 'final/svg/grupos.svg', 'ADM': 'final/svg/administracion.svg',
- 'PIN': 'manik-final/svg/simbolo.svg', 'C1': 'manual-marca/img/correo-bienvenida.png', 'C2': 'manual-marca/img/correo-cita-confirmada.png', 'C3': 'manual-marca/img/correo-factura.png', 'MANIK': 'manik-final/svg/logotipo.svg', 'MANIKEND': 'manik-final/svg/logotipo-endoso.svg', 'B_EXP': 'sellos-b-r01/svg/expediente.svg', 'B_AGE': 'sellos-b-r01/svg/agenda.svg', 'B_COM': 'sellos-b-r01/svg/compras.svg', 'B_FAR': 'sellos-b-r01/svg/farmacia.svg', 'B_IMP': 'sellos-b-r01/svg/impulsa.svg', 'B_GRU': 'sellos-b-r01/svg/grupos.svg', 'B_ADM': 'sellos-b-r01/svg/administracion.svg'}
+ 'PIN': 'manik-final/svg/simbolo.svg', 'C1': 'manual-marca/img/correo-bienvenida.png', 'C2': 'manual-marca/img/correo-cita-confirmada.png', 'C3': 'manual-marca/img/correo-factura.png', 'MANIK': 'manik-final/svg/logotipo.svg', 'MANIKEND': 'manik-final/svg/logotipo-endoso.svg'}
+for k, n in dict(EXP='expediente', AGE='agenda', COM='compras', FAR='farmacia', IMP='impulsa', GRU='grupos', DEN='dental', ADM='administracion').items(): A[k] = f'final/svg/{n}.svg'; A[k + '_N'] = f'final/svg/{n}-blanco.svg'  # sellos de apps, claro y oscuro
 html = open(os.path.join(D, 'plantilla.html')).read()
 import superficies  # sección generada desde los tokens de cada sistema de diseño
 html = html.replace('{{SFCSS}}', superficies.CSS).replace('{{SUPERFICIES}}', superficies.HTML)

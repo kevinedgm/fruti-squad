@@ -88,6 +88,7 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
 .sellos figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;display:grid;gap:8px;justify-items:start;font-size:13px;line-height:18px;color:var(--muted)}
 .sellos img{width:64px;height:64px}.sellos b{font:700 16px/1.2 var(--display);color:var(--ink)}.sellos b span{font-weight:400}.sellos .hex{font-variant-numeric:tabular-nums}
 .sellos .int{border-style:dashed}
+.sellos.s4{grid-template-columns:repeat(auto-fit,minmax(max(128px,22%),1fr))}.sellos.s4 figure{align-content:start}.oscuro{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:20px 24px;background:#181C33;border-radius:var(--r-lg);padding:24px}.oscuro img{width:52px;height:52px}
 .reglas{margin:0;padding-left:22px;display:grid;gap:8px;max-width:72ch}
 /* directorio */
 .dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.dir .logo-lam img{width:min(300px,100%)}
@@ -102,12 +103,12 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
 .firma .d{border-left:2px solid currentColor;padding-left:18px;display:grid;gap:2px}.firma b{font:700 22px/1.2 var(--display)}.firma span{font-size:14px}
 .cambios td:first-child{font-weight:600;white-space:nowrap}
 .pie{border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-@media (max-width:900px){.dos,.indice,.tipo,.voz,.dir,.manix{grid-template-columns:1fr}.arq{grid-template-columns:1fr}.mal,.redes{grid-template-columns:repeat(2,minmax(0,1fr))}.ramas{grid-template-columns:1fr}.valores{grid-template-columns:1fr}}
-@media (max-width:520px){body::after{width:6px}.portada{border-radius:20px}.indice h2{font-size:44px}}
+@media (max-width:900px){.dos,.indice,.tipo,.voz,.dir,.manix{grid-template-columns:minmax(0,1fr)}.arq{grid-template-columns:1fr}.mal,.redes{grid-template-columns:repeat(2,minmax(0,1fr))}.ramas{grid-template-columns:1fr}.valores{grid-template-columns:1fr}}
+@media (max-width:520px){.firma,.firma .d{min-width:0;max-width:100%}.firma .d span{overflow-wrap:anywhere}body::after{width:6px}.portada{border-radius:20px}.indice h2{font-size:44px}}
 {{SFCSS}}</style>
 
 <main class="hoja">
-<header class="portada"><img src="{{LOGOB}}" alt="MedicalManik"><p>Manual de identidad</p><small>Versión 2026 · actualizada el 9 de noviembre · reemplaza al manual anterior · incluye el Ecosistema Manik, el directorio Manik y Manik IA</small></header>
+<header class="portada"><img src="{{LOGOB}}" alt="MedicalManik"><p>Manual de identidad</p><small>Versión 2026 · actualizada el 30 de diciembre · reemplaza al manual anterior · incluye el Ecosistema Manik, el directorio Manik y Manik IA</small></header>
 
 <nav class="indice" aria-labelledby="hi">
  <svg class="pulso" viewBox="0 0 420 260" aria-hidden="true"><path d="M-20 170 H40 L95 30 L165 235 L235 75 L275 170 H440" fill="none" stroke="#3ECEDD" stroke-width="56" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -130,9 +131,9 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
 </section>
 
 <section id="arquitectura" aria-labelledby="h2a"><div class="cab"><span class="eti">Arquitectura</span><h2 id="h2a">Arquitectura de marca</h2></div>
- <p class="texto">Una empresa, un sello madre y tres familias. El patrón de nombre es siempre <b>«Producto Manik»</b>.</p>
+ <p class="texto">Una empresa, un sello madre y tres familias que comparten la misma línea de pulso. El patrón de nombre es <b>«Producto Manik»</b>; la única excepción es Suscripciones y facturación.</p>
  <div class="arbol"><div class="nodo"><img src="{{SELLO}}" alt="" width="56" height="56"><div><b>MedicalManik</b><span>La empresa y el sello madre. Firma institucional, comunicación y respaldo.</span></div></div>
-  <div class="ramas"><div class="nodo"><img src="{{ECO}}" alt="" width="44" height="44"><div><b>Ecosistema Manik</b><span>Seis apps para clínicas y médicos, más Administración (interna). Un panel de usuario común.</span></div></div>
+  <div class="ramas"><div class="nodo"><img src="{{ECO}}" alt="" width="44" height="44"><div><b>Ecosistema Manik</b><span>Siete apps para clínicas y médicos, más Administración (interna). Un panel de usuario común.</span></div></div>
   <div class="nodo"><img src="{{PIN}}" alt="" width="40" height="48"><div><b>Manik · directorio</b><span>El directorio público de pacientes. Antes «Mi Médico Manik».</span></div></div>
   <div class="nodo"><span style="width:44px;height:44px;border-radius:12px;background:var(--noche);display:grid;place-items:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5c.45 4.2 3.8 7.55 8 8-4.2.45-7.55 3.8-8 8-.45-4.2-3.8-7.55-8-8 4.2-.45 7.55-3.8 8-8z" fill="#5FD3E2"/><path d="M19 2c.2 1.6 1.4 2.8 3 3-1.6.2-2.8 1.4-3 3-.2-1.6-1.4-2.8-3-3 1.6-.2 2.8-1.4 3-3z" fill="#5FD3E2"/></svg></span><div><b>Manik IA</b><span>La capa de inteligencia artificial de Expediente. Una función, no un producto.</span></div></div></div></div>
  <h3>Dónde vive cada regla</h3>
@@ -148,7 +149,7 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
  <div class="dos"><div class="texto"><p>En la práctica médica nada permanece estático. El latido marca el ritmo de la vida, y la línea de vida lo refleja.</p><p>De esa energía surge la identidad: <b>una M dibujada como línea de pulso</b> dentro de un cuadro de esquinas suaves, junto a la palabra MedicalManik («Medical» en peso regular, «Manik» en negritas).</p><p>El sello se usa solo cuando el espacio no permite la palabra: ícono de app, favicon, avatar.</p></div>
  <div class="logo-lam"><img src="{{LOGO}}" alt="Logotipo MedicalManik: sello azul con la M de pulso y la palabra MedicalManik"></div></div>
  <div class="rejilla"><div class="lam"><h4>Construcción del sello</h4><svg viewBox="-12 -12 124 124" role="img" aria-label="Construcción del sello sobre una retícula de 100" style="max-width:300px;width:100%"><defs><pattern id="g10" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#E1E6F0" stroke-width=".5"/></pattern><clipPath id="cc"><path d="M21 0 H79 A21 21 0 0 1 100 21 V79 A21 21 0 0 1 79 100 H21 A21 21 0 0 1 0 79 V21 A21 21 0 0 1 21 0 Z"/></clipPath></defs><rect x="-12" y="-12" width="124" height="124" fill="url(#g10)"/><path d="M21 0 H79 A21 21 0 0 1 100 21 V79 A21 21 0 0 1 79 100 H21 A21 21 0 0 1 0 79 V21 A21 21 0 0 1 21 0 Z" fill="#234899" opacity=".14" stroke="#234899" stroke-width=".8"/><path clip-path="url(#cc)" d="M 99.36 62.83 C 97.91 62.83 96.61 61.91 96.13 60.54 L 84.90 22.49 C 84.46 21.23 83.01 20.19 81.67 20.19 L 72.92 20.19 C 71.44 20.19 70.13 21.14 69.67 22.55 L 55.79 65.11 C 53.60 71.83 50.63 71.66 49.20 64.74 L 37.47 8.22 C 37.14 6.63 35.74 5.50 34.13 5.50 L 25.88 5.50 C 24.32 5.50 22.97 6.54 22.57 8.04 L 10.34 54.49 C 9.94 55.99 8.59 57.04 7.03 57.04 L -1.28 57.04 C -3.17 57.04 -4.70 58.57 -4.70 60.45 L -4.70 67.27 C -4.70 69.16 -3.16 70.69 -1.27 70.69 L 7.32 70.66 L 7.31 70.67 L 14.77 70.67 C 16.34 70.67 17.71 69.60 18.09 68.07 L 26.48 33.83 C 28.46 25.76 31.46 25.81 33.14 33.94 L 44.41 88.26 C 44.74 89.85 46.14 90.98 47.76 90.98 L 56.15 90.98 C 57.63 90.98 58.95 90.03 59.40 88.62 L 73.68 44.34 C 75.54 38.57 78.48 38.60 80.21 44.41 L 87.30 68.23 C 87.74 69.68 89.07 70.67 90.58 70.67 L 98.74 70.67 L 98.73 70.66 L 160.61 70.70 C 162.50 70.70 164.03 69.17 164.03 67.28 L 164.03 62.83 Z" fill="#234899" opacity=".85"/><circle cx="21" cy="21" r="21" fill="none" stroke="#3ECEDD" stroke-width=".7" stroke-dasharray="2 2"/><g font-family="ui-monospace,Menlo,monospace" font-size="5" fill="#4A5674"><text x="2" y="-4">radio 21</text><text x="56" y="110">M original</text></g></svg>
-  <p class="nota">Cuadro de 100 con esquinas de radio 21. La M es el trazado original de MedicalManik, sin redibujar: grosor variable, picos estrechos y esquinas propias (no se redondea). Solo aparece en el sello de MedicalManik y en el pin del directorio; los productos llevan su propio dibujo. Su asimetría es intencional: es un latido, no una letra.</p></div>
+  <p class="nota">Cuadro de 100 con esquinas de radio 21. La M es el trazado original de MedicalManik, sin redibujar: grosor variable, picos estrechos y esquinas propias (no se redondea). Es idéntica en todos los sellos de la marca y el pin del directorio la recorta con su contorno; en las apps el cuadro va completo. Su asimetría es intencional: es un latido, no una letra.</p></div>
  <div class="lam"><h4>Área de seguridad</h4><div class="seg-lam" style="padding:28px 12px;border:0"><span class="seg-caja" style="--m:clamp(16px,4vw,30px)"><img src="{{LOGO}}" alt="" style="width:min(320px,58vw)"></span></div>
   <p class="nota">Alrededor del logotipo queda libre un margen igual a <b>un cuarto del lado del sello</b> (en el manual anterior, el módulo «i» de Manik; miden casi lo mismo). Ningún elemento entra en esa área.</p></div></div>
  <h3>Variaciones</h3>
@@ -192,15 +193,11 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
  <div class="combo">
   <div class="no" style="background:#3ECEDD;color:#fff">Texto<small>1.90 · no</small></div><div class="no" style="background:#9191E9;color:#fff">Texto<small>2.83 · no</small></div><div class="no" style="background:#B6EEA6;color:#fff">Texto<small>1.33 · no</small></div><div class="no" style="background:#fff;color:#3ECEDD;box-shadow:inset 0 0 0 2px var(--error)">Texto<small>1.79 · no</small></div></div>
  <h3>Interfaz y productos</h3>
- <p class="texto">Dentro de las apps la acción principal es siempre azul MedicalManik y los estados (éxito, aviso, error, información) son iguales en todas. Los productos no tienen color propio: todos los sellos usan el mismo azul sobre el cuadro de luz. Fondos, bordes, campos y estados: <a href="#superficies">Superficies e interfaz</a>.</p>
+ <p class="texto">Dentro de las apps la acción principal es siempre azul MedicalManik y los estados (éxito, aviso, error, información) son iguales en todas. Los productos no tienen color propio: todos sus sellos usan el cuadro azul y el objeto en cian, y se distinguen por el objeto y el nombre. Fondos, bordes, campos y estados: <a href="#superficies">Superficies e interfaz</a>.</p>
  <div class="lam tabla"><table><thead><tr><th>Uso</th><th>Color</th><th>Contraste con blanco</th><th>Nota</th></tr></thead><tbody>
-  <tr><td>Acción principal y Expediente</td><td><span class="dot" style="background:#234899"></span>#234899</td><td class="num">8.54</td><td>Botón principal en todas las apps.</td></tr>
-  <tr><td>Agenda</td><td><span class="dot" style="background:#007C8C"></span>#007C8C</td><td class="num">4.93</td><td></td></tr>
-  <tr><td>Compras</td><td><span class="dot" style="background:#A15C07"></span>#A15C07</td><td class="num">5.19</td><td></td></tr>
-  <tr><td>Farmacia</td><td><span class="dot" style="background:#1B7F52"></span>#1B7F52</td><td class="num">5.00</td><td>La cruz va en verde, nunca en rojo.</td></tr>
-  <tr><td>Impulsa</td><td><span class="dot" style="background:#504CA1"></span>#504CA1</td><td class="num">7.27</td><td></td></tr>
-  <tr><td>Grupos</td><td><span class="dot" style="background:#9D469E"></span>#9D469E</td><td class="num">5.52</td><td>Orquídea. El rojo anterior (#C73A55) era casi igual al color de error.</td></tr>
-  <tr><td>Administración (interna)</td><td><span class="dot" style="background:#3A4558"></span>#3A4558</td><td class="num">9.67</td><td>Grafito: herramienta del equipo.</td></tr>
+  <tr><td>Acción principal y cuadro de los sellos</td><td><span class="dot" style="background:#234899"></span>#234899</td><td class="num">8.54</td><td>Botón principal en todas las apps.</td></tr>
+  <tr><td>Objeto de los sellos de apps</td><td><span class="dot" style="background:#009BB0"></span>#009BB0</td><td class="num">3.33</td><td>El mismo en las ocho apps. Nunca texto pequeño ni botón.</td></tr>
+  <tr><td>Objeto de los sellos, sobre fondo oscuro</td><td><span class="dot" style="background:#3ECEDD"></span>#3ECEDD</td><td class="num">1.90</td><td>Solo sobre oscuro: 8.84 con la tinta #181C33.</td></tr>
   <tr><td>Manik · directorio</td><td><span class="dot" style="background:#009BB0"></span>#009BB0 · <span class="dot" style="background:#00788A"></span>#00788A</td><td class="num">3.33 · 5.18</td><td>Pin y áreas grandes · botones y texto.</td></tr>
   <tr><td>Manik IA</td><td><span class="dot" style="background:#0F1C3F"></span>#0F1C3F · <span class="dot" style="background:#5FD3E2"></span>#5FD3E2</td><td class="num">16.69</td><td>Píldora azul noche con destello cian.</td></tr>
   </tbody></table></div>
@@ -231,22 +228,23 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
 </section>
 
 <section id="ecosistema" aria-labelledby="h7"><div class="cab"><span class="eti">Productos</span><h2 id="h7">Ecosistema Manik</h2></div>
- <p class="texto">Las apps de MedicalManik para clínicas, hospitales y médicos. Todas comparten el cuadro de luz y el azul de marca: <b>la silueta y su dibujo cuentan qué hace cada una</b>. La M de pulso queda solo en el sello de MedicalManik.</p>
- <div class="sellos">
-  <figure><img src="{{EXP}}" alt=""><b>Expediente <span>Manik</span></b>Médicos · carpeta con renglones</figure>
-  <figure><img src="{{AGE}}" alt=""><b>Agenda <span>Manik</span></b>Asistentes · calendario con palomita</figure>
-  <figure><img src="{{COM}}" alt=""><b>Compras <span>Manik</span></b>Compras y facturación · ticket con importes</figure>
-  <figure><img src="{{FAR}}" alt=""><b>Farmacia <span>Manik</span></b>Farmacia · cápsula y cruz</figure>
-  <figure><img src="{{IMP}}" alt=""><b>Impulsa <span>Manik</span></b>Prevención y marketing · tendencia y flecha</figure>
-  <figure><img src="{{GRU}}" alt=""><b>Grupos <span>Manik</span></b>Administradores de grupo · dos personas, tarjeta detrás</figure>
-  <figure class="int"><img src="{{ADM}}" alt=""><b>Administración <span>Manik</span></b>Equipo MedicalManik (interna) · controles y engrane</figure></div>
-  <ol class="reglas"><li>La M nunca va dentro del sello de un producto. Cada uno lleva su silueta en azul #234899 con su dibujo calado, centrada en el cuadro de luz. En la barra mide 46 px (40 en celular); por debajo de 32 px va la silueta sin cuadro.</li>
- <li>En interfaz: el producto en negritas y «Manik» en regular. El nombre acompaña siempre al sello, también en celular: ya no hay color que distinga a cada producto.</li>
+ <p class="texto">Las apps de MedicalManik para clínicas, hospitales y médicos. En todas, <b>el cuadro con la M no cambia nunca</b>; el objeto que lo rodea dice de qué app se trata.</p>
+ <div class="sellos s4">
+  <figure><img src="{{EXP}}" alt=""><b>Expediente <span>Manik</span></b>Médicos · carpeta</figure>
+  <figure><img src="{{AGE}}" alt=""><b>Agenda <span>Manik</span></b>Asistentes · calendario</figure>
+  <figure><img src="{{COM}}" alt=""><b>Suscripciones y facturación</b>Médicos · carrito</figure>
+  <figure><img src="{{FAR}}" alt=""><b>Farmacia <span>Manik</span></b>Médicos con farmacia · frasco</figure>
+  <figure><img src="{{IMP}}" alt=""><b>Impulsa <span>Manik</span></b>Prevención y marketing · megáfono</figure>
+  <figure><img src="{{GRU}}" alt=""><b>Grupos <span>Manik</span></b>Administradores de grupo · equipo</figure>
+  <figure><img src="{{DEN}}" alt=""><b>Dental <span>Manik</span></b>Consultorio dental · muela</figure>
+  <figure class="int"><img src="{{ADM}}" alt=""><b>Administración <span>Manik</span></b>Equipo MedicalManik (interna) · engrane</figure></div>
+ <div class="oscuro"><img src="{{EXP_N}}" alt="Expediente"><img src="{{AGE_N}}" alt="Agenda"><img src="{{COM_N}}" alt="Suscripciones y facturación"><img src="{{FAR_N}}" alt="Farmacia"><img src="{{IMP_N}}" alt="Impulsa"><img src="{{GRU_N}}" alt="Grupos"><img src="{{DEN_N}}" alt="Dental"><img src="{{ADM_N}}" alt="Administración"></div>
+ <ol class="reglas"><li><b>El cuadro es MedicalManik; el objeto es la app.</b> El cuadro va en azul #234899 con la M en blanco y el objeto en cian #009BB0. No se recorta, tapa ni deforma el cuadro.</li>
+ <li><b>Sobre fondo oscuro,</b> el cuadro va en blanco con la M calada y el objeto en cian #3ECEDD. A una tinta, todo el sello va del mismo color.</li>
+ <li><b>Tamaños:</b> con la M desde 24 px. Por debajo se usa la versión sin M.</li>
+ <li><b>El nombre acompaña siempre al sello,</b> porque ningún color distingue a cada app. En interfaz: el producto en negritas y «Manik» en regular. «Suscripciones y facturación» va sin «Manik».</li>
  <li>El mosaico de seis cuadros azules identifica al ecosistema y no cambia aunque se sumen apps. Administración solo la ven las cuentas de la empresa.</li></ol>
  <p class="texto">Inicio de sesión único, inicio del ecosistema con tus apps (las que no tienes, apagadas con candado), panel de usuario con tu perfil en el directorio, y selector para pasar de una app a otra. Medidas, componentes y estados: <a href="https://claude.ai/artifact/28z6yfie6L8btocL8QBZi9" target="_blank" rel="noopener">Sistema de diseño del Ecosistema Manik ↗</a></p>
- <div class="lam"><h4>Alternativa B · cuadro sin rasgo en el borde</h4><p class="texto">Aprobada el 5 de noviembre como alternativa; la principal es la de arriba. En B el cuadro no cambia de silueta: cada producto usa el mismo cuadro, su color anterior y un pictograma blanco.</p>
- <div class="sellos"><figure><img src="{{B_EXP}}" alt=""><b>Expediente <span>Manik</span></b></figure><figure><img src="{{B_AGE}}" alt=""><b>Agenda <span>Manik</span></b></figure><figure><img src="{{B_COM}}" alt=""><b>Compras <span>Manik</span></b></figure><figure><img src="{{B_FAR}}" alt=""><b>Farmacia <span>Manik</span></b></figure><figure><img src="{{B_IMP}}" alt=""><b>Impulsa <span>Manik</span></b></figure><figure><img src="{{B_GRU}}" alt=""><b>Grupos <span>Manik</span></b></figure><figure><img src="{{B_ADM}}" alt=""><b>Administración <span>Manik</span></b></figure></div>
- <p class="nota">Cuándo se usa B: por definir caso por caso. Comparación con los sellos anteriores: <a href="https://claude.ai/artifact/DGDKQeSEP5cWrBtZCqtNqL" target="_blank" rel="noopener">A contra B ↗</a>.</p></div>
 </section>
 
 <section id="directorio" aria-labelledby="h8"><div class="cab"><span class="eti">Submarca</span><h2 id="h8">Manik, el directorio</h2></div>
@@ -300,7 +298,7 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
  <p class="nota" id="notaFirma">Versión A: sobre el degradado de marca, más cargado al azul que en el manual anterior, porque el blanco sobre el cian claro no alcanza contraste (1.9:1). Versión B: sobre blanco.</p>
  <h3>Plantillas de correo</h3>
  <div class="dos"><div class="texto"><p>Once correos del ecosistema y del directorio, listos para el servicio de envío, con versión de texto plano y variables <span class="mono">&#123;&#123;así&#125;&#125;</span>.</p>
- <ol class="reglas"><li><b>Cabecera:</b> franja de 4 px del color del producto, y el logotipo: MedicalManik, el sello del producto con su nombre, o manik para pacientes.</li><li><b>Un botón principal</b> por correo, en el color del producto; lo demás son enlaces.</li><li><b>Trato:</b> de usted a médicos; de tú a pacientes en Manik.</li><li><b>Pie:</b> quién envía, a dónde escribir y por qué lo recibe. Solo el resumen semanal lleva «darse de baja»; los de cuenta y pagos son transaccionales.</li><li><b>Técnica:</b> tablas, estilos en línea, 600 px de ancho, Outfit y Lexend con respaldo Arial, texto alternativo en imágenes y texto previo oculto.</li></ol></div>
+ <ol class="reglas"><li><b>Cabecera:</b> franja de 4 px en azul MedicalManik (cian en Manik), y el logotipo: MedicalManik, el sello del producto con su nombre, o manik para pacientes.</li><li><b>Un botón principal</b> por correo, en azul MedicalManik (cian #00788A en Manik); lo demás son enlaces.</li><li><b>Trato:</b> de usted a médicos; de tú a pacientes en Manik.</li><li><b>Pie:</b> quién envía, a dónde escribir y por qué lo recibe. Solo el resumen semanal lleva «darse de baja»; los de cuenta y pagos son transaccionales.</li><li><b>Técnica:</b> tablas, estilos en línea, 600 px de ancho, Outfit y Lexend con respaldo Arial, texto alternativo en imágenes y texto previo oculto.</li></ol></div>
  <div class="lam" style="padding:16px;background:#F3F5F9"><img src="{{C1}}" alt="Correo de bienvenida de MedicalManik con logotipo, tres pasos y botón Entrar a MedicalManik" style="width:100%;height:auto;border-radius:12px"></div></div>
  <div class="rejilla"><div class="lam" style="padding:16px;background:#F3F5F9"><img src="{{C2}}" alt="Correo de cita confirmada para pacientes, con el logotipo de manik" style="width:100%;height:auto;border-radius:12px"><p class="nota">Pacientes · Manik · trato de tú.</p></div>
  <div class="lam" style="padding:16px;background:#F3F5F9"><img src="{{C3}}" alt="Correo de factura disponible de MedicalManik" style="width:100%;height:auto;border-radius:12px"><p class="nota">Pagos · CFDI · transaccional.</p></div></div>
@@ -314,7 +312,7 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
   <tr><td>Azul</td><td>#23439C</td><td>#234899, el del vector oficial (diferencia imperceptible).</td></tr>
   <tr><td>Texto sobre color</td><td>Blanco sobre cian, lavanda y lima; cian sobre blanco</td><td>Retirados: no alcanzan 4.5:1.</td></tr>
   <tr><td>Submarca</td><td>Mi Médico Manik</td><td>Manik, el directorio: «Manik» en textos, «manik» en el logotipo, pin cian.</td></tr>
-  <tr><td>Productos</td><td>No documentados</td><td>Ecosistema Manik: seis apps, Administración interna, panel de usuario.</td></tr>
+  <tr><td>Productos</td><td>No documentados</td><td>Ecosistema Manik: siete apps, Administración interna, panel de usuario.</td></tr>
   <tr><td>Inteligencia artificial</td><td>«Recomendar tratamientos»</td><td>Manik IA sugiere; el médico decide. Manual propio.</td></tr>
   <tr><td>Tipografía</td><td>Filson Pro y Scandia</td><td>Outfit (en lugar de Filson Pro) y Lexend (en lugar de Scandia), con la misma «a» de un piso; Filson Pro solo dentro del logotipo.</td></tr>
   <tr><td>Tono</td><td>Un ejemplo repetido en «sí» y «no»</td><td>Corregido.</td></tr>
@@ -323,12 +321,13 @@ th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid va
   <tr><td>Productos (nov.)</td><td>—</td><td>Las secciones de producto se resumen y enlazan a su documento; «Dónde vive cada regla» dice quién manda.</td></tr>
   <tr><td>Tipografía del directorio (nov.)</td><td>—</td><td>Urbanist + Onest solo en el directorio para pacientes (excepción por confirmar).</td></tr>
   <tr><td>Estrella (nov.)</td><td>#F2B33D</td><td>#E3A21C, el del sistema del directorio.</td></tr>
-  <tr><td>Grupos (nov.)</td><td>#C73A55, rojo</td><td>#9D469E, orquídea: el rojo quedaba a ΔE 1.6 del color de error y se leía como alerta.</td></tr>
   <tr><td>Sello (nov.)</td><td>M redibujada con trazo de 13</td><td>La M original de MedicalManik, sin redondear.</td></tr>
-  <tr><td>Sellos de producto (dic.)</td><td>La M de pulso dentro de cada producto</td><td>Un dibujo propio por producto; la M queda solo en MedicalManik, para no saturar su forma.</td></tr>
-  <tr><td>Color de producto (dic.)</td><td>Un color por aplicación</td><td>Un solo azul para todas, sobre cuadro de luz.</td></tr>
-  <tr><td>Correos</td><td>No documentados</td><td>Once plantillas con reglas de cabecera, botón, trato y pie.</td></tr></tbody></table></div>
- <ol class="reglas"><li><b>Pendiente:</b> dominios <code>medicalmanik.com</code> y <code>manik.mx</code> sin confirmar; las direcciones de esta página son de ejemplo.</li><li><b>Pendiente:</b> fotografías e ilustraciones propias para reemplazar las de banco.</li><li><b>Pendiente:</b> confirmar Onest como excepción permanente del directorio.</li><li><b>Pendiente:</b> los del directorio (formato de precio, canal de mensajes, aviso COFEPRIS en promociones) viven en su manual.</li></ol>
+  <tr><td>Correos</td><td>No documentados</td><td>Once plantillas con reglas de cabecera, botón, trato y pie.</td></tr>
+  <tr><td>Sellos de apps (dic.)</td><td>El rasgo de cada producto en el borde del cuadro</td><td>El cuadro completo se vuelve un objeto que dice qué hace la app. Se retira la Alternativa B, sin la M.</td></tr>
+  <tr><td>Color de apps (dic.)</td><td>Un color por producto</td><td>Cuadro azul y objeto cian en todas.</td></tr>
+  <tr><td>Compras (dic.)</td><td>Compras Manik</td><td>Suscripciones y facturación.</td></tr>
+  <tr><td>Dental (dic.)</td><td>No existía</td><td>Se suma al ecosistema.</td></tr></tbody></table></div>
+ <ol class="reglas"><li><b>Pendiente:</b> dominios <code>medicalmanik.com</code> y <code>manik.mx</code> sin confirmar; las direcciones de esta página son de ejemplo.</li><li><b>Pendiente:</b> llevar los sellos nuevos al sistema de diseño del Ecosistema y a las plantillas de correo con sello de app.</li><li><b>Pendiente:</b> definir si Dental reemplaza a Expediente en los consultorios dentales o conviven.</li><li><b>Pendiente:</b> fotografías e ilustraciones propias para reemplazar las de banco.</li><li><b>Pendiente:</b> confirmar Onest como excepción permanente del directorio.</li><li><b>Pendiente:</b> los del directorio (formato de precio, canal de mensajes, aviso COFEPRIS en promociones) viven en su manual.</li></ol>
  <p class="pie"><span>MedicalManik · Manual de identidad 2026</span><span>Reemplaza al manual anterior (22 páginas)</span></p>
 </section>
 </main>

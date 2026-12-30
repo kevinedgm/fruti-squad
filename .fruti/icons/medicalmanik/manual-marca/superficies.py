@@ -60,7 +60,7 @@ tabla = ''.join([
     fila('Hover y presionado', c(E, 'manik-hover'), c(R, 'cian-ui-hover'), c(I, 'ia-hover')),
     fila('Selección suave<br><span class="nota">activo, filtro, chip</span>', c(E, 'manik-soft', f'texto manik {f(E["manik"], E["manik-soft"])}:1'), '<span class="nota">Chip activo en</span> ' + c(R, 'tinta'), c(I, 'ia-suave', f'texto ia {f(I["ia"], I["ia-suave"])}:1')),
     fila('Acento gráfico<br><span class="nota">iconos y detalles; nunca texto pequeño ni botón</span>', c(E, 'cian', f'{f(E["cian"], "#FFFFFF")}:1 con blanco'), c(R, 'cian'), c(I, 'ia-destello')),
-    fila('Identidad de producto<br><span class="nota">sello, tarjeta y app activa; nunca botón ni estado</span>', '<span class="nota">Siete colores <span class="mono">app-*</span> (ver Paleta)</span>', '—', '—'),
+    fila('Identidad de producto<br><span class="nota">objeto del sello; nunca botón ni estado</span>', '<span class="nota">Un solo cian <span class="mono">#009BB0</span> en todas (ver Paleta)</span>', '—', '—'),
     grupo('Semánticos · siempre con icono y texto'),
 ])
 for k, n in (('exito', 'Éxito'), ('aviso', 'Aviso'), ('error', 'Error'), ('info', 'Información')):
@@ -114,7 +114,7 @@ HTML = f'''<section id="superficies" aria-labelledby="h4s"><div class="cab"><spa
  <div class="sf-muestras">{apps}{dirm}{iam}</div>
  <ol class="reglas">
   <li><b>Tres niveles de superficie, no más:</b> fondo de página → superficie → agrupación. La sombra es solo para lo que flota (menú, selector, diálogo, buscador).</li>
-  <li><b>Una acción principal por vista</b>, en el color de acción de su familia. El color de producto nunca es botón ni estado: Farmacia, Compras y Grupos se parecen a éxito, aviso y error.</li>
+  <li><b>Una acción principal por vista</b>, en el color de acción de su familia. El cian de los sellos nunca es botón ni estado.</li>
   <li><b>Dos bordes con trabajos distintos:</b> el decorativo solo separa; un control (campo, botón secundario) lleva siempre el borde de control, de 3:1 o más.</li>
   <li><b>Campo:</b> reposo con borde de control; foco con borde de acción y anillo; error con borde de 2 px, icono y un mensaje que dice el límite; solo lectura sobre agrupación con borde decorativo.</li>
   <li><b>Estados siempre con icono y texto</b>, y el texto sobre su fondo suave en <span class="mono">on-*-soft</span> (4.5:1 o más).</li>
@@ -128,7 +128,7 @@ HTML = f'''<section id="superficies" aria-labelledby="h4s"><div class="cab"><spa
   <li><b>Hueco:</b> el directorio no tiene campo de texto fuera del buscador, ni el estado <b>deshabilitado</b> (las apps sí, desde el 5 de noviembre). Pendiente de diseño; no se inventa aquí.</li>
   <li><b>Mismo rol, valores distintos:</b> borde de control <span class="mono">{E["line-control"]}</span> ({f(E["line-control"], E["surface"])}:1) contra <span class="mono">{R["linea-control"]}</span> ({f(R["linea-control"], R["blanco"])}:1); foco de 2 px contra 3 px; éxito suave <span class="mono">{E["exito-soft"]}</span> contra <span class="mono">{R["exito-suave"]}</span>; borde decorativo <span class="mono">{E["line"]}</span> contra <span class="mono">{R["linea"]}</span>. Todos cumplen; la diferencia no se ve, pero son dos valores que mantener. Por decidir: unificar o dejarlos por familia.</li></ol>
  <h3>Controles, formularios y diálogos</h3>
- <p class="texto">Aprobados el 5 de noviembre para las siete apps: lo único que cambia de una app a otra es el sello y el nombre. Las medidas, estados y ejemplos viven en el <a href="https://claude.ai/artifact/28z6yfie6L8btocL8QBZi9" target="_blank" rel="noopener">sistema de diseño del Ecosistema ↗</a> (Boton, Campo, Casilla, OpcionUnica, Interruptor, ControlSegmentado, ChipFiltro, Dialogo y Formulario).</p>
+ <p class="texto">Aprobados el 5 de noviembre para todas las apps: lo único que cambia de una app a otra es el sello y el nombre. Las medidas, estados y ejemplos viven en el <a href="https://claude.ai/artifact/28z6yfie6L8btocL8QBZi9" target="_blank" rel="noopener">sistema de diseño del Ecosistema ↗</a> (Boton, Campo, Casilla, OpcionUnica, Interruptor, ControlSegmentado, ChipFiltro, Dialogo y Formulario).</p>
  <ol class="reglas">
   <li><b>Un formulario es una columna</b> en el orden de la tarea; dos columnas solo para pares cortos. Grupos con título, ancho por dato, máximo {E['form-max']}.</li>
   <li><b>Etiqueta arriba, siempre visible;</b> «(opcional)» en lo opcional; el error dice qué hacer, con icono.</li>
@@ -137,12 +137,12 @@ HTML = f'''<section id="superficies" aria-labelledby="h4s"><div class="cab"><spa
   <li><b>El diálogo protege lo escrito:</b> Esc con cambios pregunta antes de descartar, un clic fuera no cierra un formulario y, si falla el guardado, los datos se quedan. En celular sube como hoja desde abajo.</li>
   <li><b>Lo destructivo empieza en contorno</b> y solo se pinta de rojo sólido en el diálogo que confirma, con la pregunta y el objeto en el título.</li></ol>
  <h3>App shell</h3>
- <p class="texto">Aprobado el 5 de noviembre: un mismo esqueleto en las siete apps (barra superior, barra lateral o pestañas, contenido y pie). Detalle en el sistema de diseño: EncabezadoApp, AppShell, BarraLateral y AppPequena.</p>
+ <p class="texto">Aprobado el 5 de noviembre: un mismo esqueleto en todas las apps (barra superior, barra lateral o pestañas, contenido y pie). Detalle en el sistema de diseño: EncabezadoApp, AppShell, BarraLateral y AppPequena.</p>
  <ol class="reglas">
   <li><b>La navegación depende del número de destinos, no de acciones:</b> 2 o 3 secciones, pestañas bajo la barra superior; 4 a 7, barra lateral plana; módulos con submódulos, barra lateral por módulos. Nunca tres niveles.</li>
   <li><b>Barra lateral de {E['sidebar-width']}</b> (riel de {E['rail-width']}): la página actual en azul suave con su módulo padre en negritas; los submódulos cuelgan de una línea guía, sin icono.</li>
   <li><b>Las apps pequeñas no llevan barra lateral:</b> sus pestañas son destinos y el contenido va centrado a {E['content-narrow']}. Las acciones, como «Nueva campaña», son botones en la página.</li>
-  <li><b>El color de producto solo vive en el sello de la barra superior;</b> la navegación usa el azul Manik en todas las apps.</li></ol>
+  <li><b>El cian del sello solo vive en el sello de la barra superior;</b> la navegación usa el azul Manik en todas las apps.</li></ol>
 </section>'''
 
 CSS = '''
