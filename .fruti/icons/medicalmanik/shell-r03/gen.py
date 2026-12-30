@@ -30,7 +30,7 @@ def men(k, a):
     est = 'aprobado' if k in ('expediente', 'agenda', 'impulsa') else 'por confirmar'
     return f'<div class="men"><h3>{im(k, 36)}{a["n"]}</h3><p>{tipo} · {est}</p><ul>' + ''.join(f'<li>{x[1]}' + (f'<small>{", ".join(s[0] for s in x[3])}</small>' if x[3] else '') + '</li>' for x in a['nav']) + '</ul></div>'
 html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>App shell de las ocho apps · MedicalManik</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Lexend:wght@300..700&display=swap"><style>{AJ.css("".join(open(D + f"/{c}.css").read() for c in ("base", "shell", "ajustes")))}</style></head><body><main class="pag">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{AJ.GF}&display=swap"><style>{AJ.css("".join(open(D + f"/{c}.css").read() for c in ("base", "shell", "ajustes")))}</style></head><body><main class="pag">
 <header><h1>Una sola estructura para las ocho apps</h1><p>La barra, el menú, los paneles y el pie son iguales en todas. Solo cambian el sello, el nombre, las secciones y el contenido. Todo lo de abajo se puede tocar: en Expediente, Farmacia y Dental, abre un paciente para ver sus alergias.</p></header>
 <section aria-label="Demostración"><div class="mandos"><div class="apps8" role="radiogroup" aria-label="App">{ap8}</div>
 <div class="segs">{seg("Ancho de pantalla", "ancho", [("esc", "Computadora"), ("tab", "Tableta"), ("cel", "Celular")], "solo-ancho")}{seg("Estado del contenido", "modo", [("normal", "Con datos"), ("carga", "Cargando"), ("vacio", "Vacío"), ("corte", "Sin conexión")])}</div></div>
