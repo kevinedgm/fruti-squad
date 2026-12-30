@@ -1,0 +1,4 @@
+// Fotografía quieta del app shell r03 (computadora y celular) → shell.json. node saca.cjs
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1360,height:900}});await p.goto('file://'+__dirname+'/../shell-r03/shell.html');
+const h=()=>p.evaluate(()=>{const c=document.getElementById('sh').cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');c.querySelectorAll('[aria-controls]').forEach(x=>x.removeAttribute('aria-controls'));c.querySelector('.sh-salto').remove();return c.outerHTML.replaceAll('role="banner"','')});
+const o={esc:await h()};await p.click('[data-app=agenda]');o.cel=await h();fs.writeFileSync(__dirname+'/shell.json',JSON.stringify(o));await b.close()})()
