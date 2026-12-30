@@ -1,0 +1,50 @@
+{
+ "programada": {
+  "nombre": "Programada",
+  "descripcion": "Agendada; sin respuesta al recordatorio",
+  "color": "#234899",
+  "suave": "#EDF1FA"
+ },
+ "confirmo": {
+  "nombre": "Confirmó",
+  "descripcion": "Confirmó que viene",
+  "color": "#157C4A",
+  "suave": "#E9F4EE"
+ },
+ "no-confirmo": {
+  "nombre": "No confirmó",
+  "descripcion": "Respondió que no o no está segura",
+  "color": "#A05C03",
+  "suave": "#FBF1E3"
+ },
+ "en-sala": {
+  "nombre": "En sala",
+  "descripcion": "Ya llegó; espera en sala",
+  "color": "#00707F",
+  "suave": "#E2F3F5"
+ },
+ "atendida": {
+  "nombre": "Atendida",
+  "descripcion": "Consulta terminada",
+  "color": "#4A5674",
+  "suave": "#EFF1F6"
+ },
+ "cancelada": {
+  "nombre": "Cancelada",
+  "descripcion": "Se canceló la cita",
+  "color": "#BA3D4D",
+  "suave": "#F9ECED"
+ },
+ "sin-cita": {
+  "nombre": "Sin cita",
+  "descripcion": "Llegó sin cita o es exprés",
+  "color": "#6D3BB8",
+  "suave": "#F2ECFA"
+ },
+ "alerta": {
+  "nombre": "Alerta",
+  "descripcion": "Signos vitales fuera de rango",
+  "color": "#B3192B",
+  "suave": "#FBE4E6"
+ }
+}
