@@ -18,62 +18,265 @@
       "name": "Sellos",
       "tile": "m",
       "order": [
+        "medicalmanik-logotipo.svg",
+        "medicalmanik-logotipo-blanco.svg",
+        "medicalmanik-logotipo-1tinta.svg",
         "medicalmanik.svg",
+        "medicalmanik-1tinta.svg",
         "expediente.svg",
         "agenda.svg",
         "compras.svg",
         "farmacia.svg",
         "impulsa.svg",
         "grupos.svg",
-        "medicalmanik-1tinta.svg"
+        "dental.svg",
+        "administracion.svg",
+        "expediente-blanco.svg",
+        "agenda-blanco.svg",
+        "compras-blanco.svg",
+        "farmacia-blanco.svg",
+        "impulsa-blanco.svg",
+        "grupos-blanco.svg",
+        "dental-blanco.svg",
+        "administracion-blanco.svg",
+        "expediente-chico.svg",
+        "agenda-chico.svg",
+        "compras-chico.svg",
+        "farmacia-chico.svg",
+        "impulsa-chico.svg",
+        "grupos-chico.svg",
+        "dental-chico.svg",
+        "administracion-chico.svg",
+        "expediente-1tinta.svg",
+        "agenda-1tinta.svg",
+        "compras-1tinta.svg",
+        "farmacia-1tinta.svg",
+        "impulsa-1tinta.svg",
+        "grupos-1tinta.svg",
+        "dental-1tinta.svg",
+        "administracion-1tinta.svg"
       ],
       "files": {
+        "medicalmanik-logotipo.svg": {
+          "name": "medicalmanik-logotipo.svg",
+          "blob": "154ed31299333703adc7aa731cccad18",
+          "size": 8092,
+          "type": "image/svg+xml"
+        },
+        "medicalmanik-logotipo-blanco.svg": {
+          "name": "medicalmanik-logotipo-blanco.svg",
+          "blob": "0a5e8bc69c80de4855461ea4ebf71a25",
+          "size": 8089,
+          "type": "image/svg+xml"
+        },
+        "medicalmanik-logotipo-1tinta.svg": {
+          "name": "medicalmanik-logotipo-1tinta.svg",
+          "blob": "ca2148430bce5ac54b45482e8804040f",
+          "size": 8099,
+          "type": "image/svg+xml"
+        },
         "medicalmanik.svg": {
           "name": "medicalmanik.svg",
-          "blob": "9a83c2989b836271f7d2401934ad4cee",
-          "size": 1575,
-          "type": "image/svg+xml"
-        },
-        "expediente.svg": {
-          "name": "expediente.svg",
-          "blob": "ded6ea4d0368c015ddd9e8e86d9e11d4",
-          "size": 1667,
-          "type": "image/svg+xml"
-        },
-        "agenda.svg": {
-          "name": "agenda.svg",
-          "blob": "0cc8920d150bde3f8e9fb4f9fad79ecf",
-          "size": 1802,
-          "type": "image/svg+xml"
-        },
-        "compras.svg": {
-          "name": "compras.svg",
-          "blob": "73385910ea70c90c1b4be9ca45ec7ed9",
-          "size": 1609,
-          "type": "image/svg+xml"
-        },
-        "farmacia.svg": {
-          "name": "farmacia.svg",
-          "blob": "e93a4372cc66a32c2281beb1d539e598",
-          "size": 1814,
-          "type": "image/svg+xml"
-        },
-        "impulsa.svg": {
-          "name": "impulsa.svg",
-          "blob": "ab0f79128c88196f4962b59cf9d3d3b5",
-          "size": 1824,
-          "type": "image/svg+xml"
-        },
-        "grupos.svg": {
-          "name": "grupos.svg",
-          "blob": "fa0768c7b3dcbda5a898f7f744c6e747",
-          "size": 2044,
+          "blob": "73f929ef341e5fb4e2afdfe74f99250b",
+          "size": 1376,
           "type": "image/svg+xml"
         },
         "medicalmanik-1tinta.svg": {
           "name": "medicalmanik-1tinta.svg",
-          "blob": "a27dd2e48efc13a89fe3a551b46fe7e0",
-          "size": 1544,
+          "blob": "10e0d9c43f51aab6ad8dce8cc3e51612",
+          "size": 1384,
+          "type": "image/svg+xml"
+        },
+        "expediente.svg": {
+          "name": "expediente.svg",
+          "blob": "bc6b0d540a02186cb43d9decf2e98419",
+          "size": 1912,
+          "type": "image/svg+xml"
+        },
+        "agenda.svg": {
+          "name": "agenda.svg",
+          "blob": "ac01f71d5e86f45bc1861d27a3b9addb",
+          "size": 2010,
+          "type": "image/svg+xml"
+        },
+        "compras.svg": {
+          "name": "compras.svg",
+          "blob": "8a931de7e781393762a3593ecc3d564d",
+          "size": 1699,
+          "type": "image/svg+xml"
+        },
+        "farmacia.svg": {
+          "name": "farmacia.svg",
+          "blob": "f6e53b73dda287ddc572cf345bc03335",
+          "size": 1449,
+          "type": "image/svg+xml"
+        },
+        "impulsa.svg": {
+          "name": "impulsa.svg",
+          "blob": "dce0b08f8855e5a9c34ae551b532d22c",
+          "size": 1832,
+          "type": "image/svg+xml"
+        },
+        "grupos.svg": {
+          "name": "grupos.svg",
+          "blob": "2a6042de9117bbcb938861565c59b6fe",
+          "size": 1860,
+          "type": "image/svg+xml"
+        },
+        "dental.svg": {
+          "name": "dental.svg",
+          "blob": "8779ddb3babe0b7303da55190680511e",
+          "size": 1688,
+          "type": "image/svg+xml"
+        },
+        "administracion.svg": {
+          "name": "administracion.svg",
+          "blob": "c817dddcc297e6b7b19b535c96f3b416",
+          "size": 2298,
+          "type": "image/svg+xml"
+        },
+        "expediente-blanco.svg": {
+          "name": "expediente-blanco.svg",
+          "blob": "dcfd0116edc9514aa274fb82cdc40687",
+          "size": 2059,
+          "type": "image/svg+xml"
+        },
+        "agenda-blanco.svg": {
+          "name": "agenda-blanco.svg",
+          "blob": "a1f8f1b88541874d1ac946bdfcdfe9d3",
+          "size": 2157,
+          "type": "image/svg+xml"
+        },
+        "compras-blanco.svg": {
+          "name": "compras-blanco.svg",
+          "blob": "843da4d713d59644c5089423a238a083",
+          "size": 1834,
+          "type": "image/svg+xml"
+        },
+        "farmacia-blanco.svg": {
+          "name": "farmacia-blanco.svg",
+          "blob": "0ef9fb4545f4220360f51ca77ff3b897",
+          "size": 1584,
+          "type": "image/svg+xml"
+        },
+        "impulsa-blanco.svg": {
+          "name": "impulsa-blanco.svg",
+          "blob": "393957f45dab9195fb859c7fc7434268",
+          "size": 1967,
+          "type": "image/svg+xml"
+        },
+        "grupos-blanco.svg": {
+          "name": "grupos-blanco.svg",
+          "blob": "7fae4967aede1ba66d0237e67267c8ce",
+          "size": 1995,
+          "type": "image/svg+xml"
+        },
+        "dental-blanco.svg": {
+          "name": "dental-blanco.svg",
+          "blob": "51b26c01c790e7b68a41a0c2495ce087",
+          "size": 1823,
+          "type": "image/svg+xml"
+        },
+        "administracion-blanco.svg": {
+          "name": "administracion-blanco.svg",
+          "blob": "ff58ed9f11f8cc15f6beda0d08d5e0ab",
+          "size": 2433,
+          "type": "image/svg+xml"
+        },
+        "expediente-chico.svg": {
+          "name": "expediente-chico.svg",
+          "blob": "da6b63ac5ac40fb9d6a98a38e07be834",
+          "size": 869,
+          "type": "image/svg+xml"
+        },
+        "agenda-chico.svg": {
+          "name": "agenda-chico.svg",
+          "blob": "1fa7bba5f91b83194627a37e5eba6943",
+          "size": 975,
+          "type": "image/svg+xml"
+        },
+        "compras-chico.svg": {
+          "name": "compras-chico.svg",
+          "blob": "f9ac8c317c556d1c2904bb6a4f386f4c",
+          "size": 639,
+          "type": "image/svg+xml"
+        },
+        "farmacia-chico.svg": {
+          "name": "farmacia-chico.svg",
+          "blob": "bbc46ba9bf9634052baa282382f89d24",
+          "size": 387,
+          "type": "image/svg+xml"
+        },
+        "impulsa-chico.svg": {
+          "name": "impulsa-chico.svg",
+          "blob": "04d3104b60047cb74cefe927cc879e18",
+          "size": 772,
+          "type": "image/svg+xml"
+        },
+        "grupos-chico.svg": {
+          "name": "grupos-chico.svg",
+          "blob": "095e4cbef08683c1c5afd18db0a303b7",
+          "size": 802,
+          "type": "image/svg+xml"
+        },
+        "dental-chico.svg": {
+          "name": "dental-chico.svg",
+          "blob": "8054eed910adf5a60ea6ed098cd39d14",
+          "size": 630,
+          "type": "image/svg+xml"
+        },
+        "administracion-chico.svg": {
+          "name": "administracion-chico.svg",
+          "blob": "78a3fc8666851e8672449a5f20110d3b",
+          "size": 1224,
+          "type": "image/svg+xml"
+        },
+        "expediente-1tinta.svg": {
+          "name": "expediente-1tinta.svg",
+          "blob": "6dad05a5885f0f95aa554a6b16f35d45",
+          "size": 2072,
+          "type": "image/svg+xml"
+        },
+        "agenda-1tinta.svg": {
+          "name": "agenda-1tinta.svg",
+          "blob": "6691f7ae74570a6259306f25cedd97b7",
+          "size": 2180,
+          "type": "image/svg+xml"
+        },
+        "compras-1tinta.svg": {
+          "name": "compras-1tinta.svg",
+          "blob": "73c549ff2eb6ee8f19115d087a863126",
+          "size": 1857,
+          "type": "image/svg+xml"
+        },
+        "farmacia-1tinta.svg": {
+          "name": "farmacia-1tinta.svg",
+          "blob": "50bb583afa8a1ae528ad6cc51d725e8b",
+          "size": 1597,
+          "type": "image/svg+xml"
+        },
+        "impulsa-1tinta.svg": {
+          "name": "impulsa-1tinta.svg",
+          "blob": "3be26c6944f70fc088e49a6d50154acf",
+          "size": 2000,
+          "type": "image/svg+xml"
+        },
+        "grupos-1tinta.svg": {
+          "name": "grupos-1tinta.svg",
+          "blob": "659fcb8575c5d31d645e3cef0b66561c",
+          "size": 2038,
+          "type": "image/svg+xml"
+        },
+        "dental-1tinta.svg": {
+          "name": "dental-1tinta.svg",
+          "blob": "e905d4b63542c02f251d03ecea1149a7",
+          "size": 1836,
+          "type": "image/svg+xml"
+        },
+        "administracion-1tinta.svg": {
+          "name": "administracion-1tinta.svg",
+          "blob": "64c391323682310d854715872be7c0fd",
+          "size": 2481,
           "type": "image/svg+xml"
         }
       }
@@ -88,14 +291,14 @@
       "files": {
         "ecosistema.svg": {
           "name": "ecosistema.svg",
-          "blob": "6089128d21a27e473058eb6a0c000245",
-          "size": 536,
+          "blob": "658a838b02160717aa05da38ae2c19fd",
+          "size": 572,
           "type": "image/svg+xml"
         },
         "ecosistema-1tinta.svg": {
           "name": "ecosistema-1tinta.svg",
-          "blob": "3d5b89799a2b4a082727102d35a3720b",
-          "size": 566,
+          "blob": "78098b9f1f984244e04d9c87cd9af792",
+          "size": 602,
           "type": "image/svg+xml"
         }
       }
@@ -107,9 +310,9 @@
     "sections": []
   },
   "lastChange": {
-    "at": "2026-11-09T20:36:56Z",
+    "at": "2026-12-30T15:52:54Z",
     "by": "Kevin",
     "via": "Claude Code",
-    "note": "Tipografía: Outfit (títulos, subtítulos y botones) y Lexend (texto y datos), sustitutos libres de Filson Pro y Scandia con la misma «a» de un piso."
+    "note": "Sellos nuevos en azul y cian para las ocho apps, logotipo sólido, barra y selector aprobados, Dental, Suscripciones y facturación (antes Compras), CitaCalendario con sus ocho indicadores. Se retiran los colores por producto."
   }
 }

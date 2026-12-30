@@ -1,0 +1,197 @@
+{
+ "administracion-1tinta.svg": {
+  "id": "64c391323682310d854715872be7c0fd",
+  "size": 2481,
+  "sha256": "6f8aa4ad9a8af89417070f800d489fc4b5578c66094ad830edda63a6b486b3a9"
+ },
+ "administracion-blanco.svg": {
+  "id": "ff58ed9f11f8cc15f6beda0d08d5e0ab",
+  "size": 2433,
+  "sha256": "19a81baa35b68d5b475b1dd6780c013ac23c45db57aea7c7e72c811d490a3362"
+ },
+ "administracion-chico.svg": {
+  "id": "78a3fc8666851e8672449a5f20110d3b",
+  "size": 1224,
+  "sha256": "6cedc040b59ef7c485956743acd9a2503f026e8720128d871d468cdfcab11959"
+ },
+ "administracion.svg": {
+  "id": "c817dddcc297e6b7b19b535c96f3b416",
+  "size": 2298,
+  "sha256": "293ce7c6d6e6bad43cf06ce20eee5e7bf139172b869b35ca45c1ffbc6b947c7b"
+ },
+ "agenda-1tinta.svg": {
+  "id": "6691f7ae74570a6259306f25cedd97b7",
+  "size": 2180,
+  "sha256": "3c93dec31125d70d710936a092ce2e63cfcb919327c17cbaf51e3335d025f0bb"
+ },
+ "agenda-blanco.svg": {
+  "id": "a1f8f1b88541874d1ac946bdfcdfe9d3",
+  "size": 2157,
+  "sha256": "6af31d01e99ec24143cf0d1be22bb75d2a5b20a115835bee2d6f38d91134e5a2"
+ },
+ "agenda-chico.svg": {
+  "id": "1fa7bba5f91b83194627a37e5eba6943",
+  "size": 975,
+  "sha256": "b0bdaf0d7716c222ad20dff4a31b5a432a88d2990b5f6deec6623bf0b426f87f"
+ },
+ "agenda.svg": {
+  "id": "ac01f71d5e86f45bc1861d27a3b9addb",
+  "size": 2010,
+  "sha256": "c807921d4448f02fd405188d17a0c6a03a02016cbc5e73584110df82b35af42e"
+ },
+ "compras-1tinta.svg": {
+  "id": "73c549ff2eb6ee8f19115d087a863126",
+  "size": 1857,
+  "sha256": "cf0b3f0de6edd5e728e6119493fdb383d5a0eb85e71e1a6106c19bf941d356b5"
+ },
+ "compras-blanco.svg": {
+  "id": "843da4d713d59644c5089423a238a083",
+  "size": 1834,
+  "sha256": "33e05ad44cdc2addd9d10395d0f47ebfd610fa59a1009d08ad4c09f5ae247929"
+ },
+ "compras-chico.svg": {
+  "id": "f9ac8c317c556d1c2904bb6a4f386f4c",
+  "size": 639,
+  "sha256": "8231ea7c05ab4bc40dde804fd31a2fb3f7e8fe7b4c91ead1c6cc743614dec8f4"
+ },
+ "compras.svg": {
+  "id": "8a931de7e781393762a3593ecc3d564d",
+  "size": 1699,
+  "sha256": "3338261d51ccc241f744662b89795b57cac7afe6ec2ddd61a11fc8ca1df979d4"
+ },
+ "dental-1tinta.svg": {
+  "id": "e905d4b63542c02f251d03ecea1149a7",
+  "size": 1836,
+  "sha256": "38402572d58c088961dce326b968d3735aec0e9ab911865a1abc7cf36eef1c7b"
+ },
+ "dental-blanco.svg": {
+  "id": "51b26c01c790e7b68a41a0c2495ce087",
+  "size": 1823,
+  "sha256": "fcb17ba24641765d3da6697d5be1bbae84b2104804705edcd185aa48baaa2a0c"
+ },
+ "dental-chico.svg": {
+  "id": "8054eed910adf5a60ea6ed098cd39d14",
+  "size": 630,
+  "sha256": "a9a9912a39ba8c3caf7b5b40ef0e2d79f8f6689c1fb058bdf7b0b81b881895da"
+ },
+ "dental.svg": {
+  "id": "8779ddb3babe0b7303da55190680511e",
+  "size": 1688,
+  "sha256": "8156cf31896a1ce56fbd29e7ef31be0c1aa7e8152a28c696c27b8ded853f3ff4"
+ },
+ "ecosistema-1tinta.svg": {
+  "id": "78098b9f1f984244e04d9c87cd9af792",
+  "size": 602,
+  "sha256": "5aa3b4b6b926d0e2f327b9a51f8d281a2576364741ef2cf601c64776bcd9803b"
+ },
+ "ecosistema.svg": {
+  "id": "658a838b02160717aa05da38ae2c19fd",
+  "size": 572,
+  "sha256": "13d2cf1a772cb686a67ed67e63a0abeda104496571499aee7f7dbea1baa1fbf8"
+ },
+ "expediente-1tinta.svg": {
+  "id": "6dad05a5885f0f95aa554a6b16f35d45",
+  "size": 2072,
+  "sha256": "8bc97e2e51d7bec1d3bdaf66d91e2ae0547a669366e2867165966ddba34c864e"
+ },
+ "expediente-blanco.svg": {
+  "id": "dcfd0116edc9514aa274fb82cdc40687",
+  "size": 2059,
+  "sha256": "63763f04d642b44f6f27e15655720c96294c2ed3f9525e55ade1d11441fceb89"
+ },
+ "expediente-chico.svg": {
+  "id": "da6b63ac5ac40fb9d6a98a38e07be834",
+  "size": 869,
+  "sha256": "5f8bea4524a57cfa48284502a685ba7e2d0cb8d3de28dc4451c065f4319307b6"
+ },
+ "expediente.svg": {
+  "id": "bc6b0d540a02186cb43d9decf2e98419",
+  "size": 1912,
+  "sha256": "f02632b7bd7331da403da98e8e2d216ed3e621b4f15eef50714fe645c414cfc5"
+ },
+ "farmacia-1tinta.svg": {
+  "id": "50bb583afa8a1ae528ad6cc51d725e8b",
+  "size": 1597,
+  "sha256": "ec79184009ebfa664dbd72807a92e665b0263f71cd0a98783588740c440755e4"
+ },
+ "farmacia-blanco.svg": {
+  "id": "0ef9fb4545f4220360f51ca77ff3b897",
+  "size": 1584,
+  "sha256": "8ee5a3227dadefba895190002d23c3ec6a2c426de0d17a8200fd6273c654318d"
+ },
+ "farmacia-chico.svg": {
+  "id": "bbc46ba9bf9634052baa282382f89d24",
+  "size": 387,
+  "sha256": "cfb74125d02c5a84e9d94aee674bd747e959333648aaad312a31a1faf40f7a4c"
+ },
+ "farmacia.svg": {
+  "id": "f6e53b73dda287ddc572cf345bc03335",
+  "size": 1449,
+  "sha256": "541134ce82cb22132252766998616db9feb44a057a8c9e232f3825c80c18a395"
+ },
+ "grupos-1tinta.svg": {
+  "id": "659fcb8575c5d31d645e3cef0b66561c",
+  "size": 2038,
+  "sha256": "5476053b6d78bf80a564d654d47b761ae4840e5b8e917b661bc9801706d9fe4f"
+ },
+ "grupos-blanco.svg": {
+  "id": "7fae4967aede1ba66d0237e67267c8ce",
+  "size": 1995,
+  "sha256": "fd65eeaca0822355dcb9e059b46c3a40054d86d6e679e2dc00f3357079b8e843"
+ },
+ "grupos-chico.svg": {
+  "id": "095e4cbef08683c1c5afd18db0a303b7",
+  "size": 802,
+  "sha256": "2c1c2b0697a55475437f4618c95d25456fff7093c53c10cdc463875d8992255e"
+ },
+ "grupos.svg": {
+  "id": "2a6042de9117bbcb938861565c59b6fe",
+  "size": 1860,
+  "sha256": "2f23c64dfa9dd802be370c6622bc6da2bf7095e68b4d98a6c6c31acdb5c4a44d"
+ },
+ "impulsa-1tinta.svg": {
+  "id": "3be26c6944f70fc088e49a6d50154acf",
+  "size": 2000,
+  "sha256": "a9c4a5eef7d4fdd4acc60a1aacda1f6e9e53917729f02895868b30ded021aa61"
+ },
+ "impulsa-blanco.svg": {
+  "id": "393957f45dab9195fb859c7fc7434268",
+  "size": 1967,
+  "sha256": "2b1448fc90ea1953a691df19d533cf45d95de5a8309baf9f8c26170352b0d0c7"
+ },
+ "impulsa-chico.svg": {
+  "id": "04d3104b60047cb74cefe927cc879e18",
+  "size": 772,
+  "sha256": "cea50c812c6bf0266298d5b8631d54fe9ae66e04cf4a5b289172d38a35f05839"
+ },
+ "impulsa.svg": {
+  "id": "dce0b08f8855e5a9c34ae551b532d22c",
+  "size": 1832,
+  "sha256": "2dbb09c5d3048755032d1addc22f9013ff5b2fc8c6e56d72f37bb13a3d39d0f4"
+ },
+ "medicalmanik-1tinta.svg": {
+  "id": "10e0d9c43f51aab6ad8dce8cc3e51612",
+  "size": 1384,
+  "sha256": "81f35004f1dbe7e5ada9e8c436f60a3cdc4b077c11e43fdeacacde0a96aaf122"
+ },
+ "medicalmanik-logotipo-1tinta.svg": {
+  "id": "ca2148430bce5ac54b45482e8804040f",
+  "size": 8099,
+  "sha256": "1bdc160592e0afcf6b07ccc9044174572fc982aa9ec3a3722c3847facb15930b"
+ },
+ "medicalmanik-logotipo-blanco.svg": {
+  "id": "0a5e8bc69c80de4855461ea4ebf71a25",
+  "size": 8089,
+  "sha256": "b9abe1fc8b819024e4b275125040c0b335e076432cc32dd14847461cb74069a9"
+ },
+ "medicalmanik-logotipo.svg": {
+  "id": "154ed31299333703adc7aa731cccad18",
+  "size": 8092,
+  "sha256": "b356aa316183365924804e8c842772c6c05fdba4a529aabd44101f622a87d82b"
+ },
+ "medicalmanik.svg": {
+  "id": "73f929ef341e5fb4e2afdfe74f99250b",
+  "size": 1376,
+  "sha256": "cd2c6580afb0d01a6c2dfef46628e4d180ad33ba248a099794baf4596ca15b63"
+ }
+}

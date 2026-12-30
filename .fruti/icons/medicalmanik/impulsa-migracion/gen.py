@@ -4,7 +4,7 @@
 # Uso: python3 gen.py → guia.html
 import os, json, html
 D = os.path.dirname(os.path.abspath(__file__)); M = os.path.join(D, '..')
-T = json.load(open(os.path.join(M, 'design-system/project/tokens.json')))
+T = json.load(open(os.path.join(M, 'design-system/tokens-2026-11-05.json')))
 V = {}
 for g in ('color', 'radius', 'shadow', 'layout', 'spacing'):
     for x in T[g]['tokens']: V[x['name']] = x['value']

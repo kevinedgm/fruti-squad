@@ -14,13 +14,28 @@ upsert('layout', 'sidebar-width', '264px', 'Barra lateral desplegada de las apps
 upsert('layout', 'rail-width', '72px', 'Barra lateral plegada (riel): solo iconos.')
 upsert('layout', 'content-narrow', '1120px', 'Ancho máximo del contenido en apps pequeñas (2 o 3 secciones, con pestañas).')
 upsert('layout', 'footer-height', '44px', 'Pie de cada app, dentro de la columna de contenido.')
-upsert('layout', 'bp-cajon', '1024px', 'Por debajo, la barra lateral se vuelve cajón.')
-upsert('layout', 'bp-celular', '640px', 'Por debajo, búsqueda como icono, sello sin nombre y tablas en filas.')
+upsert('layout', 'bp-cajon', '1024px', 'Por debajo, la barra lateral se vuelve cajón y la búsqueda baja a la página.')
+upsert('layout', 'bp-celular', '640px', 'Por debajo, tablas en filas y acciones a todo el ancho.')
 json.dump(T, open(tp, 'w'), indent=1, ensure_ascii=False)
 
 s = importlib.util.spec_from_file_location('shr', os.path.join(M, 'shell-r02/gen.py')); S = importlib.util.module_from_spec(s); s.loader.exec_module(S)
 CSS = S.HTML.split('<style>', 1)[1].split('</style>', 1)[0]
 JS = S.JS
+# Barra aprobada el 2026-12-29 (barra_app.py) en lugar de la de la ronda, que se conserva como se evaluó
+import sys; sys.path.insert(0, D); import barra_app as BA
+_i = JS.index('  <a class="sh-marca"'); _j = JS.index('</a>', _i) + 4
+JS = JS[:_i] + '  ${B[app]}' + JS[_j:]
+_i = JS.index('   <button type="button" class="ibtn sh-eco"'); _j = JS.index('</div></header>', _i)
+JS = JS[:_i] + '   <button type="button" class="ibtn ba-apps" aria-label="Todas las aplicaciones" aria-haspopup="true">' + BA.CUADRITOS + '</button>${U[app]}' + JS[_j:]
+_a = '  <section class="sh-trab"'; assert JS.count(_a) == 1  # en celular la búsqueda baja a la página
+JS = JS.replace(_a, '''  ${a.busca?`<div class="sh-bus2"><span class="bus">${ico('search')}<input class="in" type="search" aria-label="${a.busca}" placeholder="${a.busca}"></span></div>`:''}\n''' + _a)
+_u = {'expediente': BA.pildora('Dra. Laura M.', 'Médica', 'dra'), 'agenda': BA.pildora('Ana R.', 'Asistente', 'equipo'), 'impulsa': BA.pildora('Dra. Laura M.', 'Médica', 'dra')}
+JS, _n = re.subn(r',S=\{.*?\};\n', ';\n', JS, count=1); assert _n == 1
+JS = 'const B=' + json.dumps({k: BA.marca(k) for k in _u}, ensure_ascii=False) + ',U=' + json.dumps(_u, ensure_ascii=False) + ';\n' + JS
+CSS = CSS.replace('--app-expediente-soft', '--manik-soft') + BA.CSS + '''.sh-nav{gap:6px;padding:0 16px 0 10px}.sh-bus{max-width:400px;margin-left:16px}.sh-der{gap:6px}.sh-bus2{display:none}.sh-lupa{display:none!important}.in::placeholder{text-overflow:ellipsis}.in{text-overflow:ellipsis}.sh-badge{top:1px;right:0}
+@container (max-width:1023px){.sh-bus{display:none}.sh-bus2{display:block}}
+@container (max-width:680px){.sh-nav{height:62px;gap:2px;padding:0 10px 0 4px}.sh-der{gap:0}.sh,.sh.riel{grid-template-rows:62px minmax(0,1fr)}.sh.pequena{grid-template-rows:62px auto minmax(0,1fr)}}
+@container (max-width:340px){.sh-nav{padding-right:4px}}'''
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap">'
 FIT = '''<script>(function(){const m=document.getElementById('marco');function fit(){const s=Math.min((innerWidth-32)/1180,(innerHeight-32)/760,1);m.style.zoom=s}fit();addEventListener('resize',fit)})();</script>'''
 
@@ -37,8 +52,8 @@ comps = {
 - **Rejilla:** barra superior de `header-height` a todo el ancho; debajo, `sidebar-width` (264 px) o `rail-width` (72 px) y la columna de contenido, que se desplaza sola.
 - **Contenido:** migas «Módulo › Submódulo» cuando hay submódulo; encabezado de página (`title-1`, una línea de contexto en «muted», acciones a la derecha: secundaria y luego la principal); área de trabajo en «surface» con borde «line» y `radius-2xl`.
 - **Pie** (`footer-height`, 44 px) dentro de la columna de contenido: app y versión, estado del sistema, aviso de privacidad, soporte; 13 px en «muted».
-- **Tableta** (< `bp-cajon`): la barra lateral es un cajón desde la izquierda con botón de menú en la barra superior; velo `scrim`; se cierra con X, Esc o tocando fuera y el foco vuelve al botón.
-- **Celular** (< `bp-celular`): búsqueda como icono, sello sin nombre, acciones de página a todo el ancho, tablas en filas de dos líneas.
+- **Tableta** (< `bp-cajon`): la barra lateral es un cajón desde la izquierda con botón de menú en la barra superior; velo `scrim`; se cierra con X, Esc o tocando fuera y el foco vuelve al botón. La búsqueda baja a la página, encima del área de trabajo.
+- **Celular** (< `bp-celular`): la barra queda con menú, sello, nombre, avisos, aplicaciones y avatar; acciones de página a todo el ancho, tablas en filas de dos líneas.
 - **Enlace «Saltar al contenido»** como primer elemento enfocable.
 - **¿Qué navegación?** Se cuentan destinos, no acciones: 2 o 3 → AppPequena (pestañas); 4 a 7 → BarraLateral plana; módulos con submódulos → BarraLateral por módulos. Nunca tres niveles.'''),
  'BarraLateral': ('Navegación', 470, preview('Navegación', 470, 'expediente', True,
@@ -69,20 +84,20 @@ for name, (grp, h, html, md) in comps.items():
 
 # EncabezadoApp: suma el botón de menú y el comportamiento por ancho
 ep = os.path.join(P, 'components', 'EncabezadoApp', 'README.md'); E = open(ep).read()
-NOTA = '\n- **Por ancho (2026-11-05):** por debajo de `bp-cajon` aparece a la izquierda el botón de menú que abre el cajón de la barra lateral (`aria-expanded`, `aria-controls`); por debajo de `bp-celular` la búsqueda pasa a botón con lupa y el sello va sin nombre. El nombre y el rol del usuario se ocultan por debajo de `bp-cajon`; el avatar queda.\n'
-if 'Por ancho (2026-11-05)' not in E: E = E.rstrip('\n') + '\n' + NOTA
+NOTA = '\n- **Menú:** en las apps con barra lateral, el botón de menú solo aparece por debajo de `bp-cajon` y abre el cajón (`aria-expanded`, `aria-controls`). En las apps pequeñas no hay menú: sus secciones son pestañas.\n- **Búsqueda por debajo de `bp-cajon`:** baja a la página, encima del área de trabajo, para que en la barra quepa el nombre de la app.\n'
+if '**Menú:** en las apps' not in E: E = E.rstrip('\n') + '\n' + NOTA
 open(ep, 'w').write(E)
 
 rp = os.path.join(P, 'README.md'); R = open(rp).read()
 SEC = '''## App shell (aprobado 2026-11-05)
 
-Un mismo esqueleto en las siete apps y dos formas de navegar según su tamaño. Ronda: `../../shell-r02/`.
+Un mismo esqueleto en todas las apps y dos formas de navegar según su tamaño. Ronda: `../../shell-r02/`.
 
 - **Componentes:** EncabezadoApp, AppShell, BarraLateral y AppPequena.
 - **¿Qué navegación?** Se cuentan destinos, no acciones: 2 o 3 → pestañas (AppPequena); 4 a 7 → barra lateral plana; módulos con submódulos → barra lateral por módulos. Dos niveles como máximo.
 - **Barra lateral** de 264 px (riel de 72), submódulos desplegables sin icono colgando de una línea guía, la página actual en «manik-soft» con `aria-current`.
 - **Pie** de 44 px dentro de la columna de contenido.
-- **Tableta:** cajón con velo. **Celular:** búsqueda como icono, tablas en filas.
+- **Tableta:** cajón con velo y búsqueda dentro de la página. **Celular:** además, barra compacta y tablas en filas.
 - **Apps pequeñas:** pestañas bajo la barra superior y contenido centrado a 1120 px.
 
 '''

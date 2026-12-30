@@ -1,7 +1,7 @@
 {
   "ecosistema": "Ecosistema Manik",
   "empresa": "MedicalManik",
-  "patron_nombre": "<Producto>Manik, producto en 400 y Manik en 600",
+  "patron_nombre": "<Producto>Manik, producto en 600 y Manik en 400",
   "linea": "#F8FAFD",
   "acento_marca": {
     "hex": "#009BB0",
@@ -75,32 +75,7 @@
     "m": "la del logotipo, completa; desde 24 px",
     "separacion_piezas": 4.5,
     "radio": "21 % del lado",
-    "madre_degradado": [
-      [
-        0.25,
-        "#1D4B9D"
-      ],
-      [
-        0.4,
-        "#2467AE"
-      ],
-      [
-        0.51,
-        "#2F7DB8"
-      ],
-      [
-        0.66,
-        "#3C9EC4"
-      ],
-      [
-        0.8,
-        "#4AC0D3"
-      ],
-      [
-        1,
-        "#4DC5D5"
-      ]
-    ],
+    "madre": "sólido, igual que en el logotipo (2026-12-30)",
     "barra": "#FFFFFF"
   }
 }

@@ -11,10 +11,10 @@ MedicalManik es la aplicación principal y el sello madre. Las demás la complem
 
 ## Reglas
 1. El cuadro y la M son los del logotipo: no se recortan, tapan ni deforman. Las piezas que los rodean dicen qué app es.
-2. El cuadro va en azul sólido #234899 con la M en #F8FAFD (8.17:1); el objeto, en cian #009BB0 (3.33:1 con blanco). El degradado es solo de MedicalManik.
+2. El cuadro va en azul sólido #234899 con la M en #F8FAFD (8.17:1); el objeto, en cian #009BB0 (3.33:1 con blanco). El logotipo y el sello madre también son sólidos (decidido el 2026-12-30); el degradado queda solo como fondo de comunicación.
 3. Ninguna app tiene color propio: se distinguen por el objeto y el nombre, siempre juntos.
 4. Las piezas que siguen el contorno se separan 4.5 de 100 del cuadro.
-5. Nombre: producto en 400 y «Manik» en 600: Agenda**Manik**. «Suscripciones y facturación» no lleva «Manik». Sus archivos se llaman `compras*` para no romper rutas; reúne suscripciones, paquetes y facturación.
+5. Nombre: producto en 600 y «Manik» en 400, como manda el manual: **Agenda** Manik. «Suscripciones y facturación» no lleva «Manik». Sus archivos se llaman `compras*` para no romper rutas; reúne suscripciones, paquetes y facturación.
 6. Sobre azul oscuro va `-blanco`: el azul sólido ahí se pierde (1.95:1 con #0F1C3F).
 7. El cian #009BB0 no va en texto pequeño ni en botones.
 8. Administración es interna: no aparece en el selector.
@@ -23,6 +23,6 @@ MedicalManik es la aplicación principal y el sello madre. Las demás la complem
 
 ## Pendiente
 - Falta saber si Dental reemplaza a Expediente.
-- Llevar los sellos al sistema de diseño, la guía del ecosistema y las pantallas de Inicio (todavía muestran los anteriores). Sus generadores leen esta carpeta: al regenerarlos toman los nuevos.
+- Llevar los sellos a la guía del ecosistema, los correos y las pantallas de Inicio (todavía muestran los anteriores). Sus generadores leen esta carpeta: al regenerarlos toman los nuevos.
 - La tipografía original de la palabra MedicalManik no está identificada; los nombres de apps usan Outfit.
 - No probados con personas ni en teléfono real.

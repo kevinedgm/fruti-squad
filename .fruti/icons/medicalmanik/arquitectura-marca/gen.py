@@ -13,7 +13,7 @@ PIN = uri('manik-final/svg/simbolo.svg'); LOGO = uri('final/svg/medicalmanik-log
 IA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5c.45 4.2 3.8 7.55 8 8-4.2.45-7.55 3.8-8 8-.45-4.2-3.8-7.55-8-8 4.2-.45 7.55-3.8 8-8z" fill="#5FD3E2"/><path d="M19 2c.2 1.6 1.4 2.8 3 3-1.6.2-2.8 1.4-3 3-.2-1.6-1.4-2.8-3-3 1.6-.2 2.8-1.4 3-3z" fill="#5FD3E2"/></svg>'
 
 # Fondos de las apps (2026-11-12): valores leídos del sistema de diseño del Ecosistema (fuente única), no copiados.
-TK = {t['name']: t['value'] for t in json.load(open(os.path.join(M, 'design-system/project/tokens.json')))['color']['tokens']}
+TK = {t['name']: t['value'] for t in json.load(open(os.path.join(M, 'design-system/tokens-2026-11-05.json')))['color']['tokens']}
 def _rgb(h): return [int(h[i:i+2], 16) for i in (1, 3, 5)]
 def _lum(h):
     c = [x / 255 for x in _rgb(h)]; c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]; return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]

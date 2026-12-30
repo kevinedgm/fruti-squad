@@ -49,6 +49,6 @@ Pedido: «el diseño de superficies para todo el ecosistema (colores de superfic
 ## Sellos nuevos (2026-12-30)
 Aprobado: cuadro azul con la M y todo el objeto en cian. Base: el manual que envió el usuario (versión del 9 de noviembre), no la edición intermedia de diciembre.
 - Cambian: sección Ecosistema (ocho sellos, versión sobre oscuro, 5 reglas), tabla «Interfaz y productos», reglas de superficies, cabecera y botón de correos (azul en vez de color de producto), cambios y pendientes. Se retira la Alternativa B.
-- El logotipo y el sello madre siguen sólidos, como en ese manual: copias en `img/`, porque `../final/svg/medicalmanik*.svg` llevan degradado. Contradicción por resolver.
+- El logotipo y el sello madre siguen sólidos, como en ese manual: copias en `img/`, porque `../final/svg/medicalmanik*.svg` llevan degradado. Resuelto el 2026-12-30: queda sólido, y `final/` ya no lleva degradado.
 - Corregido: a 320 px la firma de correo desbordaba la página.
 - Artifact público 9CXk9mHzwGdy8bow3Q9VsV actualizado el 2026-12-30 (versión 1798645313-310f).

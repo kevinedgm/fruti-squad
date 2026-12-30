@@ -6,5 +6,5 @@ Botón: la acción principal es azul Manik en TODAS las apps, sin importar el co
 - **Estados.** Hover: «manik-hover» en el primario; «surface-soft» en secundario, terciario e icono; «error-soft» en el destructivo. Presionado: «surface-pressed» o sombra interior. Foco: anillo «focus» 2 px con 2 px de separación. Cargando: icono girando a la izquierda, mismo ancho, `aria-busy`, no se puede pulsar dos veces. Deshabilitado: «surface-soft», borde «line», texto «muted» (5.98:1), sin color de acción, `aria-disabled`.
 - **Tamaños.** `control-height` 44 px en todo. `control-height-compact` 36 px solo en filas de tabla y barras de filtros.
 - **El botón principal de un formulario nunca se deshabilita:** se pulsa y el formulario dice qué falta.
-- Por qué no el color del producto: Farmacia, Compras y Grupos se parecen a éxito, aviso y error; un botón verde o rojo diría otra cosa. El mismo botón en todas las apps evita reaprender al cambiar de app.
+- El cian de los sellos nunca es botón. El mismo botón en todas las apps evita reaprender al cambiar de app.
 - El consumidor provee: verbo + objeto, estado de carga y `aria-disabled`.

@@ -54,7 +54,7 @@ comps['Boton'] = ('Acciones', 192, page('Acciones', 192,
 - **Estados.** Hover: «manik-hover» en el primario; «surface-soft» en secundario, terciario e icono; «error-soft» en el destructivo. Presionado: «surface-pressed» o sombra interior. Foco: anillo «focus» 2 px con 2 px de separación. Cargando: icono girando a la izquierda, mismo ancho, `aria-busy`, no se puede pulsar dos veces. Deshabilitado: «surface-soft», borde «line», texto «muted» (5.98:1), sin color de acción, `aria-disabled`.
 - **Tamaños.** `control-height` 44 px en todo. `control-height-compact` 36 px solo en filas de tabla y barras de filtros.
 - **El botón principal de un formulario nunca se deshabilita:** se pulsa y el formulario dice qué falta.
-- Por qué no el color del producto: Farmacia, Compras y Grupos se parecen a éxito, aviso y error; un botón verde o rojo diría otra cosa. El mismo botón en todas las apps evita reaprender al cambiar de app.
+- El cian de los sellos nunca es botón. El mismo botón en todas las apps evita reaprender al cambiar de app.
 - El consumidor provee: verbo + objeto, estado de carga y `aria-disabled`.''')
 
 # ---------- Campo ----------
@@ -158,7 +158,7 @@ for name, (grp, h, html, md) in comps.items():
 rp = os.path.join(P, 'README.md'); R = open(rp).read()
 SEC = '''## Controles, formularios y diálogos (aprobado 2026-11-05)
 
-Una sola familia para las siete apps: lo que cambia por app es el sello y el nombre; todo lo que se toca usa el azul Manik, 44 px, `radius-md` y el mismo foco. Rondas: `../../controles-r01/` y `../../formularios-r01/`.
+Una sola familia para todas las apps: lo que cambia por app es el sello y el nombre; todo lo que se toca usa el azul Manik, 44 px, `radius-md` y el mismo foco. Rondas: `../../controles-r01/` y `../../formularios-r01/`.
 
 - **Componentes:** Boton, Campo, Casilla, OpcionUnica, Interruptor, ControlSegmentado, ChipFiltro, Dialogo y el patrón Formulario.
 - **Deshabilitado** (todas las piezas): «surface-soft», borde «line», texto «muted»; sin color de acción. Se dice por qué cerca del control.
