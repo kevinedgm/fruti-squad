@@ -10,14 +10,19 @@ function menu(a){return a.nav.map(([i,t,n,sub],k)=>{const tip=`<span class="sh-t
  return `<li><button type="button" class="sh-it${ab?' padre':''}" aria-expanded="${ab&&!riel}" data-g="${k}" aria-label="${t}">${ico(i)}<span class="sh-tx">${t}</span>${ab&&!riel?'':cnt(p)}${ico('chev','ico sh-ch')}${tip}</button><ul class="sh-sub" id="sm-${k}"${ab?'':' hidden'}>${subs(t,sub)}</ul></li>`}).join('')}
 const subs=(t,sub)=>sub.map(([s,c])=>`<li><a href="#" class="sh-it" data-m="${t}" data-s="${s}"${act[0]===t&&act[1]===s?' aria-current="page"':''}><span class="sh-tx">${s}</span>${c?`<span class="sh-cnt" aria-label="${c} pendientes">${c}</span>`:''}</a></li>`).join('');
 const busca=(a,c)=>a.busca?`<div class="${c}"><span class="bus">${ico('search')}<input class="in" type="search" aria-label="${a.busca}" placeholder="${a.busca}"></span></div>`:'';
+const CONALERGIA=['expediente','farmacia','dental'];
+const franja=l=>l===null?`<div class="al fal">${ico('warn')}<span>Alergias sin registrar</span></div>`:l.length?`<div class="al si">${ico('stop')}<span>${l.length>1?'Alergias':'Alergia'}: ${l.join(', ')}</span></div>`:`<div class="al no">${ico('ok')}<span>Sin alergias conocidas</span></div>`;
+function ficha(n){const p=PC[n];return `${franja(p.al)}<div class="fic"><p>${p.d}</p>${p.al===null?'<button type="button" class="btn b2" data-dice="Registrar alergias">Registrar alergias</button>':''}
+ <h4>Últimos signos vitales</h4><dl class="sig">${p.s.map(([t,v,m])=>`<div><dt>${t}</dt><dd>${v} <small>${m}</small></dd></div>`).join('')}</dl><h4>Última consulta</h4><p>${p.c}</p></div>`}
 function contenido(a,tit,propia){
  const pie=a.n+(app==='compras'||app==='administracion'?'':' Manik');
  const est=([e,t])=>`<span class="sh-est" style="background:var(--${e}-soft);color:var(--on-${e}-soft)">${ico(EI[e])}${t}</span>`;
  let caja;
  if(modo==='carga')caja=`<div class="vac" style="justify-items:stretch;text-align:left;gap:26px;padding:28px 16px" role="status" aria-label="Cargando ${tit}">${[72,58,80,64].map(w=>`<span class="hue b" style="width:${w}%"></span>`).join('')}</div>`;
  else if(modo==='vacio')caja=`<div class="vac">${ico(a.nav.find(x=>x[0]&&x[1]===act[0])[0])}<h2>Todavía no hay nada aquí</h2><p>Cuando haya registros en «${tit}», aparecerán en esta lista.</p>${propia?`<button type="button" class="btn b2" data-dice="${a.cta}">${a.cta}</button>`:''}</div>`;
+ else if(PC[act[1]])caja=ficha(act[1]);
  else if(!propia)caja=`<div class="vac">${ico(a.nav.find(x=>x[1]===act[0])[0])}<h2>Aquí va «${tit}»</h2><p>Cada app pone su contenido. La barra, el menú y el pie no cambian.</p></div>`;
- else caja=`<table><thead><tr>${a.cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${a.filas.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td><td class="num">${f[2]}</td><td>${est(f[3])}</td></tr>`).join('')}</tbody></table>`;
+ else caja=`<table><thead><tr>${a.cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${a.filas.map(f=>`<tr><td>${CONALERGIA.includes(app)?`<button type="button" class="lnk" data-pac="${f[0]}">${f[0]}</button>`:f[0]}</td><td>${f[1]}</td><td class="num">${f[2]}</td><td>${est(f[3])}</td></tr>`).join('')}</tbody></table>`;
  return `<div class="sh-main">${modo==='corte'?`<div class="corte" role="status">${ico('warn')}<span>Sin conexión. Lo que ves puede no estar al día.</span><button type="button" class="btn c b2" id="reint">Reintentar</button></div>`:''}
  <div class="sh-pag" id="contenido" tabindex="-1" role="region" aria-label="Contenido">${act[1]?`<nav class="sh-migas" aria-label="Ubicación"><span>${act[0]}</span>${ico('chevr')}<span aria-current="page">${act[1]}</span></nav>`:''}
  <div class="sh-cab"><div><h3 class="t" style="font:600 24px/32px var(--font-display);letter-spacing:-.01em">${tit}</h3>${propia&&modo!=='carga'&&modo!=='vacio'?`<p>${a.sub}</p>`:''}</div>${propia?`<div class="fila"><button type="button" class="btn b2" data-dice="Exportar">${ico('download')}<span>Exportar</span></button><button type="button" class="btn b1" data-dice="${a.cta}">${ico('plus')}<span>${a.cta}</span></button></div>`:''}</div>
@@ -38,7 +43,7 @@ function render(foco){
 /* un solo mecanismo para todo lo que flota */
 let pan=null,dueno=null;
 function cierra(foco){if(!pan)return;pan.remove();pan=null;if(dueno?.isConnected){dueno.setAttribute('aria-expanded','false');if(foco)dueno.focus()}}
-function abre(b,html,nombre,lado){const mismo=dueno===b&&pan;cierra();if(mismo)return;dueno=b;pan=document.createElement('div');pan.className='pan '+(lado?'lado':'der');pan.setAttribute('role','group');pan.setAttribute('aria-label',nombre);pan.innerHTML=html;
+function abre(b,html,nombre,lado){const mismo=dueno===b&&pan;cierra();if(mismo)return;dueno=b;pan=document.createElement('div');pan.className='pan '+(lado?'lado':'der');pan.setAttribute('role','group');pan.setAttribute('aria-label',nombre);pan.innerHTML=html;if(!lado){const h=$('.sh-nav').offsetHeight;pan.style.top=h-6+'px';pan.style.maxHeight=`calc(100% - ${h+8}px)`}
  if(lado){const r=b.getBoundingClientRect(),s=sh.getBoundingClientRect(),abajo=lado==='abajo';pan.style.left=(abajo?r.left-s.left:r.right-s.left+10)+'px';pan.style.top=(abajo?r.bottom-s.top+6:r.top-s.top)+'px';if(abajo&&!esRiel())pan.style.width=r.width+'px'}
  sh.append(pan);b.setAttribute('aria-expanded','true');$('a,button',pan)?.focus({preventScroll:true})}
 const esRiel=()=>riel&&marco.clientWidth>=1024;
@@ -52,6 +57,7 @@ sh.addEventListener('click',e=>{const b=e.target.closest('a,button');if(!b){if(e
  if(b.classList.contains('sh-salto'))$('#contenido').focus();
  else if(b.classList.contains('ba-casa')){cierra();dice('El sello y MedicalManik llevan al inicio de MedicalManik.')}
  else if(d.dice){cierra(true);dice(`En la app real, esto abre «${d.dice}».`)}
+ else if(d.pac){act=[A[app].nav.some(x=>x[1]==='Pacientes')?'Pacientes':act[0],d.pac];cierra();render('#contenido')}
  else if(d.ir){cierra();irA(d.ir)}
  else if(d.lug){lugar=+d.lug;const c=sh.classList.contains('cajon');cierra();render();if(c)cajon(true);$('#blug').focus();dice(`Ahora ves los datos de ${A[app].lugares[lugar]}.`)}
  else if(d.m){act=d.s?[d.m,d.s]:[d.m];cierra();render('#contenido')}

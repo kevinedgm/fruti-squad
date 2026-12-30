@@ -20,3 +20,7 @@ Fuentes: https://developer.apple.com/design/human-interface-guidelines/accessibi
 | Menos movimiento | Cumple | `prefers-reduced-motion` respetado. | |
 | Acciones destructivas | Cumple | Confirmación con pregunta, consecuencia y «Cancelar». | |
 | Color acompañado | Cumple | Icono y palabra en todos los estados. | |
+
+## Corregido (2026-12-30), en la guía y el shell r03
+Área segura, letra en `rem`, más contraste, área táctil y `:hover`. Comprobado con letra al 100 y 130 % a 320, 360, 390 y 1360 px, y al 200 % a 390 y 1360 px, sin desbordes. El área segura se probó simulando 47 y 34 px, no en un iPhone. A 320 px los iconos de la barra miden 40 de ancho.
+Siguen abiertos: regla de «atrás», navegación principal en celular y contadores bajo 13 px.

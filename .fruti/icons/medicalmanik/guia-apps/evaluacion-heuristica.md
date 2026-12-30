@@ -25,5 +25,5 @@ Además: los contadores del menú y de la campana van a 11 y 12 px, bajo el piso
 - 1 y 3: icono girando al guardar; aviso breve con «Deshacer».
 - 4: iconos de estados vacíos y barras de espacio en gris; regla del azul acotada.
 - 5 y 10: el interruptor dice su estado y toda la fila lo acciona; el botón deshabilitado dice por qué.
-- Sin arreglar: 7 (atajos), contadores de 11 y 12 px y botones de 38 px de ancho en la barra de celular.
-- Pendiente de llevar al sistema de diseño (`Estado`, `CabeceraPaciente`) y al shell r03: hoy todavía dicen alergia en píldora.
+- Sin arreglar: 7 (atajos), contadores de 11 y 12 px.
+- Pendiente de llevar al sistema de diseño (`Estado`, `CabeceraPaciente`): hoy todavía dicen alergia en píldora. El shell r03 ya tiene la franja.

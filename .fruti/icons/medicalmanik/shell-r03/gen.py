@@ -2,17 +2,17 @@
 import os, re, json, sys
 D = os.path.dirname(os.path.abspath(__file__)); M = D + '/../'; sys.path[:0] = [D, M + 'design-system']
 sys.dont_write_bytecode = True
-import barra_app as BA; from apps import APPS, QUIEN
+import barra_app as BA, ajustes as AJ; from apps import APPS, QUIEN, PACIENTES
 BA.NOMBRE['administracion'] = 'Administración'; BA.AIRE['administracion'] = .015
 src = open(M + 'design-system/project/components/AppShell/preview.html').read()
-I = json.loads(re.search(r'\bI=(\{.*?\});\n', src, re.S)[1]); I['yo'] = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'; I['salir'] = '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+I = json.loads(re.search(r'\bI=(\{.*?\});\n', src, re.S)[1]); I['stop'] = '<path d="M12 16h.01"/><path d="M12 8v4"/><path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/>'; I['yo'] = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'; I['salir'] = '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
 u = lambda n: BA.uri(f'final/svg/{n}.svg')
 B = {k: BA.marca(k) for k in APPS}; B['administracion'] = B['administracion'].replace('class="ba-id', 'class="ba-id adm')
 for k, a in APPS.items(): a['n'] = BA.NOMBRE[k]
 Q = {}
 for k, (n, rol, av, apps, perfil) in QUIEN.items():
     BA.AVATAR[k] = BA.uri(av); Q[k] = dict(n=n, rol=rol, av=BA.AVATAR[k], apps=apps, perfil=perfil, pill=BA.pildora(n, rol, k))
-datos = f"const A={json.dumps(APPS, ensure_ascii=False)},Q={json.dumps(Q, ensure_ascii=False)},B={json.dumps(B, ensure_ascii=False)},I={json.dumps(I)},SE={json.dumps({k: u(k) for k in [*APPS, 'medicalmanik']})},PAL={json.dumps(BA.PALABRA)},CU={json.dumps(BA.CUADRITOS)};\n"
+datos = f"const PC={json.dumps(PACIENTES, ensure_ascii=False)},A={json.dumps(APPS, ensure_ascii=False)},Q={json.dumps(Q, ensure_ascii=False)},B={json.dumps(B, ensure_ascii=False)},I={json.dumps(I)},SE={json.dumps({k: u(k) for k in [*APPS, 'medicalmanik']})},PAL={json.dumps(BA.PALABRA)},CU={json.dumps(BA.CUADRITOS)};\n"
 def seg(nom, attr, ops, cls=''):
     return f'<div class="seg {cls}" role="radiogroup" aria-label="{nom}">' + ''.join(f'<button type="button" role="radio" data-{attr}="{k}" aria-checked="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}">{t}</button>' for i, (k, t) in enumerate(ops)) + '</div>'
 ap8 = ''.join(f'<button type="button" role="radio" data-app="{k}" aria-checked="{str(i == 0).lower()}" tabindex="{0 if i == 0 else -1}"><img src="{u(k)}" alt="">{a["n"]}</button>' for i, (k, a) in enumerate(APPS.items()))
@@ -29,9 +29,9 @@ def men(k, a):
     n = len(a['nav']); tipo = f'{n} pestañas, sin barra lateral' if n < 4 else ('Barra lateral con submenús' if any(x[3] for x in a['nav']) else f'Barra lateral, {n} secciones')
     est = 'aprobado' if k in ('expediente', 'agenda', 'impulsa') else 'por confirmar'
     return f'<div class="men"><h3>{im(k, 36)}{a["n"]}</h3><p>{tipo} · {est}</p><ul>' + ''.join(f'<li>{x[1]}' + (f'<small>{", ".join(s[0] for s in x[3])}</small>' if x[3] else '') + '</li>' for x in a['nav']) + '</ul></div>'
-html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App shell de las ocho apps · MedicalManik</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Lexend:wght@300..700&display=swap"><style>{open(D + "/base.css").read()}{open(D + "/shell.css").read()}</style></head><body><main class="pag">
-<header><h1>Una sola estructura para las ocho apps</h1><p>La barra, el menú, los paneles y el pie son iguales en todas. Solo cambian el sello, el nombre, las secciones y el contenido. Todo lo de abajo se puede tocar.</p></header>
+html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>App shell de las ocho apps · MedicalManik</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Lexend:wght@300..700&display=swap"><style>{AJ.css("".join(open(D + f"/{c}.css").read() for c in ("base", "shell", "ajustes")))}</style></head><body><main class="pag">
+<header><h1>Una sola estructura para las ocho apps</h1><p>La barra, el menú, los paneles y el pie son iguales en todas. Solo cambian el sello, el nombre, las secciones y el contenido. Todo lo de abajo se puede tocar: en Expediente, Farmacia y Dental, abre un paciente para ver sus alergias.</p></header>
 <section aria-label="Demostración"><div class="mandos"><div class="apps8" role="radiogroup" aria-label="App">{ap8}</div>
 <div class="segs">{seg("Ancho de pantalla", "ancho", [("esc", "Computadora"), ("tab", "Tableta"), ("cel", "Celular")], "solo-ancho")}{seg("Estado del contenido", "modo", [("normal", "Con datos"), ("carga", "Cargando"), ("vacio", "Vacío"), ("corte", "Sin conexión")])}</div></div>
 <div class="sh-marco" id="marco" data-ancho="esc"><div class="sh" id="sh"></div></div><div class="dice" id="dice" role="status"></div></section>
@@ -39,4 +39,4 @@ html = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 <ul class="no"><li>No se repite el logo en la barra lateral, el pie ni el título de la página.</li><li>No se cambia el color del sello para distinguir una app: la distinguen el objeto y el nombre.</li><li>El sello no se usa como botón de acción ni como icono de una sección.</li></ul></section>
 <section><h2>El menú de cada app</h2><p>Con dos o tres secciones se usan pestañas. Con cuatro o más, barra lateral. Los que dicen «por confirmar» son mi propuesta.</p><div class="mens">{"".join(men(k, a) for k, a in APPS.items())}</div></section>
 </main><script>{datos}{open(D + "/shell.js").read()}</script></body></html>'''
-open(D + '/shell.html', 'w').write(html); print(len(html))
+html = AJ.letra(html); open(D + '/shell.html', 'w').write(html); print(len(html))

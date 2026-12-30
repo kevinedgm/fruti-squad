@@ -43,3 +43,11 @@ QUIEN = {  # nombre, rol, avatar, apps con acceso, ¿perfil en el directorio?
  'alex': ('Alex M.', 'Administra el grupo', 'avatares-r01/svg/neutro-mini.svg', ['agenda', 'compras', 'grupos'], False),
  'interno': ('Alex M.', 'Equipo MedicalManik', 'avatares-r01/svg/neutro-mini.svg', ['administracion'], False),
 }
+
+# Pacientes ficticios. al: lista de alergias, [] = sin alergias conocidas, None = nadie lo ha preguntado.
+_s = lambda p, f, g, k: [['Presión', p, 'mmHg'], ['Frecuencia cardiaca', f, 'lpm'], ['Glucosa', g, 'mg/dL'], ['Peso', k, 'kg']]
+PACIENTES = {
+ 'Mariana Ruiz': dict(al=['penicilina'], d='42 años, expediente MR-0107', s=_s('120/80', '72', '104', '68.4'), c='12/10, control de presión. Continúa con el mismo tratamiento.'),
+ 'Jorge Salas': dict(al=[], d='57 años, expediente JS-0112', s=_s('134/86', '78', '118', '82.1'), c='30/09, revisión de laboratorio.'),
+ 'Lucía Peña': dict(al=None, d='29 años, expediente LP-0131', s=_s('110/70', '66', '92', '59.0'), c='Todavía no tiene consultas.'),
+ 'Andrés Mora': dict(al=['penicilina', 'látex', 'mariscos', 'ácido acetilsalicílico'], d='35 años, expediente AM-0098', s=_s('118/76', '70', '97', '74.3'), c='02/10, dolor de cabeza.')}

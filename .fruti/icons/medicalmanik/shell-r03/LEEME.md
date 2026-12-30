@@ -8,6 +8,8 @@ Pedido: «el diseño de app shell para todas las aplicaciones: navbar, sidebar, 
 - Consultorio activo arriba del menú, solo si la persona tiene más de uno [propuesta; supuesto: un médico puede atender en varios].
 - Contenido: con datos, cargando, vacío y sin conexión. El esqueleto no cambia.
 - Fondo «Discreto» (`../fondo-apps-r03/`), todavía sin aprobar.
+- Alergia (2026-12-30): franja fija al abrir un paciente en Expediente, Farmacia y Dental. Agenda no la muestra: falta decidir si asistentes deben verla.
+- `ajustes.py` + `ajustes.css` (auditoría HIG): letra y quiebres en rem, área segura, más contraste, área táctil de 44 px y `:hover` solo con cursor.
 - Uso del logo: un solo logo por pantalla, en la barra; excepción, el menú abierto en celular.
 - Celular: la acción secundaria queda en icono para que la principal nunca baje de renglón. Hasta 374 px se compacta la barra.
 - Administración solo la ve el equipo interno. AIRE de su sello: 0.015.
