@@ -8,3 +8,4 @@ Botón: la acción principal es azul Manik en TODAS las apps, sin importar el co
 - **El botón principal de un formulario nunca se deshabilita:** se pulsa y el formulario dice qué falta.
 - El cian de los sellos nunca es botón. El mismo botón en todas las apps evita reaprender al cambiar de app.
 - El consumidor provee: verbo + objeto, estado de carga y `aria-disabled`.
+- **Mientras guarda:** el aro sustituye al icono, el texto dice «Guardando…» y no se puede tocar dos veces (`aria-busy`). Ver Cargando.

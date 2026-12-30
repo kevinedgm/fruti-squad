@@ -310,9 +310,9 @@
     "sections": []
   },
   "lastChange": {
-    "at": "2026-12-30T15:52:54Z",
+    "at": "2026-12-30T19:57:49Z",
     "by": "Kevin",
     "via": "Claude Code",
-    "note": "Sellos nuevos en azul y cian para las ocho apps, logotipo sólido, barra y selector aprobados, Dental, Suscripciones y facturación (antes Compras), CitaCalendario con sus ocho indicadores. Se retiran los colores por producto."
+    "note": "IBM Plex Sans en todo, aviso ámbar, franja de alergias, app shell nuevo con muestras que funcionan, y componentes nuevos: PanelLateral, BuscadorGeneral, MenuAcciones, AvisoBreve, AperturaApp y Cargando."
   }
 }

@@ -2,7 +2,7 @@
 
 El sistema compartido de las apps clínicas de MedicalManik: un mismo cuadro con la M, siete apps que se distinguen por el objeto que lo rodea, un inicio común y un selector para pasar de una app a otra. Una clínica u hospital entra una sola vez y elige a dónde ir.
 
-Comparte con el directorio Manik el cian del pin y los fondos de luz en la marca, la portada, el inicio de sesión y el inicio del ecosistema. La letra es Outfit en marca, títulos y botones, y Lexend en interfaz y datos: sustitutos libres de Filson Pro y Scandia. Dentro de cada app manda la legibilidad clínica y el botón va en azul Manik.
+Comparte con el directorio Manik el cian del pin y los fondos de luz en la marca, la portada, el inicio de sesión y el inicio del ecosistema. La letra es IBM Plex Sans en todo. Dentro de cada app manda la legibilidad clínica y el botón va en azul Manik.
 
 ## Arquitectura
 
@@ -58,18 +58,20 @@ El cuadro del logotipo se vuelve un objeto que dice qué hace la app. **El cuadr
 - **Navegación clara.** El azul Manik no alcanza 3:1 sobre azul noche; por eso barras y menús van en `surface`. `noche` queda para planos oscuros puntuales.
 - **Luz de marca, como el directorio Manik:** portada, inicio de sesión e inicio del ecosistema van sobre `bruma` (#F5FAFB) con dos halos, `luz-cian` (#D3F0F4) y `luz-calida` (#FFEFD2). Dentro de las apps, `canvas`.
 - `cian` #009BB0 es el cian del pin de Manik: acento gráfico (3.33:1 con blanco), nunca texto pequeño ni fondo de texto.
+- **Aviso en ámbar** (2026-12-30): `aviso` #B45309 (5.02:1 con blanco), `aviso-soft` #FFEDC7 y `on-aviso-soft` #7C3F00 (7.08:1). El ocre anterior (#A75F00) se veía apagado y no se distinguía como aviso.
+- **Rojo relleno solo en la franja de alergias** y en el botón que confirma algo irreversible.
 - Tema claro únicamente, como Manik Impulsa en producción.
 
 ## Tipografía
 
-Aprobada el 2026-11-09: sustitutos libres de la tipografía de marca (Filson Pro y Scandia son de licencia comercial). Las dos tienen la «a» de un piso, como Filson Pro en el logotipo.
+Vigente desde el 2026-12-30: **IBM Plex Sans** (Google Fonts, licencia abierta) en todo. La jerarquía sale del tamaño y del peso. Sustituye a Outfit y Lexend.
 
-- **Primaria · Outfit** (Google Fonts), en lugar de Filson Pro: marca, saludos, títulos, subtítulos y botones. 300 grande en portada e inicio; 600 en títulos, nombres de app y botones. Nunca en párrafos, tablas ni datos clínicos.
-- **Secundaria · Lexend** (Google Fonts), en lugar de Scandia: párrafos, interfaz y todo dato. Su I lleva remates y se distingue de l y 1; en un expediente eso evita leer mal una dosis o una clave.
-- Cifras tabulares (`font-variant-numeric: tabular-nums`) en tablas, dosis y signos.
-- Piso de 13 px: nada clínico por debajo.
-- Carga: `family=Outfit:wght@300..700&family=Lexend:wght@300..700`.
-- El logotipo sigue siendo el vector original en Filson Pro; no se escribe «MedicalManik» con Outfit.
+- **Pesos:** 300 grande solo en portada e inicio; 400 en texto; 500 en datos; 600 en títulos, etiquetas y botones.
+- **La I, la l y el 1 no se confunden:** en un expediente eso evita leer mal una dosis o una clave.
+- Cifras del mismo ancho (`font-variant-numeric: tabular-nums`) en tablas, dosis y signos.
+- Piso de 13 px: nada clínico por debajo. En código, `rem`, para que crezca con la letra del teléfono.
+- Carga: `family=IBM+Plex+Sans:wght@300;400;500;600;700`.
+- El logotipo es siempre el vector original; no se escribe «MedicalManik» con esta letra.
 
 ## Espacio, forma y profundidad
 
@@ -85,19 +87,36 @@ Una sola familia para todas las apps: lo que cambia por app es el sello y el nom
 - **Deshabilitado** (todas las piezas): «surface-soft», borde «line», texto «muted»; sin color de acción. Se dice por qué cerca del control.
 - **Compacto** (`control-height-compact`, 36 px) solo en filas de tabla y barras de filtros.
 - **Formularios:** una columna, orden de la tarea, grupos con título, ancho por dato, `form-max` 640 px, «(opcional)» en lo opcional, el botón principal nunca se deshabilita.
-- **Contenedor por tamaño:** confirmación · diálogo hasta 6 campos · panel lateral 7 a 12 (pendiente) · página.
-- **Diálogos:** `dialog-sm/md/lg` 400/560/720, `scrim` detrás, hoja inferior en celular, foco atrapado y de regreso, Esc con cambios pide descartar, clic fuera no cierra formularios.
+- **Contenedor por tamaño:** confirmación · diálogo hasta 6 campos · panel lateral de 7 a 12 · página.
+- **Diálogos:** ver «Lo que aparece encima».
 
-## App shell (aprobado 2026-11-05)
+## App shell (vigente desde el 2026-12-30)
 
-Un mismo esqueleto en todas las apps y dos formas de navegar según su tamaño. Ronda: `../../shell-r02/`.
+Una sola estructura en las ocho apps. Solo cambian el sello, el nombre, las secciones y el contenido. Fuente: `../../shell-r03/`.
 
-- **Componentes:** EncabezadoApp, AppShell, BarraLateral y AppPequena.
+- **Componentes:** EncabezadoApp, AppShell, BarraLateral, AppPequena y CabeceraPaciente.
 - **¿Qué navegación?** Se cuentan destinos, no acciones: 2 o 3 → pestañas (AppPequena); 4 a 7 → barra lateral plana; módulos con submódulos → barra lateral por módulos. Dos niveles como máximo.
 - **Barra lateral** de 264 px (riel de 72), submódulos desplegables sin icono colgando de una línea guía, la página actual en «manik-soft» con `aria-current`.
 - **Pie** de 44 px dentro de la columna de contenido.
 - **Tableta:** cajón con velo y búsqueda dentro de la página. **Celular:** además, barra compacta y tablas en filas.
-- **Apps pequeñas:** pestañas bajo la barra superior y contenido centrado a 1120 px.
+- **Un solo logo por pantalla,** en la barra. En celular pasa al menú cuando este se abre.
+
+## Lo que aparece encima (aprobado 2026-12-30)
+
+Se elige por cuánto interrumpe. Mientras menos tape, mejor. Fuente: `../../overlays-r01/`.
+
+- **De menos a más:** etiqueta, MenuAcciones, AvisoBreve, PanelLateral, BuscadorGeneral, Dialogo y confirmación.
+- **Confirmar solo lo irreversible.** Lo demás se hace y AvisoBreve ofrece «Deshacer».
+- **Nunca se pierde lo escrito:** tocar fuera no cierra un formulario, y cerrar con cambios pregunta antes.
+- Entra en 240 ms y sale en 150. El foco vuelve al botón que lo abrió. En celular sube desde abajo.
+
+## Mientras carga (aprobado 2026-12-30)
+
+Se elige por cuánto dura la espera: nada (menos de 0.3 s), línea o aro (hasta 1 s), la forma de la pantalla (hasta 10 s), avance con «Cancelar» (más de 10 s).
+
+- **Componentes:** Cargando y AperturaApp.
+- Un solo loader a la vez, siempre con palabras, y nunca tapa toda la pantalla por una parte.
+- Con «reducir movimiento», el aro gira más lento y lo demás se queda quieto.
 
 ## Iconografía
 
@@ -123,11 +142,11 @@ Directa y clínica: el verbo dice lo que pasa («Guardar receta», «Surtir»). 
 Impulsa Manik ya tenía su propio sistema en producción; compartía espacio, radios, sombras, estados e iconos. Se alinea en los tres puntos que faltaban:
 
 1. **Tipografía:** de Ubuntu a Urbanist (títulos) + Atkinson Hyperlegible Next (interfaz y datos).
-   **Tipografía (2026-11-09):** Outfit (títulos y botones) + Lexend (interfaz y datos), sustitutos de Filson Pro y Scandia.
+   **Vigente (2026-12-30):** IBM Plex Sans en todo.
 2. **Acción:** de su violeta (#504CA1) a azul Manik en botones, enlaces, selección y foco. Desde el 2026-12-30 el violeta también sale de la identidad: el sello de Impulsa va en azul y cian, como todos.
 3. **Lienzo:** de #F4F4F4 a `canvas` #F5F7FB (diferencia 1.03: no se ve).
 
-Guía de migración para su equipo: `../../impulsa-migracion/` (valores, búsquedas, orden y comprobaciones; anterior al cambio de sellos: donde conserva el violeta, manda este documento). Medido: el texto corrido no cambia de ancho; botones +12–18 % y títulos +5–16 %.
+Guía de migración para su equipo: `../../impulsa-migracion/` (valores, búsquedas, orden y comprobaciones; anterior al cambio de sellos: donde conserva el violeta, manda este documento). Los anchos que da esa guía se midieron con la letra anterior.
 
 ## Pendientes
 
@@ -136,4 +155,8 @@ Guía de migración para su equipo: `../../impulsa-migracion/` (valores, búsque
 - Los sellos y la barra no se han probado con personas ni en un teléfono real.
 - Migrar Impulsa con su guía (lienzo → acción → tipografía → shell de app pequeña).
 - Componentes por app (tablas, agenda) cuando se diseñe cada producto.
-- Panel lateral (formularios de 7 a 12 campos con contexto visible).
+- Confirmar qué acciones de cada app son irreversibles; las demás usan «Deshacer».
+- Confirmar el fondo de las apps, el consultorio activo y los menús de Suscripciones y facturación, Farmacia, Grupos, Dental y Administración.
+- Definir qué ve la asistente en Agenda sobre las alergias.
+- En celular, «atrás» debe cerrar lo que esté abierto encima; todavía no lo hace.
+- El shell, los overlays y los loaders no se han probado en iPhone, Safari ni con lector de pantalla.

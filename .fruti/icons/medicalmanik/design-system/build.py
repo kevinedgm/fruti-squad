@@ -314,3 +314,4 @@ for _paso in ('controles_formularios.py', 'shell_integracion.py', 'controles_for
 _j = json.load(open('project/design-system.json'))
 _j['lastChange'] = {'at': now, 'by': 'Kevin', 'via': 'Claude Code', 'note': 'Sellos nuevos en azul y cian para las ocho apps, logotipo sólido, barra y selector aprobados, Dental, Suscripciones y facturación (antes Compras), CitaCalendario con sus ocho indicadores. Se retiran los colores por producto.'}
 json.dump(_j, open('project/design-system.json', 'w'), indent=2, ensure_ascii=False)
+runpy.run_path('apps_integracion.py', run_name='__main__')  # siempre el último: letra, ámbar, alergias, shell r03, overlays y loaders (2026-12-30)

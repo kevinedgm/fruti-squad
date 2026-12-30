@@ -6,13 +6,13 @@ Barra superior que comparten todas las apps: menú, sello de la app con la palab
 - **El sello y la palabra son un solo botón** que lleva al inicio de MedicalManik.
 - **Todas las aplicaciones:** nueve cuadritos en «manik», justo antes de la cuenta. Abre SelectorEcosistema.
 - **Cuenta:** píldora con avatar, nombre y rol.
-- **Búsqueda y avisos** son opcionales de cada app, entre el nombre y las aplicaciones.
+- **Búsqueda y avisos** son opcionales de cada app, entre el nombre y las aplicaciones. La búsqueda es un botón que abre BuscadorGeneral.
 
 | Medida | Computadora | Celular (≤ 680 px) | ≤ 340 px |
 | --- | --- | --- | --- |
 | Alto | 68 (`header-height`) | 62 | 62 |
 | Sello | 44 | 40 | 36 |
-| Nombre de la app | Outfit 500, 22/28 | 20/28 | 18/28 |
+| Nombre de la app | IBM Plex Sans 500, 22/28 | 20/28 | 18/28 |
 | «Suscripciones y facturación» | una línea; en dos, 17/20, cuando falta espacio | dos, 16/19 | dos, 15/18 |
 
 - **Hasta 780 px** no se escribe «MedicalManik»: la M del sello lleva la marca. El nombre de la app se queda siempre, porque el color no distingue a una app de otra.

@@ -1,13 +1,21 @@
 # Dialogo
 
-Diálogo: tarea corta que se termina sin salir de la vista. Aprobado 2026-11-05 (`../../formularios-r01/`).
+Diálogo: tarea corta que se termina sin salir de la vista. Versión vigente: 2026-12-30 (`../../../../overlays-r01/`). Se prueba en AppShell.
 
-- **¿Diálogo, panel o página?** Confirmación: sin campos. Diálogo de formulario: hasta 6 campos, un grupo, no hace falta ver lo de atrás. Panel lateral: 7 a 12 campos o hay que seguir viendo el contexto (componente pendiente). Página: más de 12 campos, varios grupos o pasos.
-- **Anatomía:** cabecera (título `title-2` con verbo + objeto, una línea de contexto en «muted» y cerrar de 44 px), cuerpo (24 px de relleno, 12 px entre campos; solo él se desplaza) y pie (borde superior «line», acciones a la derecha: terciario «Cancelar» y el principal).
-- **Medidas:** `dialog-sm` 400 (confirmación), `dialog-md` 560 (formulario), `dialog-lg` 720 (con un par de columnas). Radio `radius-2xl`, `shadow-pop`, fondo detrás `scrim`.
-- **Celular (< 640 px):** hoja inferior a todo el ancho, hasta el 90 % del alto, pie fijo con acciones apiladas y el principal arriba.
-- **Foco:** al abrir, al primer campo (en confirmación, al botón seguro «Cancelar»); no sale del diálogo; al cerrar vuelve al botón que lo abrió. Usar `<dialog>` con `showModal()` o `role="dialog"`/`alertdialog` con `aria-modal`.
-- **Cerrar:** X, «Cancelar» o Esc. Con cambios sin guardar, primero «¿Descartar los cambios?». Un clic fuera no cierra un formulario; sí una confirmación.
-- **Nunca un diálogo sobre otro**, salvo la confirmación de descartar.
-- **Guardar:** el botón pasa a cargando; al terminar se cierra y un aviso breve confirma («Cita guardada»). Si falla, sigue abierto con el error arriba y los datos intactos.
-- **Confirmación destructiva:** el título es la pregunta con el objeto, el cuerpo dice la consecuencia, acciones «Cancelar» y «Sí, eliminar» (Boton destructivo-confirmación). Nunca «Aceptar».
+| Cuántos campos | Qué se usa | Ancho |
+| --- | --- | --- |
+| Ninguno | Confirmación | `dialog-sm`, 400 |
+| De 1 a 6 | Diálogo | `dialog-md`, 560 |
+| De 7 a 12, o hay que ver lo de atrás | PanelLateral | `panel-width`, 416 |
+| Más de 12, varios grupos o pasos | Página | `form-max`, 640 |
+
+- **Anatomía:** título con verbo y objeto, una línea de contexto, cerrar de 44 px; cuerpo, que es lo único que se desplaza; pie con «Cancelar» y el principal. Radio `radius-2xl`.
+- **Detrás:** la página se oscurece y se desenfoca. Con «reducir transparencia», solo se oscurece.
+- **Movimiento:** entra en 240 ms y sale en 150. Con «reducir movimiento», aparece sin deslizarse.
+- **Celular (< 640 px):** hoja que sube desde abajo, con el principal arriba. Se cierra con la X, «Cancelar» o arrastrándola.
+- **Foco:** al abrir va al primer campo; en una confirmación, al botón seguro. No sale del diálogo y al cerrar vuelve al botón que lo abrió. Usar `<dialog>` con `showModal()`.
+- **Cerrar:** X, «Cancelar» o Esc. Con cambios sin guardar pregunta «¿Descartar los cambios?». Tocar fuera no cierra un formulario; sí una confirmación.
+- **Nunca un diálogo sobre otro,** salvo la pregunta de descartar.
+- **Guardar:** el botón muestra el aro y «Guardando…»; al terminar se cierra y AvisoBreve confirma. Si falla, sigue abierto con el error y los datos intactos.
+- **Confirmación:** el título es la pregunta y el texto dice la consecuencia. El botón repite el verbo: «Sí, anular». Si la acción es cancelar, el otro dice «No, conservar». Nunca «Aceptar».
+- **Si se puede deshacer, no se confirma:** se hace, y AvisoBreve ofrece «Deshacer». Falta confirmar [por confirmar] qué acciones de cada app son de verdad irreversibles.

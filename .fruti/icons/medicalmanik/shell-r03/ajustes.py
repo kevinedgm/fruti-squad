@@ -1,6 +1,6 @@
 # Ajustes que comparten el shell y la guía: letra en rem, quiebres en rem y :hover solo donde hay cursor.
 import re
-# En uso en guía, shell y overlays desde 2026-12-30. Todavía no en tokens.json (sistema público).
+# En uso en guía, shell y overlays desde 2026-12-30. También en tokens.json: si cambian aquí, design-system/apps_integracion.py los lleva.
 FUENTE = 'IBM Plex Sans'; GF = 'family=IBM+Plex+Sans:wght@400;500;600;700'
 TOKENS = {'aviso': '#B45309', 'aviso-soft': '#FFEDC7', 'on-aviso-soft': '#7C3F00'}
 RAIZ = ':root{' + ''.join(f'--{k}:{v};' for k, v in TOKENS.items()) + f'--font-display:"{FUENTE}",system-ui,sans-serif;--font-sans:"{FUENTE}",system-ui,sans-serif}}'

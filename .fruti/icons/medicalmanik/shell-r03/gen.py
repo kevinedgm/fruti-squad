@@ -4,8 +4,7 @@ D = os.path.dirname(os.path.abspath(__file__)); M = D + '/../'; sys.path[:0] = [
 sys.dont_write_bytecode = True
 sys.path.insert(1, M + 'overlays-r01'); import barra_app as BA, ajustes as AJ, piezas as PZ, casos as CA; from apps import APPS, QUIEN, PACIENTES
 BA.NOMBRE['administracion'] = 'Administración'; BA.AIRE['administracion'] = .015
-src = open(M + 'design-system/project/components/AppShell/preview.html').read()
-I = json.loads(re.search(r'\bI=(\{.*?\});\n', src, re.S)[1]); I['stop'] = '<path d="M12 16h.01"/><path d="M12 8v4"/><path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/>'; I['yo'] = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'; I['salir'] = '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+I = json.load(open(D + '/iconos.json')); I['stop'] = '<path d="M12 16h.01"/><path d="M12 8v4"/><path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/>'; I['yo'] = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'; I['salir'] = '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
 PZ.I.update(I); I.update(PZ.I)
 u = lambda n: BA.uri(f'final/svg/{n}.svg')
 B = {k: BA.marca(k) for k in APPS}; B['administracion'] = B['administracion'].replace('class="ba-id', 'class="ba-id adm')
