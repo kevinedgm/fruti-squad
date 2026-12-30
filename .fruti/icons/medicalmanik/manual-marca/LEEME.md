@@ -51,4 +51,4 @@ Aprobado: cuadro azul con la M y todo el objeto en cian. Base: el manual que env
 - Cambian: sección Ecosistema (ocho sellos, versión sobre oscuro, 5 reglas), tabla «Interfaz y productos», reglas de superficies, cabecera y botón de correos (azul en vez de color de producto), cambios y pendientes. Se retira la Alternativa B.
 - El logotipo y el sello madre siguen sólidos, como en ese manual: copias en `img/`, porque `../final/svg/medicalmanik*.svg` llevan degradado. Contradicción por resolver.
 - Corregido: a 320 px la firma de correo desbordaba la página.
-- El artifact público 9CXk9mHzwGdy8bow3Q9VsV no se ha actualizado.
+- Artifact público 9CXk9mHzwGdy8bow3Q9VsV actualizado el 2026-12-30 (versión 1798645313-310f).
