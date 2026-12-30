@@ -19,3 +19,11 @@ Severidad: 4 catástrofe, 3 grave, 2 menor, 1 cosmético, 0 sin problema.
 
 Medido: ningún texto por debajo de 4.5:1 (mínimo 4.57); foco visible de 2 px en los 12 controles probados; borde de campo 3.05:1 sobre `canvas`, apenas sobre el mínimo de 3:1.
 Además: los contadores del menú y de la campana van a 11 y 12 px, bajo el piso de 13; los botones de icono de la barra en celular miden 38 px de ancho, no 44.
+
+## Arreglado en la guía (2026-12-30)
+- 6: alergia en franja propia, con «Sin alergias conocidas» y «Alergias sin registrar».
+- 1 y 3: icono girando al guardar; aviso breve con «Deshacer».
+- 4: iconos de estados vacíos y barras de espacio en gris; regla del azul acotada.
+- 5 y 10: el interruptor dice su estado y toda la fila lo acciona; el botón deshabilitado dice por qué.
+- Sin arreglar: 7 (atajos), contadores de 11 y 12 px y botones de 38 px de ancho en la barra de celular.
+- Pendiente de llevar al sistema de diseño (`Estado`, `CabeceraPaciente`) y al shell r03: hoy todavía dicen alergia en píldora.
