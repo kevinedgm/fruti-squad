@@ -6,7 +6,7 @@ Ventana que compara cada resultado de una muestra con los límites de su norma. 
 2. **Evalúa:** un parámetro a la vez; la marca se detiene en el valor y la fila dice el resultado.
 3. **Concluye:** «Cumple con la norma», «No cumple con la norma» o «Evaluación incompleta».
 
-- Igual al mínimo o al máximo: cumple. Un parámetro puede tener solo mínimo o solo máximo.
+- Igual al mínimo o al máximo: cumple (confirmado por el laboratorio el 2026-12-31). Un parámetro puede tener solo mínimo o solo máximo.
 - Sin valor nunca cuenta como «cumple»: la fila dice «Falta».
 - ND (no detectado) cumple si solo hay máximo. Supone que el límite de detección es menor que ese máximo.
 - El resultado se calcula con los datos; la animación solo lo muestra. No se guarda ni se decide nada en la animación.
