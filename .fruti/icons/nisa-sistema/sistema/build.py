@@ -184,20 +184,20 @@ Los seis valores del filtro de estatus del sistema. Propuesta, sin aprobar.
 - «Todos» es una opción del filtro, no un estatus.
 - **Por resolver:** `EstadoMuestra` trata Cortesía como pago y no tiene Ingresada; el filtro del sistema trata ambas como estatus.
 ''')
-W('components/DocumentosMuestra/preview.html','<!-- @dsCard group="Datos" height=780 width=1080 -->\n'+open('../documentos-r02/documentos.html').read().replace('</style>','main>header,.ot{display:none}main{padding:24px 16px;gap:24px}</style>',1))
+W('components/DocumentosMuestra/preview.html','<!-- @dsCard group="Datos" height=760 width=1080 -->\n'+open('../documentos-r03/documentos.html').read().replace('</style>','main>header,.ot{display:none}main{padding:24px 16px;gap:24px}</style>',1))
 W('components/DocumentosMuestra/README.md','''# DocumentosMuestra
 
 Dice si el informe, la enmienda y las traducciones de una muestra ya se generaron y ya se enviaron por correo. Propuesta, sin aprobar.
 
 | Estado | Peso visual | Regla |
 |---|---|---|
-| Sin generar | El más fuerte: fondo amarillo | Se pidió y no tiene fecha de generado |
-| Sin enviar | Medio: contorno azul | Generado sin fecha de envío |
-| Enviado | Bajo: verde sin fondo | Tiene fecha de envío |
+| Sin generar | El más fuerte: hoja punteada en amarillo | Se pidió y no tiene fecha de generado |
+| Sin enviar | Medio: sobre con contorno azul | Generado sin fecha de envío |
+| Enviado | Bajo: sobre con palomita, verde sin fondo | Tiene fecha de envío |
 
 - Una columna por documento. Vacío: no se pidió.
-- El ícono dice el estado; el título de la columna, el documento. Siempre con palabra.
-- Traducciones: hasta tres. Se muestra la más atrasada y cuántas están así («Sin generar 1 de 3»).
+- En la tabla, solo íconos: el dibujo dice el estado y el título de la columna, el documento. El nombre va en `title` y `aria-label`.
+- Traducciones: hasta tres, un ícono por idioma, siempre en el mismo orden.
 - Al tocar se abre el detalle: cada traducción cuelga del informe o de la enmienda de donde sale, con su acción.
 - El consumidor provee, por documento: si se pidió, fecha de generado y fecha de envío; en traducciones, además, idioma y origen.
 ''')
