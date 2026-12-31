@@ -184,7 +184,7 @@ Los seis valores del filtro de estatus del sistema. Propuesta, sin aprobar.
 - «Todos» es una opción del filtro, no un estatus.
 - **Por resolver:** `EstadoMuestra` trata Cortesía como pago y no tiene Ingresada; el filtro del sistema trata ambas como estatus.
 ''')
-W('components/DocumentosMuestra/preview.html','<!-- @dsCard group="Datos" height=780 width=1330 -->\n'+open('../documentos-r04/documentos.html').read().replace('</style>','main>header,.ot{display:none}main{padding:24px 16px;gap:24px}</style>',1))
+W('components/DocumentosMuestra/preview.html','<!-- @dsCard group="Datos" height=780 width=1330 -->\n'+open('../documentos-r05/documentos.html').read().replace('</style>','main>header,.ot{display:none}main{padding:24px 16px;gap:24px}</style>',1))
 W('components/DocumentosMuestra/README.md','''# DocumentosMuestra
 
 Dice si el informe, la enmienda y las traducciones de una muestra ya se generaron y ya se enviaron por correo. Propuesta, sin aprobar.
@@ -192,12 +192,12 @@ Dice si el informe, la enmienda y las traducciones de una muestra ya se generaro
 | Estado | Peso visual | Regla |
 |---|---|---|
 | Sin generar | El más fuerte: hoja punteada blanca sobre terracota | Se pidió y no tiene fecha de generado |
-| No enviado | Medio: sobre con «!» en amarillo | Generado sin fecha de envío |
-| Enviado | Bajo: sobre con palomita, azul sin fondo | Tiene fecha de envío |
+| No enviado | Medio: hoja con sobre rojo tachado, sobre amarillo | Generado sin fecha de envío |
+| Enviado | Bajo: hoja con sobre azul y palomita, sin fondo | Tiene fecha de envío |
 
 - Una columna por documento. `---`: no se solicitó.
 - En la tabla, solo íconos: el dibujo dice el estado y el título de la columna, el documento. El nombre va en `title` y `aria-label`.
-- Azul es enviado y amarillo es no enviado, como en la tabla actual del laboratorio.\n- Traducciones: hasta tres, un ícono por idioma, siempre en el mismo orden.
+- La hoja dice si el documento existe; el sobre, si salió el correo.\n- Azul es enviado y amarillo es no enviado, como en la tabla actual del laboratorio.\n- Traducciones: hasta tres, un ícono por idioma, siempre en el mismo orden.
 - Al tocar se abre el detalle: cada traducción cuelga del informe o de la enmienda de donde sale, con su acción.
 - El consumidor provee, por documento: si se pidió, fecha de generado y fecha de envío; en traducciones, además, idioma y origen.
 ''')
