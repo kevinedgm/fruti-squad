@@ -1,0 +1,393 @@
+{
+ "origen": {
+  "test-tube": "lucide",
+  "muestras-hoy": "propio",
+  "file-check": "lucide",
+  "bottle-wine": "lucide",
+  "recepcion-muestras": "propio",
+  "notebook-pen": "lucide",
+  "clipboard-list": "lucide",
+  "file-pen-line": "lucide",
+  "aguas-alimentos": "propio",
+  "bitacora-aguas": "propio",
+  "ficha-aguas": "propio",
+  "bitacora-alimentos": "propio",
+  "ficha-alimentos": "propio",
+  "bitacora-suelos": "propio",
+  "badge-check": "lucide",
+  "registros-calidad": "propio",
+  "beaker": "lucide",
+  "file-exclamation-point": "lucide",
+  "sistema-gestion": "propio",
+  "file-diff": "lucide",
+  "building-2": "lucide",
+  "contact": "lucide",
+  "receipt-text": "lucide",
+  "ticket-percent": "lucide",
+  "key-round": "lucide",
+  "hand-coins": "lucide",
+  "clipboard-clock": "lucide",
+  "banknote-check": "lucide",
+  "wallet": "lucide",
+  "file-spreadsheet": "lucide",
+  "shopping-cart": "lucide",
+  "shopping-bag": "lucide",
+  "boxes": "lucide",
+  "package": "lucide",
+  "chart-column": "lucide",
+  "gauge": "lucide",
+  "chart-pie": "lucide",
+  "chart-scatter": "lucide",
+  "resultados-agave": "propio",
+  "circle-dollar-sign": "lucide",
+  "library": "lucide",
+  "tags": "lucide",
+  "scroll-text": "lucide",
+  "bookmark": "lucide",
+  "agave": "propio",
+  "barrel": "lucide",
+  "layers": "lucide",
+  "truck": "lucide",
+  "settings": "lucide",
+  "users": "lucide",
+  "agenda-avisos": "propio",
+  "history": "lucide",
+  "recepcion-bebidas": "propio",
+  "bitacora-bebidas": "propio",
+  "recepcion-aguas": "propio"
+ },
+ "menu": [
+  {
+   "modulo": 11,
+   "nombre": "Muestras e informes",
+   "icono": "test-tube",
+   "secciones": [
+    {
+     "seccion": "3-7",
+     "nombre": "Muestras de hoy",
+     "icono": "muestras-hoy"
+    },
+    {
+     "seccion": "3-10",
+     "nombre": "Informes y documentos",
+     "icono": "file-check"
+    }
+   ]
+  },
+  {
+   "modulo": 3,
+   "nombre": "Bebidas alcohólicas",
+   "icono": "bottle-wine",
+   "secciones": [
+    {
+     "seccion": "3-9",
+     "nombre": "Recepción de muestras",
+     "icono": "recepcion-muestras"
+    },
+    {
+     "seccion": "3-11",
+     "nombre": "Bitácoras",
+     "icono": "notebook-pen"
+    },
+    {
+     "seccion": "3-2",
+     "nombre": "Ficha de análisis",
+     "icono": "clipboard-list"
+    },
+    {
+     "seccion": "3-3",
+     "nombre": "Revisión y enmiendas",
+     "icono": "file-pen-line"
+    }
+   ]
+  },
+  {
+   "modulo": 6,
+   "nombre": "Aguas y alimentos",
+   "icono": "aguas-alimentos",
+   "secciones": [
+    {
+     "seccion": "6-2",
+     "nombre": "Recepción de muestras",
+     "icono": "recepcion-muestras"
+    },
+    {
+     "seccion": "6-3",
+     "nombre": "Bitácoras de aguas",
+     "icono": "bitacora-aguas"
+    },
+    {
+     "seccion": "6-4",
+     "nombre": "Ficha de aguas",
+     "icono": "ficha-aguas"
+    },
+    {
+     "seccion": "6-6",
+     "nombre": "Bitácoras de alimentos",
+     "icono": "bitacora-alimentos"
+    },
+    {
+     "seccion": "6-5",
+     "nombre": "Ficha de alimentos",
+     "icono": "ficha-alimentos"
+    },
+    {
+     "seccion": "6-7",
+     "nombre": "Bitácoras de suelos",
+     "icono": "bitacora-suelos"
+    }
+   ]
+  },
+  {
+   "modulo": 14,
+   "nombre": "Calidad",
+   "icono": "badge-check",
+   "secciones": [
+    {
+     "seccion": "14-1",
+     "nombre": "Registros de calidad",
+     "icono": "registros-calidad"
+    },
+    {
+     "seccion": "14-2",
+     "nombre": "Disoluciones",
+     "icono": "beaker"
+    },
+    {
+     "seccion": "11-18",
+     "nombre": "Hojas de seguridad",
+     "icono": "file-exclamation-point"
+    },
+    {
+     "seccion": "1-3",
+     "nombre": "Sistema de gestión",
+     "icono": "sistema-gestion"
+    },
+    {
+     "seccion": "11-15",
+     "nombre": "Control de cambios",
+     "icono": "file-diff"
+    }
+   ]
+  },
+  {
+   "modulo": 2,
+   "nombre": "Clientes",
+   "icono": "building-2",
+   "secciones": [
+    {
+     "seccion": "2-1",
+     "nombre": "Registro de clientes",
+     "icono": "contact"
+    },
+    {
+     "seccion": "10-1",
+     "nombre": "Cotizaciones",
+     "icono": "receipt-text"
+    },
+    {
+     "seccion": "8-1",
+     "nombre": "Cupones",
+     "icono": "ticket-percent"
+    },
+    {
+     "seccion": "5-2",
+     "nombre": "Accesos al panel",
+     "icono": "key-round"
+    }
+   ]
+  },
+  {
+   "modulo": 10,
+   "nombre": "Cobranza",
+   "icono": "hand-coins",
+   "secciones": [
+    {
+     "seccion": "11-12",
+     "nombre": "Órdenes por cobrar",
+     "icono": "clipboard-clock"
+    },
+    {
+     "seccion": "5-1",
+     "nombre": "Aprobación de pagos",
+     "icono": "banknote-check"
+    },
+    {
+     "seccion": "2-4",
+     "nombre": "Bolsa electrónica y pagos",
+     "icono": "wallet"
+    },
+    {
+     "seccion": "2-3",
+     "nombre": "Estados de cuenta",
+     "icono": "file-spreadsheet"
+    }
+   ]
+  },
+  {
+   "modulo": 9,
+   "nombre": "Compras e inventario",
+   "icono": "shopping-cart",
+   "secciones": [
+    {
+     "seccion": "9-6",
+     "nombre": "Gestión de compras",
+     "icono": "shopping-bag"
+    },
+    {
+     "seccion": "9-4",
+     "nombre": "Inventario",
+     "icono": "boxes"
+    },
+    {
+     "seccion": "9-2",
+     "nombre": "Productos",
+     "icono": "package"
+    }
+   ]
+  },
+  {
+   "modulo": 4,
+   "nombre": "Reportes",
+   "icono": "chart-column",
+   "secciones": [
+    {
+     "seccion": "4-3",
+     "nombre": "Indicadores del laboratorio",
+     "icono": "gauge"
+    },
+    {
+     "seccion": "4-2",
+     "nombre": "Estadísticas de muestras",
+     "icono": "chart-pie"
+    },
+    {
+     "seccion": "4-4",
+     "nombre": "Análisis por parámetro",
+     "icono": "chart-scatter"
+    },
+    {
+     "seccion": "4-5",
+     "nombre": "Resultados por agave",
+     "icono": "resultados-agave"
+    },
+    {
+     "seccion": "4-1",
+     "nombre": "Ingresos",
+     "icono": "circle-dollar-sign"
+    }
+   ]
+  },
+  {
+   "modulo": 12,
+   "nombre": "Catálogos",
+   "icono": "library",
+   "secciones": [
+    {
+     "seccion": "1-4",
+     "nombre": "Servicios y precios",
+     "icono": "tags"
+    },
+    {
+     "seccion": "12-1",
+     "nombre": "Normas",
+     "icono": "scroll-text"
+    },
+    {
+     "seccion": "12-2",
+     "nombre": "Referencias de informes",
+     "icono": "bookmark"
+    },
+    {
+     "seccion": "12-4",
+     "nombre": "Agaves",
+     "icono": "agave"
+    },
+    {
+     "seccion": "12-5",
+     "nombre": "Clases",
+     "icono": "barrel"
+    },
+    {
+     "seccion": "12-6",
+     "nombre": "Categorías",
+     "icono": "layers"
+    },
+    {
+     "seccion": "12-3",
+     "nombre": "Proveedores",
+     "icono": "truck"
+    }
+   ]
+  },
+  {
+   "modulo": 1,
+   "nombre": "Administración",
+   "icono": "settings",
+   "secciones": [
+    {
+     "seccion": "1-6",
+     "nombre": "Usuarios",
+     "icono": "users"
+    },
+    {
+     "seccion": "1-5",
+     "nombre": "Agenda y avisos",
+     "icono": "agenda-avisos"
+    }
+   ]
+  },
+  {
+   "modulo": 13,
+   "nombre": "Versiones anteriores",
+   "icono": "history",
+   "secciones": [
+    {
+     "seccion": "3-1",
+     "nombre": "Recepción de bebidas",
+     "icono": "recepcion-bebidas"
+    },
+    {
+     "seccion": "3-4",
+     "nombre": "Bitácoras de bebidas",
+     "icono": "bitacora-bebidas"
+    },
+    {
+     "seccion": "11-17",
+     "nombre": "Bitácoras (intermedia)",
+     "icono": "notebook-pen"
+    },
+    {
+     "seccion": "13-2",
+     "nombre": "Recepción de aguas",
+     "icono": "recepcion-aguas"
+    },
+    {
+     "seccion": "3-6",
+     "nombre": "Informes y documentos",
+     "icono": "file-check"
+    },
+    {
+     "seccion": "2-2",
+     "nombre": "Clientes",
+     "icono": "building-2"
+    },
+    {
+     "seccion": "13-1",
+     "nombre": "Inventario",
+     "icono": "boxes"
+    },
+    {
+     "seccion": "13-3",
+     "nombre": "Catálogo de servicios",
+     "icono": "tags"
+    },
+    {
+     "seccion": "1-2",
+     "nombre": "Control de cambios",
+     "icono": "file-diff"
+    }
+   ]
+  }
+ ]
+}
