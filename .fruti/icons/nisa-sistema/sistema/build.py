@@ -289,12 +289,14 @@ Formulario de una bitácora de análisis, en página o en ventana. Propuesta, si
 - Cerrar con cambios pregunta en el pie, sin otra ventana encima.
 - Columnas, corridas, decimales y criterios son datos de cada bitácora.
 ''')
-MB=open('../modulo-bitacoras-r01/modulo.html').read()
-W('components/ModuloBitacoras/preview.html','<!-- @dsCard group="Datos" height=1240 width=1160 -->\n'+MB)
+subprocess.run([sys.executable,'../modulo-bitacoras-r02/gen.py',LU],check=True)
+MB=open('../modulo-bitacoras-r02/modulo.html').read()
+W('components/ModuloBitacoras/preview.html','<!-- @dsCard group="Datos" height=1260 width=1360 -->\n'+MB)
 W('components/ModuloBitacoras/README.md','''# ModuloBitacoras
 
 Pantalla de bitácoras de una división: buscar un folio, ver qué falta y abrir cada bitácora. Propuesta, sin aprobar.
 
+- Vive dentro de AppShell, en Bebidas alcohólicas > Bitácoras. Usa su HeaderPagina: placa con el ícono de la bitácora, título, código y revisión. «Actualizar» va en el header.
 - **Folios de hoy** en dos grupos: pendientes y completas. Cada rayita es una bitácora; llena, aprobada.
 - **Un renglón por bitácora**, no por parámetro: una bitácora con cuatro parámetros lleva un solo botón.
 - El botón dice lo que toca: Capturar, Continuar, Corregir, Revisar o Ver. Solo «Ver» va sin relleno.
