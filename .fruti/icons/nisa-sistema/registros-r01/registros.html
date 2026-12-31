@@ -20,6 +20,6 @@ $('g').innerHTML=K.map(k=>`<li><img src="${G[k]}" alt=""><div><b>${N[k]}</b><spa
 $('v').innerHTML=K.map(k=>`<li>${I[k]}<div>${N[k]}</div></li>`).join('');
 $('n').innerHTML='<li style="min-height:0;padding:0"><small>Registros</small></li>'+K.map((k,i)=>`<li${i==1?' aria-current="page"':''}>${I[k]}${N[k]}</li>`).join('');
 $('l').innerHTML=K.map(k=>`<li><img src="${G[k]}" alt="">${N[k]}</li>`).join('');
-$('f').innerHTML=[['Cuadro','División del laboratorio',O.areas],['Círculo','Evento del calendario',O.eventos],['Hoja','Registro interno (nuevo)',['agua','gases','calidad'].map(k=>G[k])]].map(([a,b,c])=>`<li><div>${c.map(s=>`<img src="${s}" alt="">`).join('')}</div><div style="display:grid;gap:2px"><b>${a}</b><span>${b}</span></div></li>`).join('');
+$('f').innerHTML=[['Cuadro','División del laboratorio',O.areas],['Círculo','Evento del calendario',O.eventos],['Hoja','Registro interno',['agua','gases','calidad'].map(k=>G[k])]].map(([a,b,c])=>`<li><div>${c.map(s=>`<img src="${s}" alt="">`).join('')}</div><div style="display:grid;gap:2px"><b>${a}</b><span>${b}</span></div></li>`).join('');
 $('t').innerHTML=[48,32,24,16].map(s=>`<div><small>${s} px</small>${K.map(k=>`<img src="${G[k]}" width="${s}" height="${s}" alt="">`).join('')}</div>`).join('')+[24,20,16].map(s=>`<div><small>${s} px</small>${K.map(k=>I[k].replace(/(width|height)="24"/g,`$1="${s}"`)).join('')}</div>`).join('');
 </script></body></html>
