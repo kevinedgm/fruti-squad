@@ -3,21 +3,23 @@
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 16px}.g li{display:grid;justify-items:center;align-content:start;gap:14px;text-align:center}.g img{width:132px;height:132px}.g b{display:block;font-weight:600;color:var(--az);font-size:17px;line-height:23px}.g span{font-size:14.5px;line-height:21px;color:var(--mu)}.g div{display:grid;gap:4px}
 .uso{display:grid;grid-template-columns:264px minmax(0,1fr);padding:0;overflow:hidden}.nav{background:#F6F7F9;border-right:1px solid var(--li);padding:16px 10px;display:grid;gap:2px;align-content:start}.nav small{font-size:13px;color:var(--mu);padding:0 12px 8px}.nav li{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:10px;font-size:14.5px;line-height:19px;color:#2F3645}.nav li[aria-current]{background:#E8EAF0;font-weight:600;color:var(--az)}.nav svg{width:20px;height:20px}
 .lis{padding:20px 24px;display:grid;align-content:start}.lis li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--li);font-weight:500;line-height:21px}.lis li:first-child{border:0}.lis img{width:40px;height:40px}
+.v svg{width:72px;height:72px;color:var(--az)}.v div{font-size:15px;line-height:21px}
 .f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.f li{display:grid;gap:12px;align-content:start}.f div{display:flex;gap:10px}.f img{width:52px;height:52px}.f b{font-weight:600;color:var(--az)}.f span{font-size:14.5px;line-height:21px;color:var(--mu)}
 .t{display:grid;gap:18px;overflow-x:auto}.t div{display:flex;align-items:center;gap:22px}.t small{width:48px;font-size:14px;color:var(--mu);flex:none}
 @media(max-width:700px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.g img{width:104px;height:104px}.c{padding:22px 14px}.uso{grid-template-columns:minmax(0,1fr);padding:0}.nav{border-right:0;border-bottom:1px solid var(--li)}.f{grid-template-columns:minmax(0,1fr)}.t div{gap:10px;flex-wrap:wrap}.t small{width:100%}}
 </style></head><body><main>
 <header><h1>Íconos de registros</h1><p>Seis íconos para los registros internos del laboratorio. La forma de hoja con la esquina doblada dice «aquí se anota»; el dibujo dice qué.</p></header>
 <section><ul class="g c" id="g"></ul></section>
-<section><h2>En la aplicación</h2><p>En el menú va la versión a una tinta. En listas y portadas, la hoja de color.</p><div class="c uso"><ul class="nav" id="n"></ul><ul class="lis" id="l"></ul></div></section>
+<section><h2>En la aplicación</h2><p>En el menú va la versión de línea, con el mismo trazo que los demás íconos del sistema. En listas y portadas, la hoja de color.</p><div class="c uso"><ul class="nav" id="n"></ul><ul class="lis" id="l"></ul></div></section>
+<section><h2>Versión de línea</h2><p>Cuadro de 24, trazo de 2 y puntas redondas. Toma el color del texto.</p><ul class="c g v" id="v"></ul></section>
 <section><h2>Junto a los que ya existen</h2><ul class="c f" id="f"></ul></section>
 <section><h2>Tamaños</h2><div class="c t" id="t"></div></section>
 </main><script>/*DATOS*/
 const Q={agua:'Gota con nivel y escala graduada',destilacion:'Matraz, refrigerante y vaso que recibe',gases:'Cilindro con manómetro',aseo:'Escoba y destello',cristaleria:'Matraz entre espuma',calidad:'Libreta con sello de revisado'},K=Object.keys(N),$=i=>document.getElementById(i);
 $('g').innerHTML=K.map(k=>`<li><img src="${G[k]}" alt=""><div><b>${N[k]}</b><span>${Q[k]}</span></div></li>`).join('');
-let z=0;const mono=(k,s)=>{z++;return H[k].replace(/<title>.*?<\/title>/,'').replace(/role="img" aria-label="[^"]*"/,`aria-hidden="true" width="${s}" height="${s}"`).replace(`id="r${k}"`,`id="r${k}${z}"`).replace(`#r${k})`,`#r${k}${z})`)};
-$('n').innerHTML='<li style="min-height:0;padding:0"><small>Registros</small></li>'+K.map((k,i)=>`<li${i==1?' aria-current="page"':''}>${mono(k,20)}${N[k]}</li>`).join('');
+$('v').innerHTML=K.map(k=>`<li>${I[k]}<div>${N[k]}</div></li>`).join('');
+$('n').innerHTML='<li style="min-height:0;padding:0"><small>Registros</small></li>'+K.map((k,i)=>`<li${i==1?' aria-current="page"':''}>${I[k]}${N[k]}</li>`).join('');
 $('l').innerHTML=K.map(k=>`<li><img src="${G[k]}" alt="">${N[k]}</li>`).join('');
 $('f').innerHTML=[['Cuadro','División del laboratorio',O.areas],['Círculo','Evento del calendario',O.eventos],['Hoja','Registro interno (nuevo)',['agua','gases','calidad'].map(k=>G[k])]].map(([a,b,c])=>`<li><div>${c.map(s=>`<img src="${s}" alt="">`).join('')}</div><div style="display:grid;gap:2px"><b>${a}</b><span>${b}</span></div></li>`).join('');
-$('t').innerHTML=[48,32,24,16].map(s=>`<div><small>${s} px</small>${K.map(k=>`<img src="${G[k]}" width="${s}" height="${s}" alt="">`).join('')}</div>`).join('')+`<div><small>20 px</small>${K.map(k=>mono(k,20)).join('')}</div>`;
+$('t').innerHTML=[48,32,24,16].map(s=>`<div><small>${s} px</small>${K.map(k=>`<img src="${G[k]}" width="${s}" height="${s}" alt="">`).join('')}</div>`).join('')+[24,20,16].map(s=>`<div><small>${s} px</small>${K.map(k=>I[k].replace(/(width|height)="24"/g,`$1="${s}"`)).join('')}</div>`).join('');
 </script></body></html>

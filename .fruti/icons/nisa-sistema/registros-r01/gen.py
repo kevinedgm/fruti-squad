@@ -30,11 +30,21 @@ def svg(k,m=''):
     n=TIPOS[k];cab=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="{n}"><title>{n}</title>'
     if m=='-1tinta': return cab+f'<mask id="r{k}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">{dib(k,"white","white","black")}</mask><path d="M0 0 H100 V100 H0 Z" fill="currentColor" mask="url(#r{k})"/></svg>'
     return cab+f'<path d="{HOJA}" fill="{AZ}"/><path d="M69 0 L100 31 H79 A10 10 0 0 1 69 21 Z" fill="{DO}"/><g transform="translate(48 56) scale({ESC[k]}) translate(-50 -50)">{dib(k,"#FFFFFF",LI,AZ)}</g></svg>'
+# Versión de línea para el menú: mismas medidas que el g-icon del sistema (24, trazo 2, puntas redondas). «aseo» = broom de Lucide (ISC) + destello.
+LINEA={
+'agua':['M15 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S8 13 8 15a7 7 0 0 0 7 7','M8 15.2c2.4-1.6 4.6-1.6 7 0s4.6 1.6 7 0','M2 4h5','M2 10h3','M2 16h2','M2 22h5'],
+'destilacion':['M3.5 2h7', 'M5 2v9.42a5 5 0 1 0 4 0V2', 'M2.2 17h9.6', 'm9 5 8.6 3.2A2.1 2.1 0 0 1 19 10.2V12', 'M16 16v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4'],
+'gases':['M5 2h5', 'M7.5 2v3.5', 'M10 22H5a2 2 0 0 1-2-2V10a4.5 4.5 0 0 1 9 0', 'M22 17a5 5 0 1 1-10 0 5 5 0 0 1 10 0', 'm17 17 3.5-3.5'],
+'aseo':['M13.5 10.5 22 2','M14.734 13.841a2 2 0 0 0-.314-2.42L12.58 9.58a2 2 0 0 0-2.421-.314l-7.657 4.461A1 1 0 0 0 2.3 15.3l6.403 6.403a1 1 0 0 0 1.571-.204z','m5 18 2-2','m7.699 10.7 5.602 5.601','M5 3v4','M7 5H3'],
+'cristaleria':['M8.5 2h7','M10 2v5.2L7.9 11','M14 2v5.2l2.1 3.8','M5.8 22a3.6 3.6 0 0 1-.5-7.1 3.9 3.9 0 0 1 6.7-.9 3.9 3.9 0 0 1 6.7.9 3.6 3.6 0 0 1-.5 7.1z','M22 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0'],
+'calidad':['M2 7h4', 'M2 12h4', 'M2 17h4', 'M8 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3.5', 'M10 7h4', 'M22 16.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0', 'm14.2 16.7 1.7 1.7 3-3.3']}
+linea=lambda k:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">'+''.join(f'<path d="{d}"/>' for d in LINEA[k])+'</svg>'
 if __name__=='__main__':
     os.makedirs('svg',exist_ok=True)
     for k in TIPOS:
         for m in('','-1tinta'): open(f'svg/{k}{m}.svg','w').write(svg(k,m))
+    for k in TIPOS: open(f'svg/{k}-linea.svg','w').write(linea(k))
     if os.path.exists('plantilla.html'):
         u=lambda s:'data:image/svg+xml;base64,'+base64.b64encode(s.encode()).decode()
         ot={'areas':[u(open(f'../areas-final/svg/{k}.svg').read()) for k in('aguas','alimentos','ambiental')],'eventos':[u(open(f'../eventos-r02/svg/{k}.svg').read()) for k in('tecnicos','gestion','anuncios')]}
-        open('registros.html','w').write(open('plantilla.html').read().replace('/*DATOS*/',f'const N={json.dumps(TIPOS,ensure_ascii=False)},G={json.dumps({k:u(svg(k)) for k in TIPOS})},H={json.dumps({k:svg(k,"-1tinta") for k in TIPOS},ensure_ascii=False)},O={json.dumps(ot)};'))
+        open('registros.html','w').write(open('plantilla.html').read().replace('/*DATOS*/',f'const N={json.dumps(TIPOS,ensure_ascii=False)},G={json.dumps({k:u(svg(k)) for k in TIPOS})},I={json.dumps({k:linea(k) for k in TIPOS})},O={json.dumps(ot)};'))

@@ -1,6 +1,6 @@
 # Íconos de registros del laboratorio · Nisa Nabani · r01 (propuesta 2026-12-31, sin aprobar)
 
-`python3 gen.py` → `svg/<registro>.svg`, `svg/<registro>-1tinta.svg` (`currentColor`, para menús) y `registros.html`.
+`python3 gen.py` → `svg/<registro>.svg`, `svg/<registro>-1tinta.svg` (`currentColor`, para sellos e impresión a una tinta), `svg/<registro>-linea.svg` (menú) y `registros.html`.
 
 | Registro | Dibujo | Por qué |
 |---|---|---|
@@ -12,4 +12,5 @@
 | Registros de calidad | libreta y sello con palomita | el ciclo ya es Sistema de Gestión |
 
 Supuestos por confirmar: los seis son registros (bitácoras) internos; comparten un solo color.
-Reglas propuestas: división = cuadro, evento = círculo, registro = hoja con esquina doblada. Azul #052A76 y acento lima #C2D225 (del manual). El nombre siempre acompaña. En menús y a 16 px, la versión a una tinta.
+Reglas propuestas: división = cuadro, evento = círculo, registro = hoja con esquina doblada. Azul #052A76 y acento lima #C2D225 (del manual). El nombre siempre acompaña. En menús, la versión de línea: 24, trazo 2, puntas redondas, `currentColor`, como el `g-icon` del sistema. No mezclar macizos y de línea en el mismo menú.
+`aseo-linea` = `broom` de Lucide (licencia ISC) con un destello; los otros cinco son propios. Calidad pierde el listón del sello: a 20 px se empastaba.
