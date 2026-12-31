@@ -11,7 +11,10 @@ Formulario de una bitácora de análisis, en página o en ventana. Propuesta, si
 
 - Bloqueada se lee como documento: sin cajas ni candados.
 - Arriba siempre: ensayo, muestra, código, revisión y vigencia. Debajo, quién capturó y quién dio el visto bueno.
-- Repetibilidad: diferencia entre la lectura mayor y la menor (supuesto). La caja blanca es la tolerancia; cada línea, una lectura. Igual al máximo cumple.
+- Alcohol: repetibilidad = lectura mayor menos menor. La caja blanca es la tolerancia; cada línea, una lectura.
+- Metanol y otros: repetibilidad = diferencia entre las dos mediciones, dividida entre su promedio, en %. El máximo se elige solo, según el parámetro y su promedio.
+- Igual al máximo cumple.
+- Fondo azul claro: dato que no se escribe porque viene de otra bitácora o se calcula.
 - Fuera de criterio no se puede terminar la captura (supuesto). Sí se guarda como borrador.
 - Enter pasa al siguiente campo. Acepta coma o punto decimal.
 - El promedio aparece hasta tener todas las lecturas.

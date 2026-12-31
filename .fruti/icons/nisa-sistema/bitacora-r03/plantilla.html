@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Formulario de bitácora · Nisa Nabani</title><link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;/*TOKENS*/--sale:cubic-bezier(.2,.8,.2,1);--mono:"Google Sans Code",ui-monospace,monospace}
+/*FORM-CSS*/
+main{max-width:940px;margin:auto;padding:44px 16px 96px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.bs{display:flex;flex-wrap:wrap;gap:10px}
+</style></head><body><main><h1>Formulario de bitácora</h1><div class="bs" id="ti"><button class="b" data-t="gases">Metanol y otros</button><button class="b" data-t="alcohol">% Alcohol</button></div><div class="bs" id="mo"><button class="b" data-m="captura">Captura</button><button class="b" data-m="lejos">Fuera de criterio</button><button class="b" data-m="revisar">Por revisar</button><button class="b" data-m="regreso">Regresada</button><button class="b" data-m="visto">Con visto bueno</button></div><div id="aqui"></div></main><p class="vo" role="status" id="voz"></p><script>
+/*FORM-JS*/
+let ti='gases',mo='captura';const fuera={alcohol:{a2:'46.45'},gases:{y1:'274.10'}},falta={alcohol:{a2:'',t2:''},gases:{x3:'',y3:'',u3:''}};
+function pon(){const n=nueva(ti,{lejos:'captura',regreso:'captura'}[mo]||mo);if(mo=='lejos')Object.assign(n.d,fuera[ti]);if(mo=='captura')Object.assign(n.d,falta[ti]);if(mo=='regreso')n.dev=['Luis M.','31 dic, 12:35','La medición 2 no coincide con el archivo.'];monta($('#aqui'),n,'a',b=>{mo=b.estado=='captura'?b.dev?'regreso':'captura':b.estado;marca()});marca()}
+const marca=()=>$$('.bs .b').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.t||x.dataset.m)==(x.dataset.t?ti:mo)));$('#ti').onclick=e=>{if(e.target.dataset.t){ti=e.target.dataset.t;pon()}};$('#mo').onclick=e=>{if(e.target.dataset.m){mo=e.target.dataset.m;pon()}};pon();
+</script></body></html>

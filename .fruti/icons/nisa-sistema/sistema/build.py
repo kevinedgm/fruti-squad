@@ -264,7 +264,7 @@ Ventana que compara cada resultado de una muestra con los límites de su norma. 
 - Sin conexión: «No se pudo evaluar» y «Reintentar».
 - El consumidor provee: folio, norma y, por parámetro, nombre, unidad, valor o ND, mínimo y máximo.
 ''')
-BI=open('../bitacora-r02/bitacora.html').read()
+BI=open('../bitacora-r03/bitacora.html').read()
 W('components/Bitacora/preview.html','<!-- @dsCard group="Datos" height=1040 width=980 -->\n'+BI.replace('</style>','main{padding:20px 16px 40px}main>h1{display:none}</style>',1))
 W('components/Bitacora/README.md','''# Bitacora
 
@@ -279,12 +279,29 @@ Formulario de una bitácora de análisis, en página o en ventana. Propuesta, si
 
 - Bloqueada se lee como documento: sin cajas ni candados.
 - Arriba siempre: ensayo, muestra, código, revisión y vigencia. Debajo, quién capturó y quién dio el visto bueno.
-- Repetibilidad: diferencia entre la lectura mayor y la menor (supuesto). La caja blanca es la tolerancia; cada línea, una lectura. Igual al máximo cumple.
+- Alcohol: repetibilidad = lectura mayor menos menor. La caja blanca es la tolerancia; cada línea, una lectura.
+- Metanol y otros: repetibilidad = diferencia entre las dos mediciones, dividida entre su promedio, en %. El máximo se elige solo, según el parámetro y su promedio.
+- Igual al máximo cumple.
+- Fondo azul claro: dato que no se escribe porque viene de otra bitácora o se calcula.
 - Fuera de criterio no se puede terminar la captura (supuesto). Sí se guarda como borrador.
 - Enter pasa al siguiente campo. Acepta coma o punto decimal.
 - El promedio aparece hasta tener todas las lecturas.
 - Cerrar con cambios pregunta en el pie, sin otra ventana encima.
 - Columnas, corridas, decimales y criterios son datos de cada bitácora.
+''')
+MB=open('../modulo-bitacoras-r01/modulo.html').read()
+W('components/ModuloBitacoras/preview.html','<!-- @dsCard group="Datos" height=1240 width=1160 -->\n'+MB)
+W('components/ModuloBitacoras/README.md','''# ModuloBitacoras
+
+Pantalla de bitácoras de una división: buscar un folio, ver qué falta y abrir cada bitácora. Propuesta, sin aprobar.
+
+- **Folios de hoy** en dos grupos: pendientes y completas. Cada rayita es una bitácora; llena, aprobada.
+- **Un renglón por bitácora**, no por parámetro: una bitácora con cuatro parámetros lleva un solo botón.
+- El botón dice lo que toca: Capturar, Continuar, Corregir, Revisar o Ver. Solo «Ver» va sin relleno.
+- Estados: Sin capturar, En captura, Regresada, Por revisar, Aprobada.
+- Sin resultado se dice con palabras; `---` queda reservado para «no se solicitó».
+- «Folio NisaNabani» y «Folio de ingreso» son distintos y siempre llevan su nombre.
+- Al cerrar la bitácora, el foco vuelve a su botón y el avance se actualiza.
 ''')
 import base64
 mi=lambda k,n:f'<img src="data:image/svg+xml;base64,{base64.b64encode(open(f"../membresias-r01/svg/{k}.svg","rb").read()).decode()}" width="{n}" height="{n}" alt="">'
