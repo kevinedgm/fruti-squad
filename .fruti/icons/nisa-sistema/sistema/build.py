@@ -187,7 +187,7 @@ Los seis valores del filtro de estatus del sistema. Propuesta, sin aprobar.
 W('components/DocumentosMuestra/preview.html','<!-- @dsCard group="Datos" height=780 width=1330 -->\n'+open('../documentos-r05/documentos.html').read().replace('</style>','main>header,.ot{display:none}main{padding:24px 16px;gap:24px}</style>',1))
 W('components/DocumentosMuestra/README.md','''# DocumentosMuestra
 
-Dice si el informe, la enmienda y las traducciones de una muestra ya se generaron y ya se enviaron por correo. Propuesta, sin aprobar.
+Dice si el informe, la enmienda y las traducciones de una muestra ya se generaron y ya se enviaron por correo. Aprobado el 2026-12-31.
 
 | Estado | Peso visual | Regla |
 |---|---|---|

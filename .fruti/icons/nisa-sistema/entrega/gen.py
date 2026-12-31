@@ -4,7 +4,7 @@ D=os.path.dirname(os.path.abspath(__file__));out=os.path.join(sys.argv[1],'icono
 if os.path.exists(out): shutil.rmtree(out)
 os.makedirs(out);cp=shutil.copy
 shutil.copytree(R+'/menu-r01/svg',out+'/menu/svg');cp(R+'/menu-r01/sprite.svg',out+'/menu/')
-for n in('modulos','secciones','registros'): shutil.copytree(f'{R}/{n}-r01/svg',f'{out}/{n}')
+for n in('modulos-r01','secciones-r01','registros-r01','documentos-r05'): shutil.copytree(f'{R}/{n}/svg',f'{out}/{n[:-4]}')
 sys.path.insert(0,R+'/modulos-r01')
 import importlib.util as iu;sp=iu.spec_from_file_location('m',R+'/modulos-r01/gen.py');m=iu.module_from_spec(sp);sp.loader.exec_module(m)
 M=json.load(open(R+'/menu-r01/menu.json'))['menu']
@@ -15,4 +15,4 @@ for g in J.values():
     for i,v in g.items(): assert os.path.exists(f"{out}/{v['color']}") and f'id="nn-{v["menu"]}"' in sprite and os.path.exists(f"{out}/menu/svg/{v['menu']}.svg"),i
 assert (len(J['modulos']),len(J['secciones']))==(11,51)
 for f in('INSTRUCCIONES.md','IconoMenu.vue'): cp(D+'/'+f,out)
-cp(sys.argv[2],out+'/LICENCIA-LUCIDE.txt');shutil.make_archive(out,'zip',sys.argv[1],'iconos-nisanabani');print({k:len(glob.glob(f'{out}/{k}/**/*.svg',recursive=True)) for k in('menu','modulos','secciones','registros')})
+cp(sys.argv[2],out+'/LICENCIA-LUCIDE.txt');shutil.make_archive(out,'zip',sys.argv[1],'iconos-nisanabani');print({k:len(glob.glob(f'{out}/{k}/**/*.svg',recursive=True)) for k in('menu','modulos','secciones','registros','documentos')})

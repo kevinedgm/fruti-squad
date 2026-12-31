@@ -1,6 +1,6 @@
 # DocumentosMuestra
 
-Dice si el informe, la enmienda y las traducciones de una muestra ya se generaron y ya se enviaron por correo. Propuesta, sin aprobar.
+Dice si el informe, la enmienda y las traducciones de una muestra ya se generaron y ya se enviaron por correo. Aprobado el 2026-12-31.
 
 | Estado | Peso visual | Regla |
 |---|---|---|

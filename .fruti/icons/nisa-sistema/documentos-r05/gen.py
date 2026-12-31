@@ -10,7 +10,11 @@ I={'sin-generar':'<g transform="translate(7 4.500)" stroke="#fff"><path d="M18 1
 'enviado':con_sobre('si','#052A76','#1D4FB8','m28.800 37.700 3.200 3.100 5.900-5.900')}
 if __name__=='__main__':
     A={k:f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 46" fill="none" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{v}</svg>' for k,v in I.items()}
-    for k,v in A.items(): open(f'svg/{k}.svg','w').write(v)
+    # Archivos de entrega: con el fondo incluido, listos para usarse como imagen a 44 px
+    FO={'sin-generar':'#B23A0E','no-enviado':'#FFE27A','enviado':''}
+    for k,v in I.items():
+        f=f'<rect width="58" height="58" rx="17" fill="{FO[k]}"/>' if FO[k] else ''
+        open(f'svg/{k}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 58" fill="none" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{f}<g transform="translate(5 6)">{v}</g></svg>')
     import importlib.util as iu
     D=os.getcwd();sp=iu.spec_from_file_location('es','../estatus-r01/gen.py');es=iu.module_from_spec(sp);sp.loader.exec_module(es);os.chdir(D)
     E={k:[v[1],v[2],v[3],es.svg(k)] for k,v in es.ST.items()}

@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instrucciones de íconos · NisaNabani</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#1B2340;font:400 16px/26px Poppins,system-ui,sans-serif}main{max-width:800px;margin:auto;padding:48px 16px 80px}h1,h2{color:#052A76;font-weight:600;line-height:1.25;text-wrap:balance}h1{font-size:clamp(27px,5vw,36px);margin:0 0 18px}h2{font-size:22px;margin:44px 0 12px}p,ul,ol{margin:0 0 14px}ul,ol{padding-left:24px}li{margin:6px 0}.ck{list-style:"☐  "}strong{font-weight:600}code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#EEF1F7;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#F3F5FA;border:1px solid #DADEE8;border-radius:12px;padding:16px;overflow-x:auto;margin:0 0 18px}pre code{background:none;padding:0;overflow-wrap:normal}.tb{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:22px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #DADEE8;vertical-align:top}th{font-weight:600;color:#052A76}:focus-visible{outline:2px solid #052A76;outline-offset:2px}@media print{main{padding:0;max-width:none}pre,tr{break-inside:avoid}h2{break-after:avoid}pre{white-space:pre-wrap}}</style></head><body><main><h1>Íconos de NisaNabani: instrucciones para desarrollo</h1>
-<p>Se cambian los íconos del menú lateral y se agregan íconos a color para el inicio y las portadas. No cambian rutas, permisos, nombres ni orden del menú.</p>
+<p>Se cambian los íconos del menú lateral se agregan íconos a color para el inicio y las portadas, y se cambian las etiquetas de documentos en la tabla de muestras. No cambian rutas, permisos, nombres ni orden del menú.</p>
 <p>Primero se cambia un solo módulo, <strong>Aguas y alimentos</strong>. El resto se cambia cuando la prueba salga bien.</p>
 <h2>1. Qué trae el paquete</h2>
 <div class="tb" tabindex="0" role="region" aria-label="Tabla"><table>
@@ -10,7 +10,8 @@
 <th>Tamaño</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><code>menu/sprite.svg</code></td>
 <td>Menú lateral: los 55 íconos de línea en un archivo</td>
 <td>20 px o más</td>
@@ -36,6 +37,11 @@
 <td>24 px color, 20 px línea</td>
 </tr>
 <tr>
+<td><code>documentos/</code></td>
+<td>Tabla de muestras: informe, enmienda y traducción, 3 íconos</td>
+<td>44 px; 36 px en celular</td>
+</tr>
+<tr>
 <td><code>iconos.json</code></td>
 <td>Qué ícono le toca a cada módulo y sección</td>
 <td></td>
@@ -45,7 +51,8 @@
 <td>Componente de ejemplo para el menú</td>
 <td></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>Los archivos que terminan en <code>-1tinta.svg</code> son para imprimir en un solo color.</p>
 <h2>2. Cómo se asignan</h2>
 <p><code>iconos.json</code> usa los mismos números que ya están en el HTML, en <code>data-modulo</code> y <code>data-seccion</code>:</p>
@@ -103,23 +110,76 @@
 &lt;span&gt;Aguas y alimentos&lt;/span&gt;
 </code></pre>
 <p>El <code>alt</code> va vacío porque el nombre está al lado; si se llena, el lector de pantalla lo dice dos veces.</p>
-<h2>5. Reglas</h2>
+<h2>5. Documentos de la muestra</h2>
+<p>En «Administrador de documentos», un ícono reemplaza a las dos etiquetas de cada celda (GENERADO y ENVIADO / NO ENVIADO). Se usan los mismos tres en Informe, Enmienda y Traducción.</p>
+<div class="tb" tabindex="0" role="region" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Se muestra</th>
+<th>Archivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No se solicitó</td>
+<td><code>---</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Se solicitó y no se ha generado</td>
+<td>Hoja punteada, fondo rojo ladrillo</td>
+<td><code>documentos/sin-generar.svg</code></td>
+</tr>
+<tr>
+<td>Se generó y no se ha enviado</td>
+<td>Hoja con sobre tachado, fondo amarillo</td>
+<td><code>documentos/no-enviado.svg</code></td>
+</tr>
+<tr>
+<td>Se envió por correo</td>
+<td>Hoja con sobre y palomita, sin fondo</td>
+<td><code>documentos/enviado.svg</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Copiar <code>documentos/</code> a <code>/iconos/documentos/</code>. El fondo ya viene dentro del archivo.</p>
+<pre tabindex="0"><code class="language-php">// $solicitado, $generado y $enviado: ejemplos; usar los datos reales del documento
+function icono_documento($nombre, $solicitado, $generado, $enviado) {
+    if (!$solicitado) return '&lt;span title=&quot;No se solicitó&quot;&gt;---&lt;/span&gt;';
+    if (!$generado)    { $archivo = 'sin-generar'; $texto = 'sin generar'; }
+    elseif (!$enviado) { $archivo = 'no-enviado';  $texto = 'no se ha enviado'; }
+    else               { $archivo = 'enviado';     $texto = 'ya se envió'; }
+    $t = htmlspecialchars(&quot;$nombre: $texto&quot;);
+    return '&lt;img src=&quot;/iconos/documentos/' . $archivo . '.svg&quot;'
+         . ' width=&quot;44&quot; height=&quot;44&quot; alt=&quot;' . $t . '&quot; title=&quot;' . $t . '&quot;&gt;';
+}
+</code></pre>
+<ul>
+<li><strong>El informe siempre se solicita.</strong> Su columna nunca muestra <code>---</code>: si no existe, va <code>sin-generar.svg</code>.</li>
+<li><strong>Enmienda y traducción necesitan saber si se solicitaron.</strong> Sin ese dato, «no se solicitó» y «falta generarla» se verían igual.</li>
+<li><strong>Traducciones:</strong> puede haber hasta tres. Va un ícono por cada una, en la misma celda y siempre en el mismo orden. El nombre lleva el idioma: «Traducción al inglés».</li>
+<li><strong>Aquí el <code>alt</code> sí se llena</strong>, porque no hay texto al lado.</li>
+<li>Tamaño: 44 px. En celular, 36 px como mínimo.</li>
+</ul>
+<h2>6. Reglas</h2>
 <ol>
-<li>El nombre siempre acompaña al ícono.</li>
+<li>El nombre siempre acompaña al ícono, menos en los de documentos: ahí el nombre va en <code>alt</code> y <code>title</code>.</li>
 <li>Si el menú se pliega y solo quedan íconos, cada botón necesita <code>aria-label</code> con el nombre y un texto visible al pasar el cursor o al llegar con el teclado.</li>
 <li>No cambiar colores, proporciones ni grosor del trazo.</li>
 <li>En el menú van los de línea. Los de color no se usan ahí.</li>
 <li>No mezclar Boxicons y los nuevos dentro del menú cuando termine el cambio.</li>
 </ol>
-<h2>6. Orden de trabajo</h2>
+<h2>7. Orden de trabajo</h2>
 <ol>
 <li><strong>Probar un módulo:</strong> número 6 y sus secciones <code>6-2</code> a <code>6-7</code>.</li>
 <li><strong>Prueba con dos personas del laboratorio:</strong> pedirles que abran «Ficha de alimentos» y después «Bitácoras de alimentos».</li>
 <li>Si ninguna abre la equivocada, cambiar los otros diez módulos. Si alguien duda, avisar antes de seguir: se ajustan esos dibujos.</li>
 <li>Agregar los íconos a color al inicio y a las portadas.</li>
+<li>Cambiar las etiquetas de documentos. No depende de los pasos anteriores: puede hacerse antes.</li>
 </ol>
-<p>Para regresar al estado anterior basta con volver a poner los <code>&lt;i class=&quot;bx …&quot;&gt;</code>. Conviene hacer cada paso en un cambio separado.</p>
-<h2>7. Se acepta cuando</h2>
+<p>Para regresar al estado anterior basta con volver a poner los <code>&lt;i class="bx …"&gt;</code>. En la tabla de muestras, con volver a poner las etiquetas. Conviene hacer cada paso en un cambio separado.</p>
+<h2>8. Se acepta cuando</h2>
 <ul>
 <li class="ck">Los 11 módulos y las 51 secciones visibles muestran su ícono, según <code>iconos.json</code>.</li>
 <li class="ck">El ícono cambia de color junto con el texto en la sección activa y al pasar el cursor.</li>
@@ -127,15 +187,18 @@
 <li class="ck">Con el teclado, el foco sigue visible en cada opción.</li>
 <li class="ck">El lector de pantalla dice cada nombre una sola vez.</li>
 <li class="ck">No aparecen errores 404 de <code>/iconos/</code> en la consola.</li>
+<li class="ck">La tabla de muestras distingue los cuatro casos: <code>---</code>, sin generar, no enviado y enviado.</li>
+<li class="ck">Una muestra con tres traducciones muestra tres íconos.</li>
 <li class="ck">Arrastrar módulos y secciones en «Administración del menú» sigue funcionando.</li>
 </ul>
-<h2>8. Por confirmar en el proyecto</h2>
+<h2>9. Por confirmar en el proyecto</h2>
 <p>Estas instrucciones se escribieron a partir del HTML de «Administración del menú», sin ver el código.</p>
 <ul>
 <li><strong>Vue 3:</strong> parece usarse, por las marcas del HTML. Si no, sirve el ejemplo con <code>&lt;svg&gt;</code>.</li>
+<li><strong>PHP:</strong> se supuso porque la tabla está en <code>documentos.php</code>. En otro lenguaje, usar la tabla de situaciones de la sección 5.</li>
 <li><strong>Dónde se guarda la clase <code>bx</code> de cada módulo:</strong> si está en la base de datos, no borrarla. Se necesita para los módulos ocultos y para regresar.</li>
+<li><strong>Documentos:</strong> se supone que toda muestra lleva informe. Falta confirmar que hoy se guarda si una enmienda o traducción se solicitó, y si ya se envió. De la tabla solo se vio una captura.</li>
 <li><strong>Menú lateral real:</strong> aquí solo se vio la pantalla que lo administra; el HTML del menú puede ser distinto.</li>
 </ul>
 <h2>Licencia</h2>
-<p>39 de los íconos del menú, y la base de la escoba en <code>registros/aseo-linea.svg</code>, son de Lucide (licencia ISC). Conservar <code>LICENCIA-LUCIDE.txt</code> junto a los archivos. Los demás son propios de Nisa Nabani.</p>
-</main></body></html>
+<p>39 de los íconos del menú, y la base de la escoba en <code>registros/aseo-linea.svg</code>, son de Lucide (licencia ISC). Conservar <code>LICENCIA-LUCIDE.txt</code> junto a los archivos. Los demás son propios de Nisa Nabani.</p></main></body></html>

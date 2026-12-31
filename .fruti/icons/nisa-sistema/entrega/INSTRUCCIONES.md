@@ -1,6 +1,6 @@
 # Íconos de NisaNabani: instrucciones para desarrollo
 
-Se cambian los íconos del menú lateral y se agregan íconos a color para el inicio y las portadas. No cambian rutas, permisos, nombres ni orden del menú.
+Se cambian los íconos del menú lateral se agregan íconos a color para el inicio y las portadas, y se cambian las etiquetas de documentos en la tabla de muestras. No cambian rutas, permisos, nombres ni orden del menú.
 
 Primero se cambia un solo módulo, **Aguas y alimentos**. El resto se cambia cuando la prueba salga bien.
 
@@ -13,6 +13,7 @@ Primero se cambia un solo módulo, **Aguas y alimentos**. El resto se cambia cua
 | `modulos/` | Inicio y accesos: 11 íconos a color | 24 px o más |
 | `secciones/` | Portada de cada módulo: 45 íconos a color | 24 px o más |
 | `registros/` | Pantalla de registros: 6 íconos a color y en línea | 24 px color, 20 px línea |
+| `documentos/` | Tabla de muestras: informe, enmienda y traducción, 3 íconos | 44 px; 36 px en celular |
 | `iconos.json` | Qué ícono le toca a cada módulo y sección | |
 | `IconoMenu.vue` | Componente de ejemplo para el menú | |
 
@@ -96,24 +97,57 @@ Copiar `modulos/`, `secciones/` y `registros/` a `/iconos/`. Se usan como imagen
 
 El `alt` va vacío porque el nombre está al lado; si se llena, el lector de pantalla lo dice dos veces.
 
-## 5. Reglas
+## 5. Documentos de la muestra
 
-1. El nombre siempre acompaña al ícono.
+En «Administrador de documentos», un ícono reemplaza a las dos etiquetas de cada celda (GENERADO y ENVIADO / NO ENVIADO). Se usan los mismos tres en Informe, Enmienda y Traducción.
+
+| Situación | Se muestra | Archivo |
+|---|---|---|
+| No se solicitó | `---` | |
+| Se solicitó y no se ha generado | Hoja punteada, fondo rojo ladrillo | `documentos/sin-generar.svg` |
+| Se generó y no se ha enviado | Hoja con sobre tachado, fondo amarillo | `documentos/no-enviado.svg` |
+| Se envió por correo | Hoja con sobre y palomita, sin fondo | `documentos/enviado.svg` |
+
+Copiar `documentos/` a `/iconos/documentos/`. El fondo ya viene dentro del archivo.
+
+```php
+// $solicitado, $generado y $enviado: ejemplos; usar los datos reales del documento
+function icono_documento($nombre, $solicitado, $generado, $enviado) {
+    if (!$solicitado) return '<span title="No se solicitó">---</span>';
+    if (!$generado)    { $archivo = 'sin-generar'; $texto = 'sin generar'; }
+    elseif (!$enviado) { $archivo = 'no-enviado';  $texto = 'no se ha enviado'; }
+    else               { $archivo = 'enviado';     $texto = 'ya se envió'; }
+    $t = htmlspecialchars("$nombre: $texto");
+    return '<img src="/iconos/documentos/' . $archivo . '.svg"'
+         . ' width="44" height="44" alt="' . $t . '" title="' . $t . '">';
+}
+```
+
+- **El informe siempre se solicita.** Su columna nunca muestra `---`: si no existe, va `sin-generar.svg`.
+- **Enmienda y traducción necesitan saber si se solicitaron.** Sin ese dato, «no se solicitó» y «falta generarla» se verían igual.
+- **Traducciones:** puede haber hasta tres. Va un ícono por cada una, en la misma celda y siempre en el mismo orden. El nombre lleva el idioma: «Traducción al inglés».
+- **Aquí el `alt` sí se llena**, porque no hay texto al lado.
+- Tamaño: 44 px. En celular, 36 px como mínimo.
+
+## 6. Reglas
+
+1. El nombre siempre acompaña al ícono, menos en los de documentos: ahí el nombre va en `alt` y `title`.
 2. Si el menú se pliega y solo quedan íconos, cada botón necesita `aria-label` con el nombre y un texto visible al pasar el cursor o al llegar con el teclado.
 3. No cambiar colores, proporciones ni grosor del trazo.
 4. En el menú van los de línea. Los de color no se usan ahí.
 5. No mezclar Boxicons y los nuevos dentro del menú cuando termine el cambio.
 
-## 6. Orden de trabajo
+## 7. Orden de trabajo
 
 1. **Probar un módulo:** número 6 y sus secciones `6-2` a `6-7`.
 2. **Prueba con dos personas del laboratorio:** pedirles que abran «Ficha de alimentos» y después «Bitácoras de alimentos».
 3. Si ninguna abre la equivocada, cambiar los otros diez módulos. Si alguien duda, avisar antes de seguir: se ajustan esos dibujos.
 4. Agregar los íconos a color al inicio y a las portadas.
+5. Cambiar las etiquetas de documentos. No depende de los pasos anteriores: puede hacerse antes.
 
-Para regresar al estado anterior basta con volver a poner los `<i class="bx …">`. Conviene hacer cada paso en un cambio separado.
+Para regresar al estado anterior basta con volver a poner los `<i class="bx …">`. En la tabla de muestras, con volver a poner las etiquetas. Conviene hacer cada paso en un cambio separado.
 
-## 7. Se acepta cuando
+## 8. Se acepta cuando
 
 - [ ] Los 11 módulos y las 51 secciones visibles muestran su ícono, según `iconos.json`.
 - [ ] El ícono cambia de color junto con el texto en la sección activa y al pasar el cursor.
@@ -121,14 +155,18 @@ Para regresar al estado anterior basta con volver a poner los `<i class="bx …"
 - [ ] Con el teclado, el foco sigue visible en cada opción.
 - [ ] El lector de pantalla dice cada nombre una sola vez.
 - [ ] No aparecen errores 404 de `/iconos/` en la consola.
+- [ ] La tabla de muestras distingue los cuatro casos: `---`, sin generar, no enviado y enviado.
+- [ ] Una muestra con tres traducciones muestra tres íconos.
 - [ ] Arrastrar módulos y secciones en «Administración del menú» sigue funcionando.
 
-## 8. Por confirmar en el proyecto
+## 9. Por confirmar en el proyecto
 
 Estas instrucciones se escribieron a partir del HTML de «Administración del menú», sin ver el código.
 
 - **Vue 3:** parece usarse, por las marcas del HTML. Si no, sirve el ejemplo con `<svg>`.
+- **PHP:** se supuso porque la tabla está en `documentos.php`. En otro lenguaje, usar la tabla de situaciones de la sección 5.
 - **Dónde se guarda la clase `bx` de cada módulo:** si está en la base de datos, no borrarla. Se necesita para los módulos ocultos y para regresar.
+- **Documentos:** se supone que toda muestra lleva informe. Falta confirmar que hoy se guarda si una enmienda o traducción se solicitó, y si ya se envió. De la tabla solo se vio una captura.
 - **Menú lateral real:** aquí solo se vio la pantalla que lo administra; el HTML del menú puede ser distinto.
 
 ## Licencia
