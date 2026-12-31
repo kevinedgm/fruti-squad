@@ -1,4 +1,4 @@
-# Documentos de la muestra · Nisa Nabani · r01 (propuesta 2026-12-31, sin aprobar)
+# Documentos de la muestra · Nisa Nabani · r01 (2026-12-31, descartada: «no es claro»; ver `../documentos-r02`)
 
 `python3 gen.py` → `svg/` (11 estados y 3 dibujos de línea) y `documentos.html`. «traduccion» usa el dibujo `languages` de Lucide (ISC).
 

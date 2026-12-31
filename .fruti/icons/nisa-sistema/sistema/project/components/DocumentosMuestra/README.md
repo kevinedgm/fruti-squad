@@ -1,18 +1,15 @@
 # DocumentosMuestra
 
-Dice en la primera columna si el informe, la enmienda y la traducción de una muestra se generaron y se enviaron. Propuesta, sin aprobar.
+Dice si el informe, la enmienda y las traducciones de una muestra ya se generaron y ya se enviaron por correo. Propuesta, sin aprobar.
 
-Tres lugares fijos, siempre en el mismo orden. Raya corta: no se pidió.
-
-| Estado | Se ve | Regla |
+| Estado | Peso visual | Regla |
 |---|---|---|
-| Por generar | Borde punteado | Se pidió y no tiene fecha de generado |
-| Por enviar | Amarillo, flecha arriba | Generado sin fecha de envío |
-| Enviado | Verde suave, palomita | Tiene fecha de envío |
-| Sustituido (informe) | Gris, flecha a la enmienda | La enmienda ya se envió, o ya se generó y el informe nunca se envió |
-| Por revisar (traducción) | Contorno ocre, «!» | Se hizo del informe original y después se generó una enmienda |
+| Sin generar | El más fuerte: fondo amarillo | Se pidió y no tiene fecha de generado |
+| Sin enviar | Medio: contorno azul | Generado sin fecha de envío |
+| Enviado | Bajo: verde sin fondo | Tiene fecha de envío |
 
-- Todo el grupo es un solo botón; abre el detalle con la acción que falta.
-- Su nombre accesible dice los tres estados. La columna «Pendiente» los repite en palabras.
-- El consumidor provee, por documento: si se pidió, fecha de generado, fecha de envío y, en la traducción, de cuál informe salió.
-- Tamaño mínimo 32 px; 40 px en tabla.
+- Una columna por documento. Vacío: no se pidió.
+- El ícono dice el estado; el título de la columna, el documento. Siempre con palabra.
+- Traducciones: hasta tres. Se muestra la más atrasada y cuántas están así («Sin generar 1 de 3»).
+- Al tocar se abre el detalle: cada traducción cuelga del informe o de la enmienda de donde sale, con su acción.
+- El consumidor provee, por documento: si se pidió, fecha de generado y fecha de envío; en traducciones, además, idioma y origen.
