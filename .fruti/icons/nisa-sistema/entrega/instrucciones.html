@@ -1,0 +1,141 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instrucciones de íconos · NisaNabani</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#1B2340;font:400 16px/26px Poppins,system-ui,sans-serif}main{max-width:800px;margin:auto;padding:48px 16px 80px}h1,h2{color:#052A76;font-weight:600;line-height:1.25;text-wrap:balance}h1{font-size:clamp(27px,5vw,36px);margin:0 0 18px}h2{font-size:22px;margin:44px 0 12px}p,ul,ol{margin:0 0 14px}ul,ol{padding-left:24px}li{margin:6px 0}.ck{list-style:"☐  "}strong{font-weight:600}code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#EEF1F7;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#F3F5FA;border:1px solid #DADEE8;border-radius:12px;padding:16px;overflow-x:auto;margin:0 0 18px}pre code{background:none;padding:0;overflow-wrap:normal}.tb{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;line-height:22px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #DADEE8;vertical-align:top}th{font-weight:600;color:#052A76}:focus-visible{outline:2px solid #052A76;outline-offset:2px}@media print{main{padding:0;max-width:none}pre,tr{break-inside:avoid}h2{break-after:avoid}pre{white-space:pre-wrap}}</style></head><body><main><h1>Íconos de NisaNabani: instrucciones para desarrollo</h1>
+<p>Se cambian los íconos del menú lateral y se agregan íconos a color para el inicio y las portadas. No cambian rutas, permisos, nombres ni orden del menú.</p>
+<p>Primero se cambia un solo módulo, <strong>Aguas y alimentos</strong>. El resto se cambia cuando la prueba salga bien.</p>
+<h2>1. Qué trae el paquete</h2>
+<div class="tb" tabindex="0" role="region" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th>Carpeta o archivo</th>
+<th>Para qué</th>
+<th>Tamaño</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>menu/sprite.svg</code></td>
+<td>Menú lateral: los 55 íconos de línea en un archivo</td>
+<td>20 px o más</td>
+</tr>
+<tr>
+<td><code>menu/svg/</code></td>
+<td>Los mismos, en archivos sueltos</td>
+<td>20 px o más</td>
+</tr>
+<tr>
+<td><code>modulos/</code></td>
+<td>Inicio y accesos: 11 íconos a color</td>
+<td>24 px o más</td>
+</tr>
+<tr>
+<td><code>secciones/</code></td>
+<td>Portada de cada módulo: 45 íconos a color</td>
+<td>24 px o más</td>
+</tr>
+<tr>
+<td><code>registros/</code></td>
+<td>Pantalla de registros: 6 íconos a color y en línea</td>
+<td>24 px color, 20 px línea</td>
+</tr>
+<tr>
+<td><code>iconos.json</code></td>
+<td>Qué ícono le toca a cada módulo y sección</td>
+<td></td>
+</tr>
+<tr>
+<td><code>IconoMenu.vue</code></td>
+<td>Componente de ejemplo para el menú</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Los archivos que terminan en <code>-1tinta.svg</code> son para imprimir en un solo color.</p>
+<h2>2. Cómo se asignan</h2>
+<p><code>iconos.json</code> usa los mismos números que ya están en el HTML, en <code>data-modulo</code> y <code>data-seccion</code>:</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;modulos&quot;: {
+    &quot;6&quot;: {
+      &quot;nombre&quot;: &quot;Aguas y alimentos&quot;,
+      &quot;menu&quot;: &quot;aguas-alimentos&quot;,
+      &quot;color&quot;: &quot;modulos/aguas-alimentos.svg&quot;
+    }
+  },
+  &quot;secciones&quot;: {
+    &quot;6-3&quot;: {
+      &quot;nombre&quot;: &quot;Bitácoras de aguas&quot;,
+      &quot;menu&quot;: &quot;bitacora-aguas&quot;,
+      &quot;color&quot;: &quot;secciones/bitacora-aguas.svg&quot;
+    }
+  }
+}
+</code></pre>
+<p><code>menu</code> es el nombre dentro de <code>sprite.svg</code>, con <code>nn-</code> antes. <code>color</code> es la ruta del archivo a color.</p>
+<ul>
+<li><strong>Usar siempre el número, no el nombre.</strong> Hay nombres repetidos: «Recepción de muestras» es <code>3-9</code> y también <code>6-2</code>.</li>
+<li><strong>No deducir el módulo a partir del número de la sección.</strong> «Muestras de hoy» es <code>3-7</code>, pero está en el módulo 11.</li>
+<li>Los módulos ocultos (5, 7 y 8) y sus secciones no tienen ícono nuevo.</li>
+</ul>
+<h2>3. Menú lateral</h2>
+<ol>
+<li>Copiar la carpeta <code>menu/</code> a los archivos públicos, por ejemplo en <code>/iconos/menu/</code>. Debe servirse desde el mismo dominio que la aplicación: el navegador no carga un <code>&lt;use&gt;</code> de otro dominio.</li>
+<li>Reemplazar el <code>&lt;i&gt;</code> del ícono del módulo.</li>
+</ol>
+<p>Antes:</p>
+<pre tabindex="0"><code class="language-html">&lt;i class=&quot;bx bx-water&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+</code></pre>
+<p>Después:</p>
+<pre tabindex="0"><code class="language-html">&lt;svg class=&quot;icono-menu&quot; width=&quot;20&quot; height=&quot;20&quot; focusable=&quot;false&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;use href=&quot;/iconos/menu/sprite.svg#nn-aguas-alimentos&quot;&gt;&lt;/use&gt;
+&lt;/svg&gt;
+</code></pre>
+<ol start="3">
+<li>Agregar el mismo bloque antes del nombre de cada sección, que hoy no lleva ícono.</li>
+<li>Agregar este estilo:</li>
+</ol>
+<pre tabindex="0"><code class="language-css">.icono-menu { width: 20px; height: 20px; flex: none; }
+</code></pre>
+<p>El ícono toma el color del texto. No hace falta una versión para la sección activa.</p>
+<p><strong>Si el proyecto usa Vue 3</strong>, <code>IconoMenu.vue</code> hace la búsqueda por número. Lo que va dentro se muestra cuando no hay ícono nuevo:</p>
+<pre tabindex="0"><code class="language-html">&lt;IconoMenu :id=&quot;modulo.id&quot;&gt;&lt;i class=&quot;bx bx-box&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/IconoMenu&gt;
+</code></pre>
+<p><code>modulo.id</code> es un ejemplo: usar el nombre real del campo.</p>
+<p><strong>No quitar Boxicons.</strong> Otras partes lo siguen usando, como el asa para arrastrar (<code>bx-grid-vertical</code>).</p>
+<h2>4. Íconos a color</h2>
+<p>Copiar <code>modulos/</code>, <code>secciones/</code> y <code>registros/</code> a <code>/iconos/</code>. Se usan como imagen:</p>
+<pre tabindex="0"><code class="language-html">&lt;img src=&quot;/iconos/modulos/aguas-alimentos.svg&quot; width=&quot;56&quot; height=&quot;56&quot; alt=&quot;&quot;&gt;
+&lt;span&gt;Aguas y alimentos&lt;/span&gt;
+</code></pre>
+<p>El <code>alt</code> va vacío porque el nombre está al lado; si se llena, el lector de pantalla lo dice dos veces.</p>
+<h2>5. Reglas</h2>
+<ol>
+<li>El nombre siempre acompaña al ícono.</li>
+<li>Si el menú se pliega y solo quedan íconos, cada botón necesita <code>aria-label</code> con el nombre y un texto visible al pasar el cursor o al llegar con el teclado.</li>
+<li>No cambiar colores, proporciones ni grosor del trazo.</li>
+<li>En el menú van los de línea. Los de color no se usan ahí.</li>
+<li>No mezclar Boxicons y los nuevos dentro del menú cuando termine el cambio.</li>
+</ol>
+<h2>6. Orden de trabajo</h2>
+<ol>
+<li><strong>Probar un módulo:</strong> número 6 y sus secciones <code>6-2</code> a <code>6-7</code>.</li>
+<li><strong>Prueba con dos personas del laboratorio:</strong> pedirles que abran «Ficha de alimentos» y después «Bitácoras de alimentos».</li>
+<li>Si ninguna abre la equivocada, cambiar los otros diez módulos. Si alguien duda, avisar antes de seguir: se ajustan esos dibujos.</li>
+<li>Agregar los íconos a color al inicio y a las portadas.</li>
+</ol>
+<p>Para regresar al estado anterior basta con volver a poner los <code>&lt;i class=&quot;bx …&quot;&gt;</code>. Conviene hacer cada paso en un cambio separado.</p>
+<h2>7. Se acepta cuando</h2>
+<ul>
+<li class="ck">Los 11 módulos y las 51 secciones visibles muestran su ícono, según <code>iconos.json</code>.</li>
+<li class="ck">El ícono cambia de color junto con el texto en la sección activa y al pasar el cursor.</li>
+<li class="ck">El menú se ve bien en computadora y celular, y con el texto del navegador al 200 %.</li>
+<li class="ck">Con el teclado, el foco sigue visible en cada opción.</li>
+<li class="ck">El lector de pantalla dice cada nombre una sola vez.</li>
+<li class="ck">No aparecen errores 404 de <code>/iconos/</code> en la consola.</li>
+<li class="ck">Arrastrar módulos y secciones en «Administración del menú» sigue funcionando.</li>
+</ul>
+<h2>8. Por confirmar en el proyecto</h2>
+<p>Estas instrucciones se escribieron a partir del HTML de «Administración del menú», sin ver el código.</p>
+<ul>
+<li><strong>Vue 3:</strong> parece usarse, por las marcas del HTML. Si no, sirve el ejemplo con <code>&lt;svg&gt;</code>.</li>
+<li><strong>Dónde se guarda la clase <code>bx</code> de cada módulo:</strong> si está en la base de datos, no borrarla. Se necesita para los módulos ocultos y para regresar.</li>
+<li><strong>Menú lateral real:</strong> aquí solo se vio la pantalla que lo administra; el HTML del menú puede ser distinto.</li>
+</ul>
+<h2>Licencia</h2>
+<p>39 de los íconos del menú, y la base de la escoba en <code>registros/aseo-linea.svg</code>, son de Lucide (licencia ISC). Conservar <code>LICENCIA-LUCIDE.txt</code> junto a los archivos. Los demás son propios de Nisa Nabani.</p>
+</main></body></html>
