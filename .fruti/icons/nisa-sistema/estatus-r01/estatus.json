@@ -1,0 +1,44 @@
+[
+ {
+  "valor": "I",
+  "nombre": "Ingresada",
+  "icono": "ingresada",
+  "texto": "#3F4A66",
+  "fondo": "#E9ECF3"
+ },
+ {
+  "valor": "P",
+  "nombre": "En proceso",
+  "icono": "en-proceso",
+  "texto": "#052A76",
+  "fondo": "#DDE7FB"
+ },
+ {
+  "valor": "G",
+  "nombre": "Generando informe",
+  "icono": "generando-informe",
+  "texto": "#4C5400",
+  "fondo": "#F0F4C6"
+ },
+ {
+  "valor": "T",
+  "nombre": "Terminada",
+  "icono": "terminada",
+  "texto": "#1E5A22",
+  "fondo": "#E3F1E4"
+ },
+ {
+  "valor": "X",
+  "nombre": "Cancelada",
+  "icono": "cancelada",
+  "texto": "#A11D13",
+  "fondo": "#FDE7E5"
+ },
+ {
+  "valor": "C",
+  "nombre": "Cortesía",
+  "icono": "cortesia",
+  "texto": "#6B2A86",
+  "fondo": "#F4E8F9"
+ }
+]

@@ -1,0 +1,24 @@
+# Íconos de estatus de muestra · Nisa Nabani · r01. Uso: python3 gen.py
+import os,json
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+H='M13.500 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.500z'
+ST={ # valor del select: clave, nombre, texto, fondo, dibujo
+'I':('ingresada','Ingresada','#3F4A66','#E9ECF3','<path d="M12 3v9.500M8 9l4 4 4-4M3.500 14.500v3a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-3"/>'),
+'P':('en-proceso','En proceso','#052A76','#DDE7FB','<path d="M9 3h6M10 3v6.200L4.600 18a2 2 0 0 0 1.700 3h11.400a2 2 0 0 0 1.700-3L14 9.200V3"/><path d="M8 14.800h8l2.200 3.700a.5.5 0 0 1-.4.8H6.200a.5.5 0 0 1-.4-.8z" fill="currentColor" stroke="none"/>'),
+'G':('generando-informe','Generando informe','#4C5400','#F0F4C6',f'<path d="{H}M13.500 3v5.500H19"/><g fill="currentColor" stroke="none"><circle cx="8.700" cy="15" r="1.350"/><circle cx="12" cy="15" r="1.350"/><circle cx="15.300" cy="15" r="1.350"/></g>'),
+'T':('terminada','Terminada','#1E5A22','#E3F1E4','<mask id="et"><path d="M0 0h24v24H0z" fill="#fff" stroke="none"/><path d="m7.600 12.300 3 3 5.800-6.300" stroke="#000" stroke-width="2.400"/></mask><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" mask="url(#et)"/>'),
+'X':('cancelada','Cancelada','#A11D13','#FDE7E5','<circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/>'),
+'C':('cortesia','Cortesía','#6B2A86','#F4E8F9','<path d="M3.500 8h17v4h-17zM5.200 12v7a2 2 0 0 0 2 2h9.600a2 2 0 0 0 2-2v-7M12 8v13M12 8C10.500 4.500 9 3 7.500 3a2.500 2.500 0 0 0 0 5zM12 8c1.500-3.500 3-5 4.500-5a2.500 2.500 0 0 1 0 5z"/>')}
+def svg(k,ex=''): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{ex}>{ST[k][4]}</svg>'
+def L(h):
+    f=lambda c:c/12.92 if c<=.03928 else((c+.055)/1.055)**2.4
+    a,b,c=[f(int(h[i:i+2],16)/255) for i in(1,3,5)];return .2126*a+.7152*b+.0722*c
+def et(k): v=ST[k];return f'<span class="e" style="color:{v[2]};background:{v[3]}">{svg(k)}{v[1]}</span>'
+if __name__=='__main__':
+    for k,v in ST.items():
+        open(f'svg/{v[0]}.svg','w').write(svg(k));print(v[1],round((L(v[3])+.05)/(L(v[2])+.05),1))
+    json.dump([{'valor':k,'nombre':v[1],'icono':v[0],'texto':v[2],'fondo':v[3]} for k,v in ST.items()],open('estatus.json','w'),ensure_ascii=False,indent=1)
+    D={'I':'Llegó y tiene folio.','P':'Está en análisis.','G':'El informe se está preparando.','T':'Informe listo.','X':'Ya no se procesa.','C':'Sin costo para el cliente.'}
+    css=':root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#F2F4F8;color:#141B33;font:400 15px/24px Poppins,system-ui,sans-serif}main{max-width:960px;margin:auto;padding:44px 16px 72px;display:grid;gap:44px;grid-template-columns:minmax(0,1fr)}h1,h2,p,ul{margin:0;padding:0}h1,h2{font-weight:600;color:#052A76;line-height:1.28}h1{font-size:clamp(28px,5vw,38px)}h2{font-size:22px;margin-bottom:14px}p{color:#535B70;max-width:62ch}.g{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g li,.c{background:#fff;border:1px solid #DFE3EC;border-radius:18px;padding:22px}.g li{display:grid;gap:14px;justify-items:start;align-content:start}.g i{width:72px;height:72px;border-radius:20px;display:grid;place-items:center}.g i svg{width:40px;height:40px}.g b{display:block;font-weight:600;color:#052A76}.e{display:inline-flex;gap:7px;align-items:center;border-radius:99px;padding:4px 13px 4px 9px;font-weight:500;font-size:14px;line-height:22px}.e svg{width:18px;height:18px}.c{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}.t{gap:18px 30px;color:#052A76}.t div{display:flex;gap:14px;align-items:center}@media(max-width:700px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.g li{padding:16px}}'
+    fila=lambda s,g='':f'<div style="{g}">'+''.join(svg(k,f' width="{s}" height="{s}"') for k in ST)+'</div>'
+    open('estatus.html','w').write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estatus de muestra · Nisa Nabani</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>'+css+'</style></head><body><main><header><h1>Estatus de muestra</h1><p style="margin-top:12px">Seis estatus con forma y color propios. Sin color, la forma sigue diciendo cuál es.</p></header><section><ul class="g">'+''.join(f'<li><i style="color:{v[2]};background:{v[3]}">{svg(k)}</i><div><b>{v[1]}</b><p>{D[k]}</p></div></li>' for k,v in ST.items())+'</ul></section><section><h2>Etiquetas</h2><div class="c">'+''.join(map(et,ST))+'</div></section><section><h2>Tamaños y un solo color</h2><div class="c t">'+fila(32)+fila(24)+fila(18)+fila(16)+'</div></section></main></body></html>')

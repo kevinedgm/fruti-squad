@@ -1,8 +1,15 @@
 # Carga
 
-Indicador de carga y proceso: el símbolo Colonia de NisaLab, con sus células apareciendo una tras otra y la pera al final.
+Seis formas de esperar, según cuánto dura y qué se sabe. Propuesta; reemplaza al símbolo Colonia.
 
-- Un paso de 200 ms por célula (`paso-carga`), en bucle. Con `prefers-reduced-motion` el símbolo queda quieto.
-- A 56 px en estados de carga de página o de proceso largo, con texto de qué se procesa y el avance en `datos`. A 16–20 px dentro de botones.
-- No usar un spinner genérico en el sistema.
-- El consumidor provee: el texto de la tarea y, si se conoce, el avance.
+| Espera | Se muestra |
+|---|---|
+| 0 a 0.3 s | Nada |
+| 0.3 a 2 s | Silueta en tablas y fichas, línea en el header o carga en el botón |
+| 2 a 10 s | Matraz con texto, o avance si se conoce |
+| Más de 10 s | Avance que se puede mandar a segundo plano; un aviso al terminar |
+
+- El texto dice qué se carga: «Abriendo bitácora», no «Cargando».
+- El botón conserva su ancho e ignora el segundo clic.
+- La zona que carga lleva `aria-busy`; el avance, `role="progressbar"` con su valor.
+- Con movimiento reducido todo queda quieto y el texto informa.

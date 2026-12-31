@@ -170,6 +170,61 @@ W('components/IconosMenu/README.md',f'''# IconosMenu
 - 39 vienen de Lucide (licencia ISC); el resto son propios.
 - `assets/Modulos/iconos.json` dice cuál le toca a cada número de módulo y sección.
 ''')
+import importlib.util as iu
+_d=os.getcwd();_s=iu.spec_from_file_location('es','../estatus-r01/gen.py');es=iu.module_from_spec(_s);_s.loader.exec_module(es);os.chdir(_d)
+W('components/EstatusMuestra/preview.html',pre('Datos',150,1000,'<div class="fe">'+''.join(map(es.et,es.ST))+'</div><div class="fe" style="margin-top:20px;color:var(--az)">'+''.join(es.svg(k,' width="28" height="28"') for k in es.ST)+'</div>','.fe{display:flex;flex-wrap:wrap;gap:12px 16px}.e{display:inline-flex;gap:7px;align-items:center;border-radius:99px;padding:4px 13px 4px 9px;font-weight:500;font-size:14px;line-height:22px}.e svg{width:18px;height:18px}'))
+W('components/EstatusMuestra/README.md','''# EstatusMuestra
+
+Los seis valores del filtro de estatus del sistema. Propuesta, sin aprobar.
+
+| Valor | Estatus | Texto | Fondo |
+|---|---|---|---|
+'''+''.join(f'| {k} | {v[1]} | `{v[2]}` | `{v[3]}` |\n' for k,v in es.ST.items())+'''
+- Siempre ícono y palabra. A 18 px en etiquetas y filtros.
+- «Todos» es una opción del filtro, no un estatus.
+- **Por resolver:** `EstadoMuestra` trata Cortesía como pago y no tiene Ingresada; el filtro del sistema trata ambas como estatus.
+''')
+CV=open('../cargas-overlays-r01/cargas-overlays.html').read()
+def parte(g,h,quita): return f'<!-- @dsCard group="{g}" height={h} width=1140 -->\n'+CV.replace('</style>',f'main>header,#{quita}{{display:none}}main{{padding:24px 16px}}</style>',1)
+W('components/Carga/preview.html',parte('Avisos y diálogos',900,'s-ventanas'))
+W('components/Carga/README.md','''# Carga
+
+Seis formas de esperar, según cuánto dura y qué se sabe. Propuesta; reemplaza al símbolo Colonia.
+
+| Espera | Se muestra |
+|---|---|
+| 0 a 0.3 s | Nada |
+| 0.3 a 2 s | Silueta en tablas y fichas, línea en el header o carga en el botón |
+| 2 a 10 s | Matraz con texto, o avance si se conoce |
+| Más de 10 s | Avance que se puede mandar a segundo plano; un aviso al terminar |
+
+- El texto dice qué se carga: «Abriendo bitácora», no «Cargando».
+- El botón conserva su ancho e ignora el segundo clic.
+- La zona que carga lleva `aria-busy`; el avance, `role="progressbar"` con su valor.
+- Con movimiento reducido todo queda quieto y el texto informa.
+''')
+W('components/Ventanas/preview.html',parte('Avisos y diálogos',1180,'s-cargas'))
+W('components/Ventanas/README.md','''# Ventanas
+
+Lo que se abre encima de la página. Propuesta; conserva la anatomía de `Dialogo` y renueva material y movimiento.
+
+| Pieza | Cuándo | Se cierra con |
+|---|---|---|
+| Ventana de trabajo | Capturar algo corto | Cerrar, Cancelar, Esc; si hay datos, pregunta |
+| Confirmación | Solo lo que no se puede deshacer | «Conservar» o Esc |
+| Panel lateral | Consultar un registro | Cerrar, Esc, clic fuera |
+| Búsqueda | Llegar a un folio con «/» | Elegir, Esc, clic fuera |
+| Menú de fila y filtro | Acciones u opciones | Elegir, Esc, clic fuera |
+| Ayuda breve | Explicar un término | Esc, clic fuera |
+| Aviso | Resultado de una acción | Solo, a los 6 s; 10 s con «Deshacer» |
+| Proceso largo | Avance conocido | «Seguir trabajando» no lo detiene |
+
+- `<dialog>` y `popover` nativos: el navegador encierra el foco, atiende Esc y lo devuelve.
+- Nunca una ventana sobre otra: la duda de descartar aparece en el pie de la misma ventana.
+- El aviso se pausa con el puntero o el foco y se mueve dentro de la ventana abierta; fuera quedaría sin poder tocarse.
+- Hasta 600 px las ventanas suben desde abajo y los avisos van arriba.
+- Entrada de 260 ms; velo `rgba(2,20,60,.5)` con desenfoque de 3 px; radio 24.
+''')
 import base64
 mi=lambda k,n:f'<img src="data:image/svg+xml;base64,{base64.b64encode(open(f"../membresias-r01/svg/{k}.svg","rb").read()).decode()}" width="{n}" height="{n}" alt="">'
 W('components/InsigniaMembresia/preview.html',pre('Datos',236,1000,'<ul class="fm">'+''.join(f'<li>{mi(k,96)}<b>{t}</b></li>' for k,t in(('hierro-1','Hierro 1'),('cobre-6','Cobre 6'),('bronce-11','Bronce 11'),('plata-16','Plata 16'),('oro-21','Oro 21'),('platino-26','Platino 26'),('diamante','Diamante')))+'</ul><p class="ch">'+''.join(f'<span>{mi(k+"-chico",28)}{t}</span>' for k,t in(('hierro-3','Hierro 3'),('plata-17','Plata 17'),('oro-24','Oro 24')))+'</p>','.fm{display:flex;flex-wrap:wrap;gap:16px 30px}.fm li{display:grid;justify-items:center;gap:6px}.fm b,.ch{color:var(--az);font-weight:600}.ch{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0}.ch span{display:flex;gap:8px;align-items:center}'))
