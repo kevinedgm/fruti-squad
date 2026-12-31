@@ -1,0 +1,316 @@
+{
+ "modulos": {
+  "11": {
+   "nombre": "Muestras e informes",
+   "menu": "test-tube",
+   "color": "Modulos/muestras.svg"
+  },
+  "3": {
+   "nombre": "Bebidas alcohólicas",
+   "menu": "bottle-wine",
+   "color": "Modulos/bebidas.svg"
+  },
+  "6": {
+   "nombre": "Aguas y alimentos",
+   "menu": "aguas-alimentos",
+   "color": "Modulos/aguas-alimentos.svg"
+  },
+  "14": {
+   "nombre": "Calidad",
+   "menu": "badge-check",
+   "color": "Modulos/calidad.svg"
+  },
+  "2": {
+   "nombre": "Clientes",
+   "menu": "building-2",
+   "color": "Modulos/clientes.svg"
+  },
+  "10": {
+   "nombre": "Cobranza",
+   "menu": "hand-coins",
+   "color": "Modulos/cobranza.svg"
+  },
+  "9": {
+   "nombre": "Compras e inventario",
+   "menu": "shopping-cart",
+   "color": "Modulos/compras.svg"
+  },
+  "4": {
+   "nombre": "Reportes",
+   "menu": "chart-column",
+   "color": "Modulos/reportes.svg"
+  },
+  "12": {
+   "nombre": "Catálogos",
+   "menu": "library",
+   "color": "Modulos/catalogos.svg"
+  },
+  "1": {
+   "nombre": "Administración",
+   "menu": "settings",
+   "color": "Modulos/administracion.svg"
+  },
+  "13": {
+   "nombre": "Versiones anteriores",
+   "menu": "history",
+   "color": "Modulos/versiones.svg"
+  }
+ },
+ "secciones": {
+  "3-7": {
+   "nombre": "Muestras de hoy",
+   "menu": "muestras-hoy",
+   "color": "Secciones/muestras-hoy.svg"
+  },
+  "3-10": {
+   "nombre": "Informes y documentos",
+   "menu": "file-check",
+   "color": "Secciones/file-check.svg"
+  },
+  "3-9": {
+   "nombre": "Recepción de muestras",
+   "menu": "recepcion-muestras",
+   "color": "Secciones/recepcion-muestras.svg"
+  },
+  "3-11": {
+   "nombre": "Bitácoras",
+   "menu": "notebook-pen",
+   "color": "Secciones/notebook-pen.svg"
+  },
+  "3-2": {
+   "nombre": "Ficha de análisis",
+   "menu": "clipboard-list",
+   "color": "Secciones/clipboard-list.svg"
+  },
+  "3-3": {
+   "nombre": "Revisión y enmiendas",
+   "menu": "file-pen-line",
+   "color": "Secciones/file-pen-line.svg"
+  },
+  "6-2": {
+   "nombre": "Recepción de muestras",
+   "menu": "recepcion-muestras",
+   "color": "Secciones/recepcion-muestras.svg"
+  },
+  "6-3": {
+   "nombre": "Bitácoras de aguas",
+   "menu": "bitacora-aguas",
+   "color": "Secciones/bitacora-aguas.svg"
+  },
+  "6-4": {
+   "nombre": "Ficha de aguas",
+   "menu": "ficha-aguas",
+   "color": "Secciones/ficha-aguas.svg"
+  },
+  "6-6": {
+   "nombre": "Bitácoras de alimentos",
+   "menu": "bitacora-alimentos",
+   "color": "Secciones/bitacora-alimentos.svg"
+  },
+  "6-5": {
+   "nombre": "Ficha de alimentos",
+   "menu": "ficha-alimentos",
+   "color": "Secciones/ficha-alimentos.svg"
+  },
+  "6-7": {
+   "nombre": "Bitácoras de suelos",
+   "menu": "bitacora-suelos",
+   "color": "Secciones/bitacora-suelos.svg"
+  },
+  "14-1": {
+   "nombre": "Registros de calidad",
+   "menu": "registros-calidad",
+   "color": "Secciones/registros-calidad.svg"
+  },
+  "14-2": {
+   "nombre": "Disoluciones",
+   "menu": "beaker",
+   "color": "Secciones/beaker.svg"
+  },
+  "11-18": {
+   "nombre": "Hojas de seguridad",
+   "menu": "file-exclamation-point",
+   "color": "Secciones/file-exclamation-point.svg"
+  },
+  "1-3": {
+   "nombre": "Sistema de gestión",
+   "menu": "sistema-gestion",
+   "color": "Secciones/sistema-gestion.svg"
+  },
+  "11-15": {
+   "nombre": "Control de cambios",
+   "menu": "file-diff",
+   "color": "Secciones/file-diff.svg"
+  },
+  "2-1": {
+   "nombre": "Registro de clientes",
+   "menu": "contact",
+   "color": "Secciones/contact.svg"
+  },
+  "10-1": {
+   "nombre": "Cotizaciones",
+   "menu": "receipt-text",
+   "color": "Secciones/receipt-text.svg"
+  },
+  "8-1": {
+   "nombre": "Cupones",
+   "menu": "ticket-percent",
+   "color": "Secciones/ticket-percent.svg"
+  },
+  "5-2": {
+   "nombre": "Accesos al panel",
+   "menu": "key-round",
+   "color": "Secciones/key-round.svg"
+  },
+  "11-12": {
+   "nombre": "Órdenes por cobrar",
+   "menu": "clipboard-clock",
+   "color": "Secciones/clipboard-clock.svg"
+  },
+  "5-1": {
+   "nombre": "Aprobación de pagos",
+   "menu": "banknote-check",
+   "color": "Secciones/banknote-check.svg"
+  },
+  "2-4": {
+   "nombre": "Bolsa electrónica y pagos",
+   "menu": "wallet",
+   "color": "Secciones/wallet.svg"
+  },
+  "2-3": {
+   "nombre": "Estados de cuenta",
+   "menu": "file-spreadsheet",
+   "color": "Secciones/file-spreadsheet.svg"
+  },
+  "9-6": {
+   "nombre": "Gestión de compras",
+   "menu": "shopping-bag",
+   "color": "Secciones/shopping-bag.svg"
+  },
+  "9-4": {
+   "nombre": "Inventario",
+   "menu": "boxes",
+   "color": "Secciones/boxes.svg"
+  },
+  "9-2": {
+   "nombre": "Productos",
+   "menu": "package",
+   "color": "Secciones/package.svg"
+  },
+  "4-3": {
+   "nombre": "Indicadores del laboratorio",
+   "menu": "gauge",
+   "color": "Secciones/gauge.svg"
+  },
+  "4-2": {
+   "nombre": "Estadísticas de muestras",
+   "menu": "chart-pie",
+   "color": "Secciones/chart-pie.svg"
+  },
+  "4-4": {
+   "nombre": "Análisis por parámetro",
+   "menu": "chart-scatter",
+   "color": "Secciones/chart-scatter.svg"
+  },
+  "4-5": {
+   "nombre": "Resultados por agave",
+   "menu": "resultados-agave",
+   "color": "Secciones/resultados-agave.svg"
+  },
+  "4-1": {
+   "nombre": "Ingresos",
+   "menu": "circle-dollar-sign",
+   "color": "Secciones/circle-dollar-sign.svg"
+  },
+  "1-4": {
+   "nombre": "Servicios y precios",
+   "menu": "tags",
+   "color": "Secciones/tags.svg"
+  },
+  "12-1": {
+   "nombre": "Normas",
+   "menu": "scroll-text",
+   "color": "Secciones/scroll-text.svg"
+  },
+  "12-2": {
+   "nombre": "Referencias de informes",
+   "menu": "bookmark",
+   "color": "Secciones/bookmark.svg"
+  },
+  "12-4": {
+   "nombre": "Agaves",
+   "menu": "agave",
+   "color": "Secciones/agave.svg"
+  },
+  "12-5": {
+   "nombre": "Clases",
+   "menu": "barrel",
+   "color": "Secciones/barrel.svg"
+  },
+  "12-6": {
+   "nombre": "Categorías",
+   "menu": "layers",
+   "color": "Secciones/layers.svg"
+  },
+  "12-3": {
+   "nombre": "Proveedores",
+   "menu": "truck",
+   "color": "Secciones/truck.svg"
+  },
+  "1-6": {
+   "nombre": "Usuarios",
+   "menu": "users",
+   "color": "Secciones/users.svg"
+  },
+  "1-5": {
+   "nombre": "Agenda y avisos",
+   "menu": "agenda-avisos",
+   "color": "Secciones/agenda-avisos.svg"
+  },
+  "3-1": {
+   "nombre": "Recepción de bebidas",
+   "menu": "recepcion-bebidas",
+   "color": "Secciones/recepcion-bebidas.svg"
+  },
+  "3-4": {
+   "nombre": "Bitácoras de bebidas",
+   "menu": "bitacora-bebidas",
+   "color": "Secciones/bitacora-bebidas.svg"
+  },
+  "11-17": {
+   "nombre": "Bitácoras (intermedia)",
+   "menu": "notebook-pen",
+   "color": "Secciones/notebook-pen.svg"
+  },
+  "13-2": {
+   "nombre": "Recepción de aguas",
+   "menu": "recepcion-aguas",
+   "color": "Secciones/recepcion-aguas.svg"
+  },
+  "3-6": {
+   "nombre": "Informes y documentos",
+   "menu": "file-check",
+   "color": "Secciones/file-check.svg"
+  },
+  "2-2": {
+   "nombre": "Clientes",
+   "menu": "building-2",
+   "color": "Secciones/building-2.svg"
+  },
+  "13-1": {
+   "nombre": "Inventario",
+   "menu": "boxes",
+   "color": "Secciones/boxes.svg"
+  },
+  "13-3": {
+   "nombre": "Catálogo de servicios",
+   "menu": "tags",
+   "color": "Secciones/tags.svg"
+  },
+  "1-2": {
+   "nombre": "Control de cambios",
+   "menu": "file-diff",
+   "color": "Secciones/file-diff.svg"
+  }
+ }
+}

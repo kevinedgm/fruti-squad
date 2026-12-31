@@ -1,0 +1,211 @@
+# Sistema de diseño Nisa Nabani. Uso: python3 build.py <icons de lucide-static> [transcripción con los ids de las subidas]
+# Hereda valores de ../nabi-design-system (NisaLab) y estilos de ../shell-header-r02. Salida: project/ y assets-subir.json
+import os,sys,json,re,shutil,subprocess,copy
+D=os.path.dirname(os.path.abspath(__file__));os.chdir(D);LU=os.path.abspath(sys.argv[1]);R='..';P='project'
+subprocess.run([sys.executable,'../shell-header-r02/gen.py',LU],check=True)
+SH=open('../shell-header-r02/header.html').read();CSS=re.search(r'<style>(.*?)</style>',SH,re.S)[1]
+dat=re.search(r'<script>const L=(.*?),M=(\[.*?\]),C=(\{.*?\}),R=(\[.*?\]),AR=(\{.*?\});',SH,re.S)
+L,M,C,REG,AR=[json.loads(x) for x in dat.groups()]
+if os.path.exists(P+'/components'): shutil.rmtree(P+'/components')
+def W(f,t): f=P+'/'+f;os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w').write(t)
+FU='https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap'
+def pre(grupo,h,w,cuerpo,css='',pad=24): return f'<!-- @dsCard group="{grupo}" height={h} width={w} -->\n<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{FU}"><style>{CSS}\nbody{{padding:{pad}px}}{css}</style></head><body>{cuerpo}</body></html>'
+def S(k,n=22): return f'<svg width="{n}" height="{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{L[k]}</svg>'
+I=lambda k,n=None:f'<img src="{C.get(k) or AR[k]}" alt=""'+(f' width="{n}" height="{n}"' if n else '')+'>'
+placa=lambda i:f'<span class="placa" aria-hidden="true">{i}</span>'
+pri=lambda t,m=True:f'<button type="button" class="b pri">{S("plus") if m else ""}<span class="bt">{t}</span></button>'
+sg=lambda i,t:f'<button type="button" class="b seg">{S(i)}<span class="bt">{t}</span></button>'
+def cab(ru,ic,t,d='',a=''):
+    r=f'<div class="ruta"><nav aria-label="Ruta de {t}"><ol>'+''.join(f'<li{" class=pa" if i==len(ru)-1 else ""}><a href="#">{x}</a></li>' for i,x in enumerate(ru))+'</ol></nav></div>' if ru else ''
+    return f'<header class="cab">{r}<div class="fila">{placa(ic)}<div class="tx"><h1>{t}</h1>{f"<p>{d}</p>" if d else ""}</div>{f"<div class=acc>{a}</div>" if a else ""}</div></header>'
+# ---------- valores
+T=json.load(open('../nabi-design-system/tokens.json'));T['name']='Nisa Nabani';T['version']=1
+fuera={'area-agricolas','area-ambiental','area-agave','area-farmacia','area-consultoria','area-aguas','area-alimentos','area-bebidas'}
+T['color']['tokens']=[t for t in T['color']['tokens'] if t['name'] not in fuera]
+def usa(n,u):
+    for t in T['color']['tokens']:
+        if t['name']==n: t['usage']=u;return
+    raise KeyError(n)
+usa('primary','Azul de Nisa Nabani. Acción principal sobre fondo claro, enlaces, módulo activo del menú y cuerpo de los íconos. Blanco encima: 13.1:1.')
+usa('primary-hover','Azul al pasar el cursor e inicio de la franja del header.')
+usa('primary-soft','Sección activa del menú, fila seleccionada e iniciales de usuario. «primary» encima: 11.2:1.')
+usa('pera','Acento lima. En la franja, la única acción principal; en los íconos, un detalle. Texto «text» encima: 10.2:1. Nunca como texto sobre blanco ni como fondo repetido.')
+T['color']['tokens']+=[{'name':n,'value':v,'usage':u} for n,v,u in(
+ ('franja','#0A3690','Final del degradado de la franja: linear-gradient(100deg, primary-hover, franja). Blanco encima: 10.8:1.'),
+ ('on-franja','#DCE5FA','Ruta y descripción sobre la franja. 8.6:1 en el punto más claro.'),
+ ('franja-borde','#9DB2EA','Contorno del botón secundario y flechas de la ruta sobre la franja. 5.1:1.'),
+ ('icono-menu','#4A5B8C','Íconos de línea inactivos del menú. 6.6:1 sobre blanco.'),
+ ('icono-pestana','#6F8FD6','Pestaña de los íconos de carpeta, separador y hoja. Solo dentro del ícono.'))]
+T['radius']['tokens']=[{'name':n,'value':v,'usage':u} for n,v,u in(('radius-sm','8px','Etiquetas de estado.'),('radius-md','10px','Elementos pequeños dentro de una tarjeta.'),('radius-lg','12px','Botones, campos y opciones del menú.'),('radius-xl','18px','Tarjetas, tablas, diálogos y placa del ícono.'),('radius-2xl','24px','Franja del header y panel del menú.'),('radius-pill','999px','Iniciales de usuario y puntos.'))]
+T['spacing']['tokens'].append({'name':'space-12','value':'48px','usage':'Aire al final de la página.'})
+T['sizing']['tokens']+=[{'name':n,'value':v,'usage':u} for n,v,u in(('menu-ancho','308px','Menú lateral abierto.'),('menu-plegado','84px','Menú lateral plegado: solo íconos.'),('menu-opcion','48px','Alto de un módulo en el menú. Las secciones, 44px.'),('placa','80px','Placa blanca del ícono en el header; 60px en celular y 44px en la barra fija.'),('franja-solape','52px','Cuánto baja la franja por detrás del contenido.'),('header-accion','48px','Alto de los botones del header.'),('corte-cajon','900px','A este ancho o menos, el menú es un cajón.'),('corte-celular','600px','A este ancho o menos, la ruta muestra un nivel y el botón secundario queda en ícono.'))]
+T['shadow']['tokens']+=[{'name':'shadow-acceso','value':'0 1px 2px rgba(5, 42, 118, 0.05), 0 6px 16px rgba(5, 42, 118, 0.05)','usage':'Tarjetas de acceso.'},{'name':'shadow-barra','value':'0 6px 20px rgba(5, 42, 118, 0.22)','usage':'Barra fija del header.'}]
+for g in T['type']['groups']:
+    if g['name']=='Títulos': g['styles'].insert(0,{'name':'titulo-header','fontSize':'34px','lineHeight':'42px','fontWeight':600,'sample':'Recepción de muestras','usage':'Título de la página en la franja. 30/38 en tableta y 24/30 en celular. Uno por pantalla.'})
+os.makedirs(P,exist_ok=True);W('tokens.json',json.dumps(T,ensure_ascii=False,indent=1))
+# ---------- componentes heredados de NisaLab
+for c in('Boton','Campo','Dialogo','Carga','EstadoMuestra','IdMuestra','ResultadoAnalisis','TablaResultados'):
+    s=open(f'../nabi-design-system/components/{c}/preview.html').read()
+    g={'Boton':'Controles','Campo':'Controles','Dialogo':'Avisos y diálogos','Carga':'Avisos y diálogos','EstadoMuestra':'Datos','IdMuestra':'Datos','ResultadoAnalisis':'Datos','TablaResultados':'Datos'}[c]
+    s=re.sub(r'group="[^"]*"',f'group="{g}"',s,count=1)
+    a,b=('var(--radius-sm,6px)','var(--radius-lg,12px)') if c in('Boton','Campo') else('var(--radius-lg,12px)','var(--radius-xl,18px)')
+    s=s.replace(a,b)
+    if c=='ResultadoAnalisis': s=s.replace('</style>','@media(max-width:600px){body,body>*{flex-wrap:wrap!important;grid-template-columns:minmax(0,1fr)!important}}</style>',1)
+    if c=='Dialogo': s=s.replace('height=760','height=800');s=re.sub(r'(\.btn\{[^}]*?)var\(--radius-sm,6px\)',r'\1var(--radius-lg,12px)',s)
+    W(f'components/{c}/preview.html',s);W(f'components/{c}/README.md',(lambda t:t.replace('Radio `radius-sm`','Radio `radius-lg`').replace('radio `radius-md`. Etiqueta','radio `radius-lg`. Etiqueta'))(open(f'../nabi-design-system/components/{c}/README.md').read()))
+# ---------- app shell
+def shell(h,w,ruta,extra=''): return f'<!-- @dsCard group="App shell" height={h} width={w} -->\n'+SH.replace('let H=location.hash.slice(2);',f"let H=location.hash.slice(2)||'{ruta}';{extra}")
+W('components/AppShell/preview.html',shell(820,1360,'s/6-2'))
+W('components/AppShell/README.md','''# AppShell
+
+Marco de todas las pantallas: menú lateral, header, barra fija y contenido. La muestra funciona: abre módulos y secciones, pliega el menú y baja por la tabla.
+
+- **Rejilla:** margen de 16 px, menú de `menu-ancho`, separación de 16 px y contenido. Plegado, el menú mide `menu-plegado`.
+- **Orden:** menú, header, contenido. El contenido empieza `franja-solape` antes de que termine la franja, así la primera tarjeta la cruza.
+- **Alineación:** el texto del header y el contenido comparten el mismo margen: 32 px en computadora, 16 px en celular.
+- **Tableta y celular** (`corte-cajon`, 900 px): el menú es un cajón. Se cierra con X, Esc o tocando fuera; el foco entra al cajón y vuelve al botón.
+- **Al cambiar de página:** el foco va al título y cambia el nombre de la pestaña.
+- **Quien lo usa aporta:** logo, usuario, sucursal, página activa, título, descripción opcional y acciones.
+
+Logo, personas, folios, descripciones y acciones son ejemplos.
+''')
+W('components/AppShellCelular/preview.html',shell(800,390,'s/6-2'))
+W('components/AppShellCelular/README.md','''# AppShellCelular
+
+El mismo AppShell a 390 px. No es otro componente: el código es uno solo.
+
+- La ruta muestra solo el nivel anterior, para volver con un toque.
+- La acción principal ocupa el ancho y va primero; la secundaria queda en su ícono con `aria-label`.
+- La barra fija lleva menú, ícono, título y acción principal en ícono.
+- Botones de 44 px o más.
+''')
+v=lambda t,x:f'<section><h2 class="v">{t}</h2>{x}<div style="height:52px"></div></section>'
+VC='.v{font:600 15px/22px Poppins,sans-serif;color:var(--mu);margin:0 0 10px}section+section{margin-top:28px}'
+W('components/HeaderPagina/preview.html',pre('App shell',1122,1100,
+ v('Principal',cab([], S('house'),'Hola','Jueves, 31 de diciembre de 2026',pri('Ver muestras de hoy',False)))+
+ v('Módulo',cab(['Principal'],I('m-aguas-alimentos'),'Aguas y alimentos','Recepción, bitácoras y fichas de aguas, alimentos y suelos.'))+
+ v('Sección',cab(['Principal','Aguas y alimentos'],I('s-recepcion-muestras'),'Recepción de muestras','Muestras que llegan al laboratorio.',sg('printer','Imprimir etiquetas')+pri('Registrar muestra')))+
+ v('Registro',cab(['Principal','Calidad','Registros de calidad'],I('r-gases'),'Consumo de gases','',sg('printer','Imprimir')+pri('Nuevo registro'))),VC))
+W('components/HeaderPagina/README.md','''# HeaderPagina
+
+Dice dónde estás y qué puedes hacer aquí. Es la misma pieza en todos los niveles.
+
+| Nivel | Ícono | Ruta |
+|---|---|---|
+| Principal | Casa, de línea | No lleva |
+| Módulo | Carpeta | Principal |
+| Sección | Separador | Principal › Módulo |
+| Registro | Hoja | Principal › Módulo › Sección |
+
+- **Franja:** `linear-gradient(100deg, primary-hover, franja)`, `radius-2xl`, borde inferior limpio. Sin desvanecido.
+- **Ruta:** termina en el nivel de arriba. El título ya dice dónde estás; repetirlo sobra.
+- **Título:** `titulo-header` en blanco, el mismo nombre que en el menú. Es el único `h1`.
+- **Descripción:** opcional, una línea en `on-franja`. Si solo repite el título, no va.
+- **Acciones:** una principal en `pera` con verbo y objeto («Registrar muestra») y como máximo una secundaria con contorno `franja-borde`. Las demás van en el contenido.
+''')
+W('components/BarraFija/preview.html',pre('App shell',112,1000,f'<div class="mini ve">{placa(I("s-recepcion-muestras"))}<b>Recepción de muestras</b>{pri("Registrar muestra")}</div>','.mini{position:relative;left:0!important;right:0;border-radius:18px}'))
+W('components/BarraFija/README.md','''# BarraFija
+
+Versión de una línea del header. Aparece cuando la franja sale de la pantalla.
+
+- Lleva ícono, título y solo la acción principal. En celular agrega el botón de menú.
+- Mientras está escondida no recibe foco (`visibility: hidden`).
+- Con movimiento reducido aparece sin deslizarse.
+- Reserva `scroll-padding-top` de 88 px para que no tape lo que recibe el foco.
+''')
+m6=next(m for m in M if m['id']=='6')
+def op(k,t,cls='',cur='',f=True): return f'<li><a class="mi {cls}" href="#"{cur}><span class="o">{S(k)}</span><span class="t">{t}</span>{"<span class=f>"+S("chevron-right",18)+"</span>" if f else ""}</a>'
+mb=next(m for m in M if m['id']=='3');mc=next(m for m in M if m['id']=='14')
+menu='<aside class="men" aria-label="Menú de ejemplo"><nav aria-label="Módulos"><ul>'+op('house','Principal',f=False)+'</li>'+op(mb['l'],mb['n'])+'</li>'+op(m6['l'],m6['n'],'en')+'<ul class="sub">'+''.join(f'<li><a class="mi" href="#"{" aria-current=page" if i==0 else ""}>{S(s["l"])}<span>{s["n"]}</span></a></li>' for i,s in enumerate(m6['s']))+'</ul></li>'+op(mc['l'],mc['n'])+'</li></ul></nav><div class="yo"><i aria-hidden="true">L</i><div><b>Laura M.</b><span>Sucursal de ejemplo</span></div></div></aside>'
+W('components/MenuLateral/preview.html',pre('App shell',640,356,menu,'.men{position:static;height:auto;width:308px;transform:none!important;visibility:visible!important;border-radius:24px}'))
+W('components/MenuLateral/README.md','''# MenuLateral
+
+Módulos y, dentro del módulo abierto, sus secciones. Nunca un tercer nivel.
+
+- **Inactivo:** ícono de línea en `icono-menu`, sin fondo. Un fondo de color en cada opción hace que ninguna destaque.
+- **Módulo activo:** cuadro `primary` con el ícono en `pera` y nombre en 600.
+- **Sección activa:** fondo `primary-soft`, nombre en 600 y `aria-current="page"`.
+- **Al pasar el cursor:** fondo #F1F4FB.
+- **Plegado:** solo íconos de módulo, cada uno con `aria-label` y `title`.
+- El ícono se busca por número en `iconos.json`, no por nombre: hay nombres repetidos.
+''')
+W('components/PlacaIcono/preview.html',pre('Íconos',136,560,'<div class="fr">'+placa(S('house'))+''.join(placa(I(k)) for k in('m-calidad','s-bitacora-aguas','r-destilacion'))+'</div>','.fr{display:flex;gap:16px;padding:20px;border-radius:24px;background:linear-gradient(100deg,var(--n1),var(--n2))}.fr .placa{width:64px;height:64px}.fr .placa img{width:52px;height:52px}body{padding:16px}'))
+W('components/PlacaIcono/README.md','''# PlacaIcono
+
+Cuadro blanco que lleva el ícono sobre la franja.
+
+- **Por qué existe:** el azul del ícono casi iguala al de la franja (1.1:1) y se perdería.
+- El ícono a color llena la placa: 64 px en una de 80. La casa de Principal va en línea, a 36 px.
+- Solo se usa sobre la franja. En tarjetas blancas el ícono va directo.
+- Es decorativa (`aria-hidden`): el título ya dice el nombre.
+''')
+W('components/TarjetaAcceso/preview.html',pre('Datos',152,1000,'<ul class="g">'+''.join(f'<li><a class="k" href="#">{I("s-"+s["l"])}{s["n"]}</a></li>' for s in m6['s'][:3])+'</ul>'))
+W('components/TarjetaAcceso/README.md','''# TarjetaAcceso
+
+Entrada a una sección desde la portada de su módulo.
+
+- Ícono a color de 56 px y nombre en 600. Toda la tarjeta es el enlace.
+- `surface`, borde `border`, `radius-xl` y `shadow-acceso`. Al pasar el cursor, el borde cambia a `primary`.
+- Columnas de 270 px como mínimo; en celular, una sola.
+''')
+FO=[('m-aguas-alimentos','Carpeta','Módulo'),('s-bitacora-aguas','Separador','Sección'),('r-agua','Hoja','Registro')]
+W('components/IconosColor/preview.html',pre('Íconos',620,1000,'<div class="fo">'+''.join(f'<div>{I(k,72)}<p><b>{a}</b>{b}</p></div>' for k,a,b in FO)+'</div><h2 class="v">Módulos</h2><div class="ii">'+''.join(I(m['c'],52) for m in M)+'</div><h2 class="v">Secciones</h2><div class="ii">'+''.join(I(k,52) for k in C if k[0]=='s')+'</div><h2 class="v">Registros</h2><div class="ii">'+''.join(I(k,52) for k in C if k[0]=='r')+'</div>',VC+'.v{margin:20px 0 8px}.fo{display:flex;gap:36px;flex-wrap:wrap}.fo div{display:flex;gap:12px;align-items:center}.fo b{display:block;color:var(--az)}.ii{display:flex;flex-wrap:wrap;gap:12px 14px}'))
+W('components/IconosColor/README.md','''# IconosColor
+
+62 dibujos a color: 11 módulos, 45 para las 51 secciones y 6 registros. Los archivos están en los grupos «Módulos», «Secciones» y «Registros».
+
+- **La forma dice el nivel:** carpeta es módulo, separador es sección, hoja es registro.
+- **El dibujo blanco dice la tarea:** charola, recepción; libreta, bitácora; tabla, ficha; hoja escrita, documento.
+- **El lima dice el producto o el estado.** Un solo acento por ícono.
+- Desde 24 px y siempre con el nombre al lado. En el menú no se usan: ahí van los de línea.
+''')
+ln=[];[ln.append(k) for m in M for k in [m['l']]+[s['l'] for s in m['s']] if k not in ln]
+W('components/IconosMenu/preview.html',pre('Íconos',210,1000,'<div class="ii">'+''.join(S(k,24) for k in ln)+'</div>','.ii{display:flex;flex-wrap:wrap;gap:24px 26px;color:var(--az)}'))
+W('components/IconosMenu/README.md',f'''# IconosMenu
+
+{len(ln)} íconos de línea para el menú lateral.
+
+- Lienzo de 24, trazo 2, puntas redondas. Desde 20 px.
+- Toman el color del texto (`currentColor`): no hay versión para el estado activo.
+- 39 vienen de Lucide (licencia ISC); el resto son propios.
+- `assets/Modulos/iconos.json` dice cuál le toca a cada número de módulo y sección.
+''')
+import base64
+mi=lambda k,n:f'<img src="data:image/svg+xml;base64,{base64.b64encode(open(f"../membresias-r01/svg/{k}.svg","rb").read()).decode()}" width="{n}" height="{n}" alt="">'
+W('components/InsigniaMembresia/preview.html',pre('Datos',236,1000,'<ul class="fm">'+''.join(f'<li>{mi(k,96)}<b>{t}</b></li>' for k,t in(('hierro-1','Hierro 1'),('cobre-6','Cobre 6'),('bronce-11','Bronce 11'),('plata-16','Plata 16'),('oro-21','Oro 21'),('platino-26','Platino 26'),('diamante','Diamante')))+'</ul><p class="ch">'+''.join(f'<span>{mi(k+"-chico",28)}{t}</span>' for k,t in(('hierro-3','Hierro 3'),('plata-17','Plata 17'),('oro-24','Oro 24')))+'</p>','.fm{display:flex;flex-wrap:wrap;gap:16px 30px}.fm li{display:grid;justify-items:center;gap:6px}.fm b,.ch{color:var(--az);font-weight:600}.ch{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0}.ch span{display:flex;gap:8px;align-items:center}'))
+W('components/InsigniaMembresia/README.md',"""# InsigniaMembresia
+
+Nivel de membresía de un cliente. Propuesta, sin aprobar. Solo para bebidas alcohólicas.
+
+- **Hexágono:** membresía. **Metal:** familia. **Agave:** suma pencas con cada familia. **Número:** nivel.
+- 30 niveles en siete familias; Diamante lleva una gema en lugar de número.
+- «Sin membresía» va solo en texto.
+- Desde 48 px con agave; de 20 a 47 px, solo el número.
+- Siempre con el nombre al lado: sin color, varias familias se parecen.
+- No se muestra en aguas, alimentos ni suelos.
+""")
+W('components/Cover/preview.html','<!-- @dsCard height=288 -->\n'+pre('',0,0,'<div class="cv"><div><h1>Nisa Nabani</h1><p>Sistema de diseño y app shell del laboratorio</p></div><div class="ci">'+''.join(I(k,84) for k in('m-aguas-alimentos','s-recepcion-muestras','s-bitacora-suelos','s-ficha-aguas','m-calidad','r-destilacion'))+'</div></div>','html,body{height:100%}.cv{min-height:288px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:32px 48px;color:#fff;background:linear-gradient(100deg,var(--n1),var(--n2))}.cv h1{font:600 44px/52px Poppins,sans-serif}.cv p{color:#DCE5FA;font-size:18px;line-height:26px;margin-top:6px}.ci{display:grid;grid-template-columns:repeat(3,84px);gap:14px;background:#fff;padding:18px;border-radius:24px}@media(max-width:700px){.ci{grid-template-columns:repeat(6,1fr);gap:8px;padding:12px}.ci img{width:36px;height:36px}.cv{padding:24px}.cv h1{font-size:32px;line-height:40px}}',0).split('\n',1)[1])
+shutil.copy('README.src.md',P+'/README.md');shutil.copy('../nabi-design-system/valores.md',P+'/valores.md')
+# ---------- íconos como recursos
+G={'Modulos':[(f'{m["c"][2:]}.svg',f'../modulos-r01/svg/{m["c"][2:]}.svg') for m in M],'Secciones':[(f'{k[2:]}.svg',f'../secciones-r01/svg/{k[2:]}.svg') for k in C if k[0]=='s'],'Registros':[(f'{k[2:]}.svg',f'../registros-r01/svg/{k[2:]}.svg') for k in C if k[0]=='r'],'Areas':[(f,f'../areas-final/svg/{f}') for f in('bebidas.svg','aguas.svg','alimentos.svg','suelos.svg')]}
+json.dump([[g,n,os.path.abspath(f)] for g,l in G.items() for n,f in l],open('assets-subir.json','w'),ensure_ascii=False)
+ij={'modulos':{m['id']:{'nombre':m['n'],'menu':m['l'],'color':f'Modulos/{m["c"][2:]}.svg'} for m in M},'secciones':{s['id']:{'nombre':s['n'],'menu':s['l'],'color':f'Secciones/{s["l"]}.svg'} for m in M for s in m['s']}}
+W('assets/Modulos/iconos.json',json.dumps(ij,ensure_ascii=False,indent=1))
+for g,t in {'Modulos':'Carpetas: los 11 módulos del menú. `iconos.json` asigna ícono por número de módulo y de sección.','Secciones':'Separadores: 45 dibujos para 51 secciones. Las secciones equivalentes comparten dibujo.','Registros':'Hojas: los seis registros de laboratorio.','Areas':'Cuadros a color de cuatro divisiones, para la pantalla Principal.'}.items(): W(f'assets/{g}/README.md',t+'\n')
+print('íconos',sum(map(len,G.values())),'componentes',len(os.listdir(P+'/components')),'línea',len(ln))
+
+# ---------- índice: los ids de las subidas se reconocen por el sha256 del archivo (subidas.json: sha256 → id)
+if len(sys.argv)>2:
+    import hashlib,datetime
+    if os.path.exists('subidas.json'): U=json.load(open('subidas.json'))
+    else: U={}
+    t=open(sys.argv[2]).read().replace('\\','')
+    U.update({b:a for a,b in re.findall(r'"opaque_id":"([0-9a-f]{32})"[^{}]*?"source_sha256":"([0-9a-f]{64})"',t)});H={hashlib.sha256(open(f,'rb').read()).hexdigest() for l in G.values() for _,f in l};json.dump({k:v for k,v in U.items() if k in H},open('subidas.json','w'),indent=0)
+    now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    NG={'Modulos':'Módulos','Areas':'Áreas'};AG={}
+    for g,l in G.items():
+        AG[g]={'name':NG.get(g,g),'tile':'s','order':[n for n,_ in l],'files':{}}
+        for n,f in l:
+            b=open(f,'rb').read();AG[g]['files'][n]={'name':n,'blob':U[hashlib.sha256(b).hexdigest()],'size':len(b),'type':'image/svg+xml'}
+    W('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-31T22:06:23Z'},'title':'Nisa Nabani','namespace':'NisaNabani','libraries':[],'sections':{},'groups':list(G),'assetGroups':AG,'blobs':{},'docs':{'sections':[]},'lastChange':{'by':'Claude','at':now,'via':'Claude Code','note':'Sistema de diseño y app shell'}},ensure_ascii=False,indent=1))
+    print('índice con',sum(len(a['files']) for a in AG.values()),'íconos')

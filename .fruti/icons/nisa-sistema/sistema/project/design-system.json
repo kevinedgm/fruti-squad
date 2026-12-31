@@ -1,0 +1,524 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-31T22:06:23Z"
+ },
+ "title": "Nisa Nabani",
+ "namespace": "NisaNabani",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Modulos",
+  "Secciones",
+  "Registros",
+  "Areas"
+ ],
+ "assetGroups": {
+  "Modulos": {
+   "name": "Módulos",
+   "tile": "s",
+   "order": [
+    "muestras.svg",
+    "bebidas.svg",
+    "aguas-alimentos.svg",
+    "calidad.svg",
+    "clientes.svg",
+    "cobranza.svg",
+    "compras.svg",
+    "reportes.svg",
+    "catalogos.svg",
+    "administracion.svg",
+    "versiones.svg"
+   ],
+   "files": {
+    "muestras.svg": {
+     "name": "muestras.svg",
+     "blob": "529ac1e09a821a1ea0c0031c49fb93d4",
+     "size": 939,
+     "type": "image/svg+xml"
+    },
+    "bebidas.svg": {
+     "name": "bebidas.svg",
+     "blob": "07b124d07100450b5c1f64beb43b2ed2",
+     "size": 863,
+     "type": "image/svg+xml"
+    },
+    "aguas-alimentos.svg": {
+     "name": "aguas-alimentos.svg",
+     "blob": "f4fa6efd47a79e4061c42dcd43f753d7",
+     "size": 1009,
+     "type": "image/svg+xml"
+    },
+    "calidad.svg": {
+     "name": "calidad.svg",
+     "blob": "7f3e8504aec6fe1adb351c21d8ca0051",
+     "size": 1001,
+     "type": "image/svg+xml"
+    },
+    "clientes.svg": {
+     "name": "clientes.svg",
+     "blob": "476250a9554d3fb813a2254099d8c9fc",
+     "size": 1318,
+     "type": "image/svg+xml"
+    },
+    "cobranza.svg": {
+     "name": "cobranza.svg",
+     "blob": "875c47fad20fd95412734953ce320e26",
+     "size": 969,
+     "type": "image/svg+xml"
+    },
+    "compras.svg": {
+     "name": "compras.svg",
+     "blob": "217902af140fc6b4766ab7917cc83c1f",
+     "size": 876,
+     "type": "image/svg+xml"
+    },
+    "reportes.svg": {
+     "name": "reportes.svg",
+     "blob": "0046a2312b4d09da21050511eaaa9000",
+     "size": 680,
+     "type": "image/svg+xml"
+    },
+    "catalogos.svg": {
+     "name": "catalogos.svg",
+     "blob": "1cf87f152e8968a6fa7628233fc327c6",
+     "size": 928,
+     "type": "image/svg+xml"
+    },
+    "administracion.svg": {
+     "name": "administracion.svg",
+     "blob": "86bc68600645b74e064e8f21cd3c0d17",
+     "size": 1330,
+     "type": "image/svg+xml"
+    },
+    "versiones.svg": {
+     "name": "versiones.svg",
+     "blob": "7d6dd2c5424ec7e41bca42807a96223b",
+     "size": 801,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Secciones": {
+   "name": "Secciones",
+   "tile": "s",
+   "order": [
+    "muestras-hoy.svg",
+    "file-check.svg",
+    "recepcion-muestras.svg",
+    "notebook-pen.svg",
+    "clipboard-list.svg",
+    "file-pen-line.svg",
+    "bitacora-aguas.svg",
+    "ficha-aguas.svg",
+    "bitacora-alimentos.svg",
+    "ficha-alimentos.svg",
+    "bitacora-suelos.svg",
+    "registros-calidad.svg",
+    "beaker.svg",
+    "file-exclamation-point.svg",
+    "sistema-gestion.svg",
+    "file-diff.svg",
+    "contact.svg",
+    "receipt-text.svg",
+    "ticket-percent.svg",
+    "key-round.svg",
+    "clipboard-clock.svg",
+    "banknote-check.svg",
+    "wallet.svg",
+    "file-spreadsheet.svg",
+    "shopping-bag.svg",
+    "boxes.svg",
+    "package.svg",
+    "gauge.svg",
+    "chart-pie.svg",
+    "chart-scatter.svg",
+    "resultados-agave.svg",
+    "circle-dollar-sign.svg",
+    "tags.svg",
+    "scroll-text.svg",
+    "bookmark.svg",
+    "agave.svg",
+    "barrel.svg",
+    "layers.svg",
+    "truck.svg",
+    "users.svg",
+    "agenda-avisos.svg",
+    "recepcion-bebidas.svg",
+    "bitacora-bebidas.svg",
+    "recepcion-aguas.svg",
+    "building-2.svg"
+   ],
+   "files": {
+    "muestras-hoy.svg": {
+     "name": "muestras-hoy.svg",
+     "blob": "690670d130473e2184f8f672d14d6756",
+     "size": 807,
+     "type": "image/svg+xml"
+    },
+    "file-check.svg": {
+     "name": "file-check.svg",
+     "blob": "b0ed5b21c6133c359ff44a9c8d3a4764",
+     "size": 886,
+     "type": "image/svg+xml"
+    },
+    "recepcion-muestras.svg": {
+     "name": "recepcion-muestras.svg",
+     "blob": "1fb3eaf65b0820ddd92223a74f407855",
+     "size": 720,
+     "type": "image/svg+xml"
+    },
+    "notebook-pen.svg": {
+     "name": "notebook-pen.svg",
+     "blob": "143c4b4496202252f4b1c8a568e32bfb",
+     "size": 1215,
+     "type": "image/svg+xml"
+    },
+    "clipboard-list.svg": {
+     "name": "clipboard-list.svg",
+     "blob": "3e0531354fdab75616a04e27b16ffb7d",
+     "size": 801,
+     "type": "image/svg+xml"
+    },
+    "file-pen-line.svg": {
+     "name": "file-pen-line.svg",
+     "blob": "93ed543166b47bd1be35efdfca28cfc2",
+     "size": 935,
+     "type": "image/svg+xml"
+    },
+    "bitacora-aguas.svg": {
+     "name": "bitacora-aguas.svg",
+     "blob": "0428725621c8e633f1b95c060166a21f",
+     "size": 1054,
+     "type": "image/svg+xml"
+    },
+    "ficha-aguas.svg": {
+     "name": "ficha-aguas.svg",
+     "blob": "36650cd40ce866ccda136692091001c2",
+     "size": 888,
+     "type": "image/svg+xml"
+    },
+    "bitacora-alimentos.svg": {
+     "name": "bitacora-alimentos.svg",
+     "blob": "45f6d81ad531eac2ea7f89fe2ddc7c35",
+     "size": 1372,
+     "type": "image/svg+xml"
+    },
+    "ficha-alimentos.svg": {
+     "name": "ficha-alimentos.svg",
+     "blob": "e120eda3cd596d2ec6b662de27172451",
+     "size": 1206,
+     "type": "image/svg+xml"
+    },
+    "bitacora-suelos.svg": {
+     "name": "bitacora-suelos.svg",
+     "blob": "0f2df708ff447833b12c6fd9de43588b",
+     "size": 1438,
+     "type": "image/svg+xml"
+    },
+    "registros-calidad.svg": {
+     "name": "registros-calidad.svg",
+     "blob": "546726dc7e5c9a3cb65e228e412001ac",
+     "size": 1350,
+     "type": "image/svg+xml"
+    },
+    "beaker.svg": {
+     "name": "beaker.svg",
+     "blob": "2c5e7f9a0aafc921485f6f78f6ba17a6",
+     "size": 823,
+     "type": "image/svg+xml"
+    },
+    "file-exclamation-point.svg": {
+     "name": "file-exclamation-point.svg",
+     "blob": "08d894f27261e530cf4338acbc3c9da5",
+     "size": 975,
+     "type": "image/svg+xml"
+    },
+    "sistema-gestion.svg": {
+     "name": "sistema-gestion.svg",
+     "blob": "e4e1d11510e4580b3f984e29c79b5953",
+     "size": 1549,
+     "type": "image/svg+xml"
+    },
+    "file-diff.svg": {
+     "name": "file-diff.svg",
+     "blob": "6578a763ef177a06f4827b9699ab7cdd",
+     "size": 888,
+     "type": "image/svg+xml"
+    },
+    "contact.svg": {
+     "name": "contact.svg",
+     "blob": "04033df1d3b0aaef3a201a74b75f5969",
+     "size": 773,
+     "type": "image/svg+xml"
+    },
+    "receipt-text.svg": {
+     "name": "receipt-text.svg",
+     "blob": "8dfa27020f3d8e79d5c6885b3681a4c5",
+     "size": 974,
+     "type": "image/svg+xml"
+    },
+    "ticket-percent.svg": {
+     "name": "ticket-percent.svg",
+     "blob": "1c823c40166d7f328336f0437f5379ef",
+     "size": 841,
+     "type": "image/svg+xml"
+    },
+    "key-round.svg": {
+     "name": "key-round.svg",
+     "blob": "574c36f1b67ddffdf2ad852de95b51d4",
+     "size": 779,
+     "type": "image/svg+xml"
+    },
+    "clipboard-clock.svg": {
+     "name": "clipboard-clock.svg",
+     "blob": "17beecf73348da26d7ffe3496485e129",
+     "size": 967,
+     "type": "image/svg+xml"
+    },
+    "banknote-check.svg": {
+     "name": "banknote-check.svg",
+     "blob": "6f1a47f44ccbebe7cb43fbfbe604c1fe",
+     "size": 852,
+     "type": "image/svg+xml"
+    },
+    "wallet.svg": {
+     "name": "wallet.svg",
+     "blob": "1c731e939cec4c48645b0a3acdeb43a7",
+     "size": 779,
+     "type": "image/svg+xml"
+    },
+    "file-spreadsheet.svg": {
+     "name": "file-spreadsheet.svg",
+     "blob": "7502e2331c4af1239c3c4952826a0fb7",
+     "size": 936,
+     "type": "image/svg+xml"
+    },
+    "shopping-bag.svg": {
+     "name": "shopping-bag.svg",
+     "blob": "ef97a93806d27d31038cdae234a3f97b",
+     "size": 854,
+     "type": "image/svg+xml"
+    },
+    "boxes.svg": {
+     "name": "boxes.svg",
+     "blob": "703f73b76eb583a73ff58b5f6752fefc",
+     "size": 722,
+     "type": "image/svg+xml"
+    },
+    "package.svg": {
+     "name": "package.svg",
+     "blob": "832dbb357295153b9a5d4dc889f1d128",
+     "size": 704,
+     "type": "image/svg+xml"
+    },
+    "gauge.svg": {
+     "name": "gauge.svg",
+     "blob": "87c3b61edc289bb89aa47bf3d903798f",
+     "size": 964,
+     "type": "image/svg+xml"
+    },
+    "chart-pie.svg": {
+     "name": "chart-pie.svg",
+     "blob": "fef1b3646611a5704d95cc4ed0762fd1",
+     "size": 531,
+     "type": "image/svg+xml"
+    },
+    "chart-scatter.svg": {
+     "name": "chart-scatter.svg",
+     "blob": "0c0b04b599434bec004b696cd0cdc464",
+     "size": 706,
+     "type": "image/svg+xml"
+    },
+    "resultados-agave.svg": {
+     "name": "resultados-agave.svg",
+     "blob": "7c87c8b352c075e925920b4974270dba",
+     "size": 1514,
+     "type": "image/svg+xml"
+    },
+    "circle-dollar-sign.svg": {
+     "name": "circle-dollar-sign.svg",
+     "blob": "8d10c1dbe07537ba03d5ae0165b999eb",
+     "size": 785,
+     "type": "image/svg+xml"
+    },
+    "tags.svg": {
+     "name": "tags.svg",
+     "blob": "2c12ef24c20de92362351e93843b3dc2",
+     "size": 741,
+     "type": "image/svg+xml"
+    },
+    "scroll-text.svg": {
+     "name": "scroll-text.svg",
+     "blob": "8f8fe0b4baa1298be0bdfa52af214591",
+     "size": 773,
+     "type": "image/svg+xml"
+    },
+    "bookmark.svg": {
+     "name": "bookmark.svg",
+     "blob": "368d07cb5889f740320a83e4c4556186",
+     "size": 731,
+     "type": "image/svg+xml"
+    },
+    "agave.svg": {
+     "name": "agave.svg",
+     "blob": "994b3c82a0443521ccba7e0acd1a0b78",
+     "size": 1884,
+     "type": "image/svg+xml"
+    },
+    "barrel.svg": {
+     "name": "barrel.svg",
+     "blob": "022ef5607721e8b7efe4ba30d31f354b",
+     "size": 764,
+     "type": "image/svg+xml"
+    },
+    "layers.svg": {
+     "name": "layers.svg",
+     "blob": "0dc565807c321655a965c05d3e383911",
+     "size": 1001,
+     "type": "image/svg+xml"
+    },
+    "truck.svg": {
+     "name": "truck.svg",
+     "blob": "62464833171280828d3344d3d3cfb16d",
+     "size": 799,
+     "type": "image/svg+xml"
+    },
+    "users.svg": {
+     "name": "users.svg",
+     "blob": "42e6eb0966d9d8065bc17ab0d0c0dafa",
+     "size": 811,
+     "type": "image/svg+xml"
+    },
+    "agenda-avisos.svg": {
+     "name": "agenda-avisos.svg",
+     "blob": "23bd2153f527fa6d64160f742bb6ae4a",
+     "size": 1156,
+     "type": "image/svg+xml"
+    },
+    "recepcion-bebidas.svg": {
+     "name": "recepcion-bebidas.svg",
+     "blob": "d2ec24f61f41931d9513bed7a51ba614",
+     "size": 784,
+     "type": "image/svg+xml"
+    },
+    "bitacora-bebidas.svg": {
+     "name": "bitacora-bebidas.svg",
+     "blob": "9c31f0346772218178c18ed1c6ccc00e",
+     "size": 1105,
+     "type": "image/svg+xml"
+    },
+    "recepcion-aguas.svg": {
+     "name": "recepcion-aguas.svg",
+     "blob": "5760fa4ccb86921e7b33ac47fa6336e8",
+     "size": 632,
+     "type": "image/svg+xml"
+    },
+    "building-2.svg": {
+     "name": "building-2.svg",
+     "blob": "ca195d4b686856ccec76bf9b2dc9f478",
+     "size": 1284,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Registros": {
+   "name": "Registros",
+   "tile": "s",
+   "order": [
+    "agua.svg",
+    "destilacion.svg",
+    "gases.svg",
+    "aseo.svg",
+    "cristaleria.svg",
+    "calidad.svg"
+   ],
+   "files": {
+    "agua.svg": {
+     "name": "agua.svg",
+     "blob": "2686f7b82b4830495a4476eb900d6a3b",
+     "size": 725,
+     "type": "image/svg+xml"
+    },
+    "destilacion.svg": {
+     "name": "destilacion.svg",
+     "blob": "d4cab9ffece04fa7d0cd3ad59f9cbb79",
+     "size": 1036,
+     "type": "image/svg+xml"
+    },
+    "gases.svg": {
+     "name": "gases.svg",
+     "blob": "4ede0943e10e0718297dab9cf3a713c7",
+     "size": 905,
+     "type": "image/svg+xml"
+    },
+    "aseo.svg": {
+     "name": "aseo.svg",
+     "blob": "f21d76dd32b11c22e43f4d294ecbf4e9",
+     "size": 935,
+     "type": "image/svg+xml"
+    },
+    "cristaleria.svg": {
+     "name": "cristaleria.svg",
+     "blob": "4c1be73cf3a32de7b84987c892dbffe6",
+     "size": 949,
+     "type": "image/svg+xml"
+    },
+    "calidad.svg": {
+     "name": "calidad.svg",
+     "blob": "7104815dce5190591e229a3e38b51266",
+     "size": 1363,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Areas": {
+   "name": "Áreas",
+   "tile": "s",
+   "order": [
+    "bebidas.svg",
+    "aguas.svg",
+    "alimentos.svg",
+    "suelos.svg"
+   ],
+   "files": {
+    "bebidas.svg": {
+     "name": "bebidas.svg",
+     "blob": "fb1164bc7c7f884bde2488e219d7fe3d",
+     "size": 1101,
+     "type": "image/svg+xml"
+    },
+    "aguas.svg": {
+     "name": "aguas.svg",
+     "blob": "0a29a3665606f6262de775bd2a7d32e8",
+     "size": 1001,
+     "type": "image/svg+xml"
+    },
+    "alimentos.svg": {
+     "name": "alimentos.svg",
+     "blob": "95628ebf85f7b9a8c7b026799ebfffd4",
+     "size": 1187,
+     "type": "image/svg+xml"
+    },
+    "suelos.svg": {
+     "name": "suelos.svg",
+     "blob": "350c329a9a5981b9c0bdd187a8ebd113",
+     "size": 1497,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-31T22:10:30Z",
+  "via": "Claude Code",
+  "note": "Sistema de diseño y app shell"
+ }
+}

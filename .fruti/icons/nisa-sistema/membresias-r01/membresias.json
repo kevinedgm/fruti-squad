@@ -1,0 +1,219 @@
+[
+ {
+  "nombre": "Sin membresía",
+  "desde": 0,
+  "hasta": 10,
+  "descuento": 0,
+  "icono": null
+ },
+ {
+  "nombre": "Hierro 1",
+  "desde": 11,
+  "hasta": 20,
+  "descuento": 1,
+  "icono": "hierro-1"
+ },
+ {
+  "nombre": "Hierro 2",
+  "desde": 21,
+  "hasta": 30,
+  "descuento": 2,
+  "icono": "hierro-2"
+ },
+ {
+  "nombre": "Hierro 3",
+  "desde": 31,
+  "hasta": 40,
+  "descuento": 3,
+  "icono": "hierro-3"
+ },
+ {
+  "nombre": "Hierro 4",
+  "desde": 41,
+  "hasta": 50,
+  "descuento": 4,
+  "icono": "hierro-4"
+ },
+ {
+  "nombre": "Hierro 5",
+  "desde": 51,
+  "hasta": 60,
+  "descuento": 5,
+  "icono": "hierro-5"
+ },
+ {
+  "nombre": "Cobre 6",
+  "desde": 61,
+  "hasta": 70,
+  "descuento": 6,
+  "icono": "cobre-6"
+ },
+ {
+  "nombre": "Cobre 7",
+  "desde": 71,
+  "hasta": 80,
+  "descuento": 7,
+  "icono": "cobre-7"
+ },
+ {
+  "nombre": "Cobre 8",
+  "desde": 81,
+  "hasta": 90,
+  "descuento": 8,
+  "icono": "cobre-8"
+ },
+ {
+  "nombre": "Cobre 9",
+  "desde": 91,
+  "hasta": 100,
+  "descuento": 9,
+  "icono": "cobre-9"
+ },
+ {
+  "nombre": "Cobre 10",
+  "desde": 101,
+  "hasta": 120,
+  "descuento": 10,
+  "icono": "cobre-10"
+ },
+ {
+  "nombre": "Bronce 11",
+  "desde": 121,
+  "hasta": 140,
+  "descuento": 11,
+  "icono": "bronce-11"
+ },
+ {
+  "nombre": "Bronce 12",
+  "desde": 141,
+  "hasta": 160,
+  "descuento": 12,
+  "icono": "bronce-12"
+ },
+ {
+  "nombre": "Bronce 13",
+  "desde": 161,
+  "hasta": 180,
+  "descuento": 13,
+  "icono": "bronce-13"
+ },
+ {
+  "nombre": "Bronce 14",
+  "desde": 181,
+  "hasta": 200,
+  "descuento": 14,
+  "icono": "bronce-14"
+ },
+ {
+  "nombre": "Bronce 15",
+  "desde": 201,
+  "hasta": 250,
+  "descuento": 15,
+  "icono": "bronce-15"
+ },
+ {
+  "nombre": "Plata 16",
+  "desde": 251,
+  "hasta": 300,
+  "descuento": 16,
+  "icono": "plata-16"
+ },
+ {
+  "nombre": "Plata 17",
+  "desde": 301,
+  "hasta": 350,
+  "descuento": 17,
+  "icono": "plata-17"
+ },
+ {
+  "nombre": "Plata 18",
+  "desde": 351,
+  "hasta": 400,
+  "descuento": 18,
+  "icono": "plata-18"
+ },
+ {
+  "nombre": "Plata 19",
+  "desde": 401,
+  "hasta": 450,
+  "descuento": 19,
+  "icono": "plata-19"
+ },
+ {
+  "nombre": "Plata 20",
+  "desde": 451,
+  "hasta": 500,
+  "descuento": 20,
+  "icono": "plata-20"
+ },
+ {
+  "nombre": "Oro 21",
+  "desde": 501,
+  "hasta": 550,
+  "descuento": 21,
+  "icono": "oro-21"
+ },
+ {
+  "nombre": "Oro 22",
+  "desde": 551,
+  "hasta": 600,
+  "descuento": 22,
+  "icono": "oro-22"
+ },
+ {
+  "nombre": "Oro 23",
+  "desde": 601,
+  "hasta": 650,
+  "descuento": 23,
+  "icono": "oro-23"
+ },
+ {
+  "nombre": "Oro 24",
+  "desde": 651,
+  "hasta": 700,
+  "descuento": 24,
+  "icono": "oro-24"
+ },
+ {
+  "nombre": "Oro 25",
+  "desde": 701,
+  "hasta": 750,
+  "descuento": 25,
+  "icono": "oro-25"
+ },
+ {
+  "nombre": "Platino 26",
+  "desde": 751,
+  "hasta": 800,
+  "descuento": 26,
+  "icono": "platino-26"
+ },
+ {
+  "nombre": "Platino 27",
+  "desde": 801,
+  "hasta": 850,
+  "descuento": 27,
+  "icono": "platino-27"
+ },
+ {
+  "nombre": "Platino 28",
+  "desde": 851,
+  "hasta": 900,
+  "descuento": 28,
+  "icono": "platino-28"
+ },
+ {
+  "nombre": "Platino 29",
+  "desde": 901,
+  "hasta": 1000,
+  "descuento": 29,
+  "icono": "platino-29"
+ },
+ {
+  "nombre": "Diamante",
+  "desde": 1001,
+  "hasta": 10000,
+  "descuento": 30,
+  "icono": "diamante"
+ }
+]
