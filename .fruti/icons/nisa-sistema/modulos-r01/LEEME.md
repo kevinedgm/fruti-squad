@@ -1,4 +1,4 @@
-# Íconos a color de los módulos · Nisa Nabani · r01 (propuesta 2026-12-31, sin aprobar)
+# Íconos a color de los módulos · Nisa Nabani · r01 (aprobada 2026-12-31)
 
 `python3 gen.py` → `svg/<modulo>.svg`, `svg/<modulo>-1tinta.svg` (`currentColor`) y `modulos.html`. Nombres y secciones salen de `../menu-r01/menu.json`.
 
