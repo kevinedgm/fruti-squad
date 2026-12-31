@@ -242,6 +242,25 @@ Lo que se abre encima de la página. Propuesta; conserva la anatomía de `Dialog
 - Hasta 600 px las ventanas suben desde abajo y los avisos van arriba.
 - Entrada de 260 ms; velo `rgba(2,20,60,.5)` con desenfoque de 3 px; radio 24.
 ''')
+EV=open('../evaluacion-r01/evaluacion.html').read()
+W('components/EvaluacionNorma/preview.html','<!-- @dsCard group="Avisos y diálogos" height=820 width=1200 -->\n'+EV.replace('</style>','main{padding:24px 16px;gap:28px}main>header h1,main>header p,#s-regla{display:none}</style>',1))
+W('components/EvaluacionNorma/README.md','''# EvaluacionNorma
+
+Ventana que compara cada resultado de una muestra con los límites de su norma. Propuesta, sin aprobar.
+
+1. **Lee:** la marca recorre la escala mientras llegan los datos.
+2. **Evalúa:** un parámetro a la vez; la marca se detiene en el valor y la fila dice el resultado.
+3. **Concluye:** «Cumple con la norma», «No cumple con la norma» o «Evaluación incompleta».
+
+- Igual al mínimo o al máximo: cumple. Un parámetro puede tener solo mínimo o solo máximo.
+- Sin valor nunca cuenta como «cumple»: la fila dice «Falta».
+- ND (no detectado) cumple si solo hay máximo. Supone que el límite de detección es menor que ese máximo.
+- El resultado se calcula con los datos; la animación solo lo muestra. No se guarda ni se decide nada en la animación.
+- De 0.2 a 0.95 s por parámetro, con cerca de 5 s en total. «Ver resultado» la salta. Con movimiento reducido aparece directo.
+- Color, ícono y texto dicen lo mismo. El lector de pantalla anuncia el inicio y la conclusión, no cada fila.
+- Sin conexión: «No se pudo evaluar» y «Reintentar».
+- El consumidor provee: folio, norma y, por parámetro, nombre, unidad, valor o ND, mínimo y máximo.
+''')
 import base64
 mi=lambda k,n:f'<img src="data:image/svg+xml;base64,{base64.b64encode(open(f"../membresias-r01/svg/{k}.svg","rb").read()).decode()}" width="{n}" height="{n}" alt="">'
 W('components/InsigniaMembresia/preview.html',pre('Datos',236,1000,'<ul class="fm">'+''.join(f'<li>{mi(k,96)}<b>{t}</b></li>' for k,t in(('hierro-1','Hierro 1'),('cobre-6','Cobre 6'),('bronce-11','Bronce 11'),('plata-16','Plata 16'),('oro-21','Oro 21'),('platino-26','Platino 26'),('diamante','Diamante')))+'</ul><p class="ch">'+''.join(f'<span>{mi(k+"-chico",28)}{t}</span>' for k,t in(('hierro-3','Hierro 3'),('plata-17','Plata 17'),('oro-24','Oro 24')))+'</p>','.fm{display:flex;flex-wrap:wrap;gap:16px 30px}.fm li{display:grid;justify-items:center;gap:6px}.fm b,.ch{color:var(--az);font-weight:600}.ch{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0}.ch span{display:flex;gap:8px;align-items:center}'))
