@@ -79,9 +79,9 @@ El mismo AppShell a 390 px. No es otro componente: el código es uno solo.
 - La barra fija lleva menú, ícono, título y acción principal en ícono.
 - Botones de 44 px o más.
 ''')
-v=lambda t,x:f'<section><h2 class="v">{t}</h2>{x}<div style="height:52px"></div></section>'
+v=lambda t,x:f'<section><h2 class="v">{t}</h2><div style="--di:84px">{x}</div><div style="height:92px"></div></section>'
 VC='.v{font:600 15px/22px Poppins,sans-serif;color:var(--mu);margin:0 0 10px}section+section{margin-top:28px}'
-W('components/HeaderPagina/preview.html',pre('App shell',1122,1100,
+W('components/HeaderPagina/preview.html',pre('App shell',1290,1100,
  v('Principal',cab([], S('house'),'Hola','Jueves, 31 de diciembre de 2026',pri('Ver muestras de hoy',False)))+
  v('Módulo',cab(['Principal'],I('m-aguas-alimentos'),'Aguas y alimentos','Recepción, bitácoras y fichas de aguas, alimentos y suelos.'))+
  v('Sección',cab(['Principal','Aguas y alimentos'],I('s-recepcion-muestras'),'Recepción de muestras','Muestras que llegan al laboratorio.',sg('printer','Imprimir etiquetas')+pri('Registrar muestra')))+
@@ -102,6 +102,8 @@ Dice dónde estás y qué puedes hacer aquí. Es la misma pieza en todos los niv
 - **Título:** `titulo-header` en blanco, el mismo nombre que en el menú. Es el único `h1`.
 - **Descripción:** opcional, una línea en `on-franja`. Si solo repite el título, no va.
 - **Acciones:** una principal en `pera` con verbo y objeto («Registrar muestra») y como máximo una secundaria con contorno `franja-borde`. Las demás van en el contenido.
+- El azul es sólido detrás del texto y se disuelve hacia abajo, por detrás del contenido. `--di` es el largo del difuminado: 260 px, 200 px en celular.
+- Sobre el difuminado solo van tarjetas o tablas con fondo blanco, nunca texto suelto.
 ''')
 W('components/BarraFija/preview.html',pre('App shell',112,1000,f'<div class="mini ve">{placa(I("s-recepcion-muestras"))}<b>Recepción de muestras</b>{pri("Registrar muestra")}</div>','.mini{position:relative;left:0!important;right:0;border-radius:18px}'))
 W('components/BarraFija/README.md','''# BarraFija
