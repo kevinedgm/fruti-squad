@@ -5,7 +5,8 @@ Formulario de una bitácora de análisis, en página o en ventana. Propuesta, si
 | Momento | Se ve | Acciones |
 |---|---|---|
 | Captura | Campos | Guardar borrador, Terminar captura |
-| Por revisar | Solo lectura | Dar visto bueno |
+| Por revisar | Solo lectura | Dar visto bueno; Regresar al analista, con lo que debe corregir |
+| Regresada | Campos y, arriba, quién la regresó y por qué | Las de captura |
 | Con visto bueno | Solo lectura | Reabrir bitácora, con motivo |
 
 - Bloqueada se lee como documento: sin cajas ni candados.

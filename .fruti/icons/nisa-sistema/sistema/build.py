@@ -201,7 +201,7 @@ Dice si el informe, la enmienda y las traducciones de una muestra ya se generaro
 - Al tocar se abre el detalle: cada traducción cuelga del informe o de la enmienda de donde sale, con su acción.
 - El consumidor provee, por documento: si se pidió, fecha de generado y fecha de envío; en traducciones, además, idioma y origen.
 ''')
-CV=open('../cargas-overlays-r01/cargas-overlays.html').read()
+CV=open('../cargas-overlays-r02/cargas-overlays.html').read()
 def parte(g,h,quita): return f'<!-- @dsCard group="{g}" height={h} width=1140 -->\n'+CV.replace('</style>',f'main>header,#{quita}{{display:none}}main{{padding:24px 16px}}</style>',1)
 W('components/Carga/preview.html',parte('Avisos y diálogos',900,'s-ventanas'))
 W('components/Carga/README.md','''# Carga
@@ -240,6 +240,9 @@ Lo que se abre encima de la página. Propuesta; conserva la anatomía de `Dialog
 - Nunca una ventana sobre otra: la duda de descartar aparece en el pie de la misma ventana.
 - El aviso se pausa con el puntero o el foco y se mueve dentro de la ventana abierta; fuera quedaría sin poder tocarse.
 - Hasta 600 px las ventanas suben desde abajo y los avisos van arriba.
+- **Encabezado:** fondo azul de marca y el dibujo del ícono de la sección en grande, cortado por abajo. Es el mismo dibujo del ícono aprobado, no una ilustración nueva. Al abrir entra primero la pieza blanca y luego la lima, una sola vez.
+- Encabezado rojo solo en lo que no se puede deshacer. La búsqueda no lleva: ahí manda el campo.
+- Folio o código de muestra: etiqueta blanca, como la del frasco.
 - Entrada de 260 ms; velo `rgba(2,20,60,.5)` con desenfoque de 3 px; radio 24.
 ''')
 EV=open('../evaluacion-r01/evaluacion.html').read()
@@ -261,7 +264,7 @@ Ventana que compara cada resultado de una muestra con los límites de su norma. 
 - Sin conexión: «No se pudo evaluar» y «Reintentar».
 - El consumidor provee: folio, norma y, por parámetro, nombre, unidad, valor o ND, mínimo y máximo.
 ''')
-BI=open('../bitacora-r01/bitacora.html').read()
+BI=open('../bitacora-r02/bitacora.html').read()
 W('components/Bitacora/preview.html','<!-- @dsCard group="Datos" height=1040 width=980 -->\n'+BI.replace('</style>','main{padding:20px 16px 40px}main>h1{display:none}</style>',1))
 W('components/Bitacora/README.md','''# Bitacora
 
@@ -270,7 +273,8 @@ Formulario de una bitácora de análisis, en página o en ventana. Propuesta, si
 | Momento | Se ve | Acciones |
 |---|---|---|
 | Captura | Campos | Guardar borrador, Terminar captura |
-| Por revisar | Solo lectura | Dar visto bueno |
+| Por revisar | Solo lectura | Dar visto bueno; Regresar al analista, con lo que debe corregir |
+| Regresada | Campos y, arriba, quién la regresó y por qué | Las de captura |
 | Con visto bueno | Solo lectura | Reabrir bitácora, con motivo |
 
 - Bloqueada se lee como documento: sin cajas ni candados.
