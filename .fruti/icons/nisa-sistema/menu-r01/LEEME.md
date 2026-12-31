@@ -9,4 +9,5 @@ Fuente: tablero de «Administración del menú» que pegó el usuario. 11 módul
 - Lo mismo se llama y se dibuja igual en todo el menú: «Versiones anteriores» repite el ícono de la sección vigente. Dentro de un módulo no se repite ninguno (gen.py lo comprueba).
 - Mínimo 20 px, siempre con el nombre.
 
-Supuestos por confirmar: «Clases» = barrica (clase del mezcal: joven, reposado, añejo); «Categorías» = capas; Clientes = empresas (edificio), para no repetir las personas de Usuarios.
+Confirmado por el usuario: «Clases» (barrica) y «Categorías» (capas) son las del mezcal.
+Supuesto por confirmar: Clientes = empresas (edificio), para no repetir las personas de Usuarios.
