@@ -1,4 +1,4 @@
-# Íconos del menú · Nisa Nabani · r01 (propuesta 2026-12-31, sin aprobar)
+# Íconos del menú · Nisa Nabani · r01 (aprobada 2026-12-31)
 
 Fuente: tablero de «Administración del menú» que pegó el usuario. 11 módulos visibles, 51 secciones; los 3 módulos ocultos no llevan ícono.
 `python3 gen.py` → `svg/`, `sprite.svg` (símbolos `nn-<icono>`), `menu.json` (id de módulo y sección → ícono) y `menu.html`.
@@ -10,4 +10,4 @@ Fuente: tablero de «Administración del menú» que pegó el usuario. 11 módul
 - Mínimo 20 px, siempre con el nombre.
 
 Confirmado por el usuario: «Clases» (barrica) y «Categorías» (capas) son las del mezcal.
-Supuesto por confirmar: Clientes = empresas (edificio), para no repetir las personas de Usuarios.
+Clientes = empresas (edificio), para no repetir las personas de Usuarios.
