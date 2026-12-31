@@ -8,7 +8,7 @@ Dice si el informe, la enmienda y las traducciones de una muestra ya se generaro
 | No enviado | Medio: sobre con «!» en amarillo | Generado sin fecha de envío |
 | Enviado | Bajo: sobre con palomita, azul sin fondo | Tiene fecha de envío |
 
-- Una columna por documento. Vacío: no se pidió.
+- Una columna por documento. `---`: no se solicitó.
 - En la tabla, solo íconos: el dibujo dice el estado y el título de la columna, el documento. El nombre va en `title` y `aria-label`.
 - Azul es enviado y amarillo es no enviado, como en la tabla actual del laboratorio.
 - Traducciones: hasta tres, un ícono por idioma, siempre en el mismo orden.
