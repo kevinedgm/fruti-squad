@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Íconos de módulos · Nisa Nabani</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;--az:#052A76;--mu:#474F6B;--li:#DADEE8}*{box-sizing:border-box}body{margin:0;background:#F5F6F9;color:#1B2340;font:400 16px/25px Poppins,system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:44px 16px 72px;display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2{font-weight:600;line-height:1.25;color:var(--az);text-wrap:balance}h1{font-size:clamp(28px,5vw,38px)}h2{font-size:22px}p{color:var(--mu);max-width:64ch}img{display:block;flex:none}header,section{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.c{background:#fff;border:1px solid var(--li);border-radius:16px;padding:30px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 16px}.g li{display:grid;justify-items:center;align-content:start;gap:14px;text-align:center;font-weight:600;color:var(--az);font-size:16px;line-height:22px}.g img{width:120px;height:120px}
+.p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.p li{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--li);border-radius:16px;padding:16px}.p img{width:56px;height:56px}.p b{display:block;font-weight:600;color:var(--az);line-height:21px}.p span{font-size:14.5px;line-height:21px;color:var(--mu)}
+.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.f div{display:flex;gap:8px;margin-bottom:12px}.f img{width:48px;height:48px}.f b{display:block;font-weight:600;color:var(--az)}.f span{font-size:14.5px;color:var(--mu)}
+.t{display:grid;gap:18px}.t div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.t small{width:48px;font-size:14px;color:var(--mu)}
+@media(max-width:860px){.g,.f,.p{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.c{padding:22px 14px}.g img{width:100px;height:100px}.p{grid-template-columns:minmax(0,1fr)}.f{gap:24px 12px}.f img{width:40px;height:40px}.t small{width:100%}.t div{gap:10px}}
+</style></head><body><main>
+<header><h1>Íconos de módulos</h1><p>Los once módulos a color. La forma es una carpeta porque cada módulo guarda sus secciones.</p></header>
+<section><ul class="g c" id="g"></ul></section>
+<section><h2>En la página de inicio</h2><ul class="p" id="p"></ul></section>
+<section><h2>La forma dice qué es</h2><ul class="c f" id="f"></ul></section>
+<section><h2>Tamaños</h2><p>Desde 24 px. En el menú va la versión de línea.</p><div class="c t" id="t"></div></section>
+</main><script>/*DATOS*/
+const $=i=>document.getElementById(i);
+$('g').innerHTML=M.map(m=>`<li><img src="${G[m.k]}" alt="">${m.n}</li>`).join('');
+$('p').innerHTML=M.map(m=>`<li><img src="${G[m.k]}" alt=""><div><b>${m.n}</b><span>${m.s} secciones</span></div></li>`).join('');
+$('f').innerHTML=F.map(([a,b,c])=>`<li><div>${c.map(s=>`<img src="${s}" alt="">`).join('')}</div><b>${a}</b><span>${b}</span></li>`).join('');
+$('t').innerHTML=[48,32,24].map(s=>`<div><small>${s} px</small>${M.map(m=>`<img src="${G[m.k]}" width="${s}" height="${s}" alt="">`).join('')}</div>`).join('');
+</script></body></html>
