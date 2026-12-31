@@ -261,6 +261,27 @@ Ventana que compara cada resultado de una muestra con los límites de su norma. 
 - Sin conexión: «No se pudo evaluar» y «Reintentar».
 - El consumidor provee: folio, norma y, por parámetro, nombre, unidad, valor o ND, mínimo y máximo.
 ''')
+BI=open('../bitacora-r01/bitacora.html').read()
+W('components/Bitacora/preview.html','<!-- @dsCard group="Datos" height=1040 width=980 -->\n'+BI.replace('</style>','main{padding:20px 16px 40px}main>h1{display:none}</style>',1))
+W('components/Bitacora/README.md','''# Bitacora
+
+Formulario de una bitácora de análisis, en página o en ventana. Propuesta, sin aprobar.
+
+| Momento | Se ve | Acciones |
+|---|---|---|
+| Captura | Campos | Guardar borrador, Terminar captura |
+| Por revisar | Solo lectura | Dar visto bueno |
+| Con visto bueno | Solo lectura | Reabrir bitácora, con motivo |
+
+- Bloqueada se lee como documento: sin cajas ni candados.
+- Arriba siempre: ensayo, muestra, código, revisión y vigencia. Debajo, quién capturó y quién dio el visto bueno.
+- Repetibilidad: diferencia entre la lectura mayor y la menor (supuesto). La caja blanca es la tolerancia; cada línea, una lectura. Igual al máximo cumple.
+- Fuera de criterio no se puede terminar la captura (supuesto). Sí se guarda como borrador.
+- Enter pasa al siguiente campo. Acepta coma o punto decimal.
+- El promedio aparece hasta tener todas las lecturas.
+- Cerrar con cambios pregunta en el pie, sin otra ventana encima.
+- Columnas, corridas, decimales y criterios son datos de cada bitácora.
+''')
 import base64
 mi=lambda k,n:f'<img src="data:image/svg+xml;base64,{base64.b64encode(open(f"../membresias-r01/svg/{k}.svg","rb").read()).decode()}" width="{n}" height="{n}" alt="">'
 W('components/InsigniaMembresia/preview.html',pre('Datos',236,1000,'<ul class="fm">'+''.join(f'<li>{mi(k,96)}<b>{t}</b></li>' for k,t in(('hierro-1','Hierro 1'),('cobre-6','Cobre 6'),('bronce-11','Bronce 11'),('plata-16','Plata 16'),('oro-21','Oro 21'),('platino-26','Platino 26'),('diamante','Diamante')))+'</ul><p class="ch">'+''.join(f'<span>{mi(k+"-chico",28)}{t}</span>' for k,t in(('hierro-3','Hierro 3'),('plata-17','Plata 17'),('oro-24','Oro 24')))+'</p>','.fm{display:flex;flex-wrap:wrap;gap:16px 30px}.fm li{display:grid;justify-items:center;gap:6px}.fm b,.ch{color:var(--az);font-weight:600}.ch{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0}.ch span{display:flex;gap:8px;align-items:center}'))
