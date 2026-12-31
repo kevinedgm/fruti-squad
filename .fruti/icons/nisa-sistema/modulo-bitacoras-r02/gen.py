@@ -12,7 +12,7 @@ c('</style></head>','.mod{'+bi.arma('/*TOKENS*/')+'--sale:cubic-bezier(.2,.8,.2,
 c('<script>const L=','<div class="mod" id="mod">'+r('modulo.parte.html')+"</div><script>const MOD=document.getElementById('mod');MOD.remove();const L=")
 ic=''.join(re.findall(r'<(?:path|circle|rect|line)[^>]*>',re.sub(r'\s+',' ',open(LU+'/refresh-cw.svg').read())))
 sec='3-11' # Bebidas alcohólicas > Bitácoras
-c("const X={",f"L.refresh='{ic}';const X={{'{sec}':{{n:'Bitácoras de bebidas alcohólicas',i:I('s-bitacora-bebidas'),d:'BIT-06-01, Revisión 00, 8 ene 2023',b:['refresh','Actualizar']}},")
+c("const X={",f"L.refresh='{ic}';const X={{'{sec}':{{n:'Bitácoras de bebidas alcohólicas',d:'BIT-06-01, Revisión 00, 8 ene 2023',b:['refresh','Actualizar']}},")
 c("let H=location.hash.slice(2);",f"if(!location.hash)try{{history.replaceState(null,'','#/s/{sec}')}}catch(_){{}}let H=location.hash.slice(2)||'s/{sec}';")
 c("$('abre').onclick=$('abre2')",f"if(p.s&&p.s.id=='{sec}'&&p.t=='s')$('con').replaceChildren(MOD);$('abre').onclick=$('abre2')")
 js=bi.arma('/*FORM-JS*/').replace('e=document)','e=RAIZ)')+r('modulo.js')

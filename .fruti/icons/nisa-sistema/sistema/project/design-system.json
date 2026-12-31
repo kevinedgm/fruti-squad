@@ -108,7 +108,7 @@
     "muestras-hoy.svg",
     "file-check.svg",
     "recepcion-muestras.svg",
-    "notebook-pen.svg",
+    "bitacora-bebidas.svg",
     "clipboard-list.svg",
     "file-pen-line.svg",
     "bitacora-aguas.svg",
@@ -147,7 +147,7 @@
     "users.svg",
     "agenda-avisos.svg",
     "recepcion-bebidas.svg",
-    "bitacora-bebidas.svg",
+    "notebook-pen.svg",
     "recepcion-aguas.svg",
     "building-2.svg"
    ],
@@ -170,10 +170,10 @@
      "size": 720,
      "type": "image/svg+xml"
     },
-    "notebook-pen.svg": {
-     "name": "notebook-pen.svg",
-     "blob": "143c4b4496202252f4b1c8a568e32bfb",
-     "size": 1215,
+    "bitacora-bebidas.svg": {
+     "name": "bitacora-bebidas.svg",
+     "blob": "9c31f0346772218178c18ed1c6ccc00e",
+     "size": 1105,
      "type": "image/svg+xml"
     },
     "clipboard-list.svg": {
@@ -404,10 +404,10 @@
      "size": 784,
      "type": "image/svg+xml"
     },
-    "bitacora-bebidas.svg": {
-     "name": "bitacora-bebidas.svg",
-     "blob": "9c31f0346772218178c18ed1c6ccc00e",
-     "size": 1105,
+    "notebook-pen.svg": {
+     "name": "notebook-pen.svg",
+     "blob": "143c4b4496202252f4b1c8a568e32bfb",
+     "size": 1215,
      "type": "image/svg+xml"
     },
     "recepcion-aguas.svg": {
@@ -517,7 +517,7 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-31T22:56:34Z",
+  "at": "2026-12-31T22:57:24Z",
   "via": "Claude Code",
   "note": "Sistema de diseño y app shell"
  }

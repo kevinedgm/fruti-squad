@@ -27,7 +27,7 @@ PROPIOS={
 PROPIOS={k:[re.sub(r'(\.\d*?[1-9])0+(?=\D|$)',r'\1',d) for d in v] for k,v in PROPIOS.items()}
 P='*'  # icono propio
 MENU=[(11,'Muestras e informes','test-tube',[('3-7','Muestras de hoy','muestras-hoy'),('3-10','Informes y documentos','file-check')]),
-(3,'Bebidas alcohólicas','bottle-wine',[('3-9','Recepción de muestras','recepcion-muestras'),('3-11','Bitácoras','notebook-pen'),('3-2','Ficha de análisis','clipboard-list'),('3-3','Revisión y enmiendas','file-pen-line')]),
+(3,'Bebidas alcohólicas','bottle-wine',[('3-9','Recepción de muestras','recepcion-muestras'),('3-11','Bitácoras','bitacora-bebidas'),('3-2','Ficha de análisis','clipboard-list'),('3-3','Revisión y enmiendas','file-pen-line')]),
 (6,'Aguas y alimentos','aguas-alimentos',[('6-2','Recepción de muestras','recepcion-muestras'),('6-3','Bitácoras de aguas','bitacora-aguas'),('6-4','Ficha de aguas','ficha-aguas'),('6-6','Bitácoras de alimentos','bitacora-alimentos'),('6-5','Ficha de alimentos','ficha-alimentos'),('6-7','Bitácoras de suelos','bitacora-suelos')]),
 (14,'Calidad','badge-check',[('14-1','Registros de calidad','registros-calidad'),('14-2','Disoluciones','beaker'),('11-18','Hojas de seguridad','file-exclamation-point'),('1-3','Sistema de gestión','sistema-gestion'),('11-15','Control de cambios','file-diff')]),
 (2,'Clientes','building-2',[('2-1','Registro de clientes','contact'),('10-1','Cotizaciones','receipt-text'),('8-1','Cupones','ticket-percent'),('5-2','Accesos al panel','key-round')]),

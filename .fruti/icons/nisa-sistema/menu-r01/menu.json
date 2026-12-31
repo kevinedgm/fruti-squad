@@ -5,7 +5,7 @@
   "file-check": "lucide",
   "bottle-wine": "lucide",
   "recepcion-muestras": "propio",
-  "notebook-pen": "lucide",
+  "bitacora-bebidas": "propio",
   "clipboard-list": "lucide",
   "file-pen-line": "lucide",
   "aguas-alimentos": "propio",
@@ -53,7 +53,7 @@
   "agenda-avisos": "propio",
   "history": "lucide",
   "recepcion-bebidas": "propio",
-  "bitacora-bebidas": "propio",
+  "notebook-pen": "lucide",
   "recepcion-aguas": "propio"
  },
  "menu": [
@@ -87,7 +87,7 @@
     {
      "seccion": "3-11",
      "nombre": "Bitácoras",
-     "icono": "notebook-pen"
+     "icono": "bitacora-bebidas"
     },
     {
      "seccion": "3-2",
