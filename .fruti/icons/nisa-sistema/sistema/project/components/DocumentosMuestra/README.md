@@ -4,12 +4,13 @@ Dice si el informe, la enmienda y las traducciones de una muestra ya se generaro
 
 | Estado | Peso visual | Regla |
 |---|---|---|
-| Sin generar | El más fuerte: hoja punteada en amarillo | Se pidió y no tiene fecha de generado |
-| Sin enviar | Medio: sobre con contorno azul | Generado sin fecha de envío |
-| Enviado | Bajo: sobre con palomita, verde sin fondo | Tiene fecha de envío |
+| Sin generar | El más fuerte: hoja punteada blanca sobre terracota | Se pidió y no tiene fecha de generado |
+| No enviado | Medio: sobre con «!» en amarillo | Generado sin fecha de envío |
+| Enviado | Bajo: sobre con palomita, azul sin fondo | Tiene fecha de envío |
 
 - Una columna por documento. Vacío: no se pidió.
 - En la tabla, solo íconos: el dibujo dice el estado y el título de la columna, el documento. El nombre va en `title` y `aria-label`.
+- Azul es enviado y amarillo es no enviado, como en la tabla actual del laboratorio.
 - Traducciones: hasta tres, un ícono por idioma, siempre en el mismo orden.
 - Al tocar se abre el detalle: cada traducción cuelga del informe o de la enmienda de donde sale, con su acción.
 - El consumidor provee, por documento: si se pidió, fecha de generado y fecha de envío; en traducciones, además, idioma y origen.
