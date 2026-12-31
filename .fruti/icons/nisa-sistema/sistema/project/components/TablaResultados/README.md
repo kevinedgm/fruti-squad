@@ -1,6 +1,6 @@
 # TablaResultados
 
-`nn-tabla` dentro de una `nn-tarjeta` sin relleno. Medidas: ver «Tablas y listas» en Estetica.
+`nn-tabla` dentro de una `nn-tarjeta` sin relleno. Medidas: ver «Tablas y listas» en la sección Estética.
 
 - Resultados a la derecha, con los decimales del método, para que el punto quede en columna.
 - La unidad acompaña al resultado en `nn-uni`.

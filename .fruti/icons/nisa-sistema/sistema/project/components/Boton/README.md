@@ -1,6 +1,6 @@
 # Boton
 
-`nn-b`, con `principal` o `peligro`. Medidas y colores: ver «Botones» en Estetica.
+`nn-b`, con `principal` o `peligro`. Medidas y colores: ver «Botones» en la sección Estética.
 
 - Una acción principal por vista. Dice verbo y objeto: «Dar visto bueno», «Registrar muestra».
 - `peligro` solo para lo que no se puede deshacer, y siempre dentro de una confirmación.

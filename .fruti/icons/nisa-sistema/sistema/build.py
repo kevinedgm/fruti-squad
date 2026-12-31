@@ -44,12 +44,19 @@ import importlib.util as iu
 def carga_(n,f): sp=iu.spec_from_file_location(n,f);m=iu.module_from_spec(sp);sp.loader.exec_module(m);return m
 est=carga_('est','../estetica-r01/gen.py');cb=carga_('cb','../cabeceras-r01/cab.py');gl_=cb.glifo('secciones-r01','bitacora-bebidas').replace('class="gl"','class="glifo"')
 est.todo(T,C['s-bitacora-bebidas'],gl_,L);ND=lambda g,h,w,x,c='':f'<!-- @dsCard group="{g}" height={h} width={w} -->\n'+est.pag(T,'Nisa Nabani',x,'body{padding:24px;box-sizing:border-box}'+c)
-W('components/Estetica/preview.html','<!-- @dsCard group="Fundamentos" height=8500 width=1112 -->\n'+open('../estetica-r01/guia.html').read());W('components/Estetica/README.md',open('../estetica-r01/ESTETICA.md').read());shutil.copy('../estetica-r01/nisa.css',P+'/nisa.css')
+W('components/Estetica/preview.html','<!-- @dsCard group="Fundamentos" height=4000 width=1112 -->\n'+open('../estetica-r01/guia.html').read());shutil.copy('../estetica-r01/ESTETICA.md',P+'/estetica.md');W('components/Estetica/README.md','''# Estetica
+
+Guía visual: todos los colores, letras, esquinas, sombras, espacios y piezas base, dibujados con `nisa.css`.
+
+- La receta y las medidas por pieza están en la sección «Estética de Nisa Nabani» (`estetica.md`).
+- El código listo para usar es `nisa.css`.
+- Folios, personas y resultados son inventados.
+''');shutil.copy('../estetica-r01/nisa.css',P+'/nisa.css')
 FL='.f{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.f+.f{margin-top:16px}'
 W('components/Boton/preview.html',ND('Controles',250,760,f'<div class="nn-tarjeta"><div class="f">{est.BT}</div><div class="f"><button class="nn-b principal" disabled style="opacity:.55;cursor:default">No disponible</button><button class="nn-b principal">{est.MAS}Con ícono</button></div></div>',FL))
 W('components/Boton/README.md',"""# Boton
 
-`nn-b`, con `principal` o `peligro`. Medidas y colores: ver «Botones» en Estetica.
+`nn-b`, con `principal` o `peligro`. Medidas y colores: ver «Botones» en la sección Estética.
 
 - Una acción principal por vista. Dice verbo y objeto: «Dar visto bueno», «Registrar muestra».
 - `peligro` solo para lo que no se puede deshacer, y siempre dentro de una confirmación.
@@ -60,7 +67,7 @@ W('components/Boton/README.md',"""# Boton
 W('components/Campo/preview.html',ND('Controles',250,1000,f'<div class="nn-tarjeta"><div style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">{est.CA}</div></div>'))
 W('components/Campo/README.md',"""# Campo
 
-`nn-campo` con un `<span>` para el nombre y `nn-c` para el control. Medidas: ver «Campos» en Estetica.
+`nn-campo` con un `<span>` para el nombre y `nn-c` para el control. Medidas: ver «Campos» en la sección Estética.
 
 - **Medición:** clase `valor`. Google Sans Code 18, a la derecha. Usa `inputmode="decimal"` y acepta coma o punto.
 - **Error:** `aria-invalid="true"` y un `nn-error` unido con `aria-describedby`. Dice qué se espera: «Debe estar entre 0 y 100».
@@ -70,7 +77,7 @@ W('components/Campo/README.md',"""# Campo
 W('components/TablaResultados/preview.html',ND('Datos',300,900,f'<div class="nn-tarjeta" style="padding:0;overflow:auto" tabindex="0" role="region" aria-label="Resultados">{est.TA}</div>'))
 W('components/TablaResultados/README.md',"""# TablaResultados
 
-`nn-tabla` dentro de una `nn-tarjeta` sin relleno. Medidas: ver «Tablas y listas» en Estetica.
+`nn-tabla` dentro de una `nn-tarjeta` sin relleno. Medidas: ver «Tablas y listas» en la sección Estética.
 
 - Resultados a la derecha, con los decimales del método, para que el punto quede en columna.
 - La unidad acompaña al resultado en `nn-uni`.
