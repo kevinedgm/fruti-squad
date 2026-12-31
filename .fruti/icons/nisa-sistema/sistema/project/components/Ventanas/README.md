@@ -1,6 +1,6 @@
 # Ventanas
 
-Lo que se abre encima de la página. Propuesta; conserva la anatomía de `Dialogo` y renueva material y movimiento.
+Lo que se abre encima de la página. Aprobado el 31 de diciembre de 2026.
 
 | Pieza | Cuándo | Se cierra con |
 |---|---|---|

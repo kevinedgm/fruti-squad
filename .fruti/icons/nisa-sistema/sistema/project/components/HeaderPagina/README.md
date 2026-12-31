@@ -9,7 +9,7 @@ Dice dónde estás y qué puedes hacer aquí. Es la misma pieza en todos los niv
 | Sección | Separador | Principal › Módulo |
 | Registro | Hoja | Principal › Módulo › Sección |
 
-- **Franja:** `linear-gradient(100deg, primary-hover, franja)`, `radius-2xl`, borde inferior limpio. Sin desvanecido.
+- **Franja:** `linear-gradient(100deg, primary-hover, franja)`, `radius-2xl`, solo arriba. Abajo se difumina.
 - **Ruta:** termina en el nivel de arriba. El título ya dice dónde estás; repetirlo sobra.
 - **Título:** `titulo-header` en blanco, el mismo nombre que en el menú. Es el único `h1`.
 - **Descripción:** opcional, una línea en `on-franja`. Si solo repite el título, no va.

@@ -5,6 +5,9 @@ if os.path.exists(out): shutil.rmtree(out)
 os.makedirs(out);cp=shutil.copy
 shutil.copytree(R+'/menu-r01/svg',out+'/menu/svg');cp(R+'/menu-r01/sprite.svg',out+'/menu/')
 for n in('modulos-r01','secciones-r01','registros-r01','documentos-r05'): shutil.copytree(f'{R}/{n}/svg',f'{out}/{n[:-4]}')
+for a,b in(('estatus-r01','estatus'),('membresias-r01','membresias')): shutil.copytree(f'{R}/{a}/svg',f'{out}/{b}')
+os.makedirs(out+'/estetica')
+for f in('ESTETICA.md','nisa.css','nisa.js','ejemplo.html','guia.html'): cp(f'{R}/estetica-r01/{f}',out+'/estetica/')
 sys.path.insert(0,R+'/modulos-r01')
 import importlib.util as iu;sp=iu.spec_from_file_location('m',R+'/modulos-r01/gen.py');m=iu.module_from_spec(sp);sp.loader.exec_module(m)
 M=json.load(open(R+'/menu-r01/menu.json'))['menu']

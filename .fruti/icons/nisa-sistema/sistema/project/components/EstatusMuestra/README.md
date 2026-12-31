@@ -1,6 +1,6 @@
 # EstatusMuestra
 
-Los seis valores del filtro de estatus del sistema. Propuesta, sin aprobar.
+Los seis valores del filtro de estatus del sistema. Aprobado el 31 de diciembre de 2026.
 
 | Valor | Estatus | Texto | Fondo |
 |---|---|---|---|
@@ -13,4 +13,3 @@ Los seis valores del filtro de estatus del sistema. Propuesta, sin aprobar.
 
 - Siempre ícono y palabra. A 18 px en etiquetas y filtros.
 - «Todos» es una opción del filtro, no un estatus.
-- **Por resolver:** `EstadoMuestra` trata Cortesía como pago y no tiene Ingresada; el filtro del sistema trata ambas como estatus.

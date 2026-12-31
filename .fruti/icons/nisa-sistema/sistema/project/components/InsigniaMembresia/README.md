@@ -1,6 +1,6 @@
 # InsigniaMembresia
 
-Nivel de membresía de un cliente. Propuesta, sin aprobar. Solo para bebidas alcohólicas.
+Nivel de membresía de un cliente. Aprobado el 31 de diciembre de 2026. Solo para bebidas alcohólicas.
 
 - **Hexágono:** membresía. **Metal:** familia. **Agave:** suma pencas con cada familia. **Número:** nivel.
 - 30 niveles en siete familias; Diamante lleva una gema en lugar de número.

@@ -42,6 +42,21 @@
 <td>44 px; 36 px en celular</td>
 </tr>
 <tr>
+<td><code>estetica/</code></td>
+<td>Colores, letra, esquinas, sombras y piezas base, en <code>nisa.css</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>estatus/</code></td>
+<td>Estatus de la muestra, 6 íconos de línea</td>
+<td>18 px</td>
+</tr>
+<tr>
+<td><code>membresias/</code></td>
+<td>Insignias de membresía</td>
+<td></td>
+</tr>
+<tr>
 <td><code>iconos.json</code></td>
 <td>Qué ícono le toca a cada módulo y sección</td>
 <td></td>
@@ -170,7 +185,16 @@ function icono_documento($nombre, $solicitado, $generado, $enviado) {
 <li>En el menú van los de línea. Los de color no se usan ahí.</li>
 <li>No mezclar Boxicons y los nuevos dentro del menú cuando termine el cambio.</li>
 </ol>
-<h2>7. Orden de trabajo</h2>
+<h2>7. Estética</h2>
+<p><code>estetica/ESTETICA.md</code> tiene la receta y todos los valores. <code>guia.html</code> los muestra dibujados y <code>ejemplo.html</code> es una pantalla armada solo con <code>nisa.css</code>.</p>
+<ol>
+<li>Cargar las letras y <code>nisa.css</code> después de los estilos actuales.</li>
+<li>Poner <code>class="nisa"</code> en el contenedor de una sola pantalla. Fuera de ahí no cambia nada.</li>
+<li>Comparar con <code>ejemplo.html</code> a 1360 y a 390 px.</li>
+<li>Si coincide, seguir pantalla por pantalla. Al final la clase pasa a <code>&lt;body&gt;</code>.</li>
+</ol>
+<p>No copiar colores ni medidas a mano: usar las variables, por ejemplo <code>var(--nn-primary)</code>. Así un cambio se hace en un solo lugar.</p>
+<h2>8. Orden de trabajo</h2>
 <ol>
 <li><strong>Probar un módulo:</strong> número 6 y sus secciones <code>6-2</code> a <code>6-7</code>.</li>
 <li><strong>Prueba con dos personas del laboratorio:</strong> pedirles que abran «Ficha de alimentos» y después «Bitácoras de alimentos».</li>
@@ -179,7 +203,7 @@ function icono_documento($nombre, $solicitado, $generado, $enviado) {
 <li>Cambiar las etiquetas de documentos. No depende de los pasos anteriores: puede hacerse antes.</li>
 </ol>
 <p>Para regresar al estado anterior basta con volver a poner los <code>&lt;i class="bx …"&gt;</code>. En la tabla de muestras, con volver a poner las etiquetas. Conviene hacer cada paso en un cambio separado.</p>
-<h2>8. Se acepta cuando</h2>
+<h2>9. Se acepta cuando</h2>
 <ul>
 <li class="ck">Los 11 módulos y las 51 secciones visibles muestran su ícono, según <code>iconos.json</code>.</li>
 <li class="ck">El ícono cambia de color junto con el texto en la sección activa y al pasar el cursor.</li>
@@ -191,7 +215,7 @@ function icono_documento($nombre, $solicitado, $generado, $enviado) {
 <li class="ck">Una muestra con tres traducciones muestra tres íconos.</li>
 <li class="ck">Arrastrar módulos y secciones en «Administración del menú» sigue funcionando.</li>
 </ul>
-<h2>9. Por confirmar en el proyecto</h2>
+<h2>10. Por confirmar en el proyecto</h2>
 <p>Estas instrucciones se escribieron a partir del HTML de «Administración del menú», sin ver el código.</p>
 <ul>
 <li><strong>Vue 3:</strong> parece usarse, por las marcas del HTML. Si no, sirve el ejemplo con <code>&lt;svg&gt;</code>.</li>

@@ -14,6 +14,9 @@ Primero se cambia un solo módulo, **Aguas y alimentos**. El resto se cambia cua
 | `secciones/` | Portada de cada módulo: 45 íconos a color | 24 px o más |
 | `registros/` | Pantalla de registros: 6 íconos a color y en línea | 24 px color, 20 px línea |
 | `documentos/` | Tabla de muestras: informe, enmienda y traducción, 3 íconos | 44 px; 36 px en celular |
+| `estetica/` | Colores, letra, esquinas, sombras y piezas base, en `nisa.css` | |
+| `estatus/` | Estatus de la muestra, 6 íconos de línea | 18 px |
+| `membresias/` | Insignias de membresía | |
 | `iconos.json` | Qué ícono le toca a cada módulo y sección | |
 | `IconoMenu.vue` | Componente de ejemplo para el menú | |
 
@@ -137,7 +140,18 @@ function icono_documento($nombre, $solicitado, $generado, $enviado) {
 4. En el menú van los de línea. Los de color no se usan ahí.
 5. No mezclar Boxicons y los nuevos dentro del menú cuando termine el cambio.
 
-## 7. Orden de trabajo
+## 7. Estética
+
+`estetica/ESTETICA.md` tiene la receta y todos los valores. `guia.html` los muestra dibujados y `ejemplo.html` es una pantalla armada solo con `nisa.css`.
+
+1. Cargar las letras y `nisa.css` después de los estilos actuales.
+2. Poner `class="nisa"` en el contenedor de una sola pantalla. Fuera de ahí no cambia nada.
+3. Comparar con `ejemplo.html` a 1360 y a 390 px.
+4. Si coincide, seguir pantalla por pantalla. Al final la clase pasa a `<body>`.
+
+No copiar colores ni medidas a mano: usar las variables, por ejemplo `var(--nn-primary)`. Así un cambio se hace en un solo lugar.
+
+## 8. Orden de trabajo
 
 1. **Probar un módulo:** número 6 y sus secciones `6-2` a `6-7`.
 2. **Prueba con dos personas del laboratorio:** pedirles que abran «Ficha de alimentos» y después «Bitácoras de alimentos».
@@ -147,7 +161,7 @@ function icono_documento($nombre, $solicitado, $generado, $enviado) {
 
 Para regresar al estado anterior basta con volver a poner los `<i class="bx …">`. En la tabla de muestras, con volver a poner las etiquetas. Conviene hacer cada paso en un cambio separado.
 
-## 8. Se acepta cuando
+## 9. Se acepta cuando
 
 - [ ] Los 11 módulos y las 51 secciones visibles muestran su ícono, según `iconos.json`.
 - [ ] El ícono cambia de color junto con el texto en la sección activa y al pasar el cursor.
@@ -159,7 +173,7 @@ Para regresar al estado anterior basta con volver a poner los `<i class="bx …"
 - [ ] Una muestra con tres traducciones muestra tres íconos.
 - [ ] Arrastrar módulos y secciones en «Administración del menú» sigue funcionando.
 
-## 9. Por confirmar en el proyecto
+## 10. Por confirmar en el proyecto
 
 Estas instrucciones se escribieron a partir del HTML de «Administración del menú», sin ver el código.
 

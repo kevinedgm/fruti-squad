@@ -1,4 +1,4 @@
-# Encabezado de ventana · Nisa Nabani · r01 (propuesta 2026-12-31, sin aprobar)
+# Encabezado de ventana · Nisa Nabani · r01 (APROBADO 2026-12-31)
 
 `cab.py` da el CSS de `.ca` y `glifo(carpeta, ícono)`: el dibujo del ícono aprobado, en grande y sin su placa, sobre el mismo azul.
 Lo usan `../cargas-overlays-r02` y `../bitacora-r02`. Rojo solo en acciones que no se pueden deshacer.

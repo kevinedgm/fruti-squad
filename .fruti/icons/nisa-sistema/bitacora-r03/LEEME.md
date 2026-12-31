@@ -1,4 +1,4 @@
-# Formulario de bitácora · Nisa Nabani · r03 (propuesta 2026-12-31, sin aprobar)
+# Formulario de bitácora · Nisa Nabani · r03 (APROBADO 2026-12-31)
 
 `python3 gen.py` → `bitacora.html`. `form.css` y `form.js` son compartidos con `../modulo-bitacoras-r01`; `TIPOS` describe cada bitácora (alcohol y gases).
 Datos, folios y personas ficticios.

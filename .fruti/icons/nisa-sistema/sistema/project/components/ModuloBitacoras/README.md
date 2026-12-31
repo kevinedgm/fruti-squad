@@ -1,6 +1,6 @@
 # ModuloBitacoras
 
-Pantalla de bitácoras de una división: buscar un folio, ver qué falta y abrir cada bitácora. Propuesta, sin aprobar.
+Pantalla de bitácoras de una división: buscar un folio, ver qué falta y abrir cada bitácora. Aprobado el 31 de diciembre de 2026.
 
 - Vive dentro de AppShell, en Bebidas alcohólicas > Bitácoras. Usa su HeaderPagina: placa con el ícono de la bitácora, título, código y revisión. «Actualizar» va en el header.
 - **Folios de hoy** en dos grupos: pendientes y completas. Cada rayita es una bitácora; llena, aprobada.

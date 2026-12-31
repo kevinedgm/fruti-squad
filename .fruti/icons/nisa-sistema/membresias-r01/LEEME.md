@@ -1,4 +1,4 @@
-# Insignias de membresía · Nisa Nabani · r01 (propuesta 2026-12-31, sin aprobar)
+# Insignias de membresía · Nisa Nabani · r01 (APROBADO 2026-12-31)
 
 `python3 gen.py <Poppins-Bold.ttf>` → `svg/`, `membresias.json`, `membresias.html`. Los números son trazos: no dependen de la fuente.
 

@@ -1,6 +1,6 @@
 # EvaluacionNorma
 
-Ventana que compara cada resultado de una muestra con los límites de su norma. Propuesta, sin aprobar.
+Ventana que compara cada resultado de una muestra con los límites de su norma. Aprobado el 31 de diciembre de 2026.
 
 1. **Lee:** la marca recorre la escala mientras llegan los datos.
 2. **Evalúa:** un parámetro a la vez; la marca se detiene en el valor y la fila dice el resultado.

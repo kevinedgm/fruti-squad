@@ -36,23 +36,81 @@ T['color']['tokens']+=[{'name':n,'value':v,'usage':u} for n,v,u in(
  ('franja-borde','#9DB2EA','Contorno del botón secundario y flechas de la ruta sobre la franja. 5.1:1.'),
  ('icono-menu','#4A5B8C','Íconos de línea inactivos del menú. 6.6:1 sobre blanco.'),
  ('icono-pestana','#6F8FD6','Pestaña de los íconos de carpeta, separador y hoja. Solo dentro del ícono.'))]
-T['radius']['tokens']=[{'name':n,'value':v,'usage':u} for n,v,u in(('radius-sm','8px','Etiquetas de estado.'),('radius-md','10px','Elementos pequeños dentro de una tarjeta.'),('radius-lg','12px','Botones, campos y opciones del menú.'),('radius-xl','18px','Tarjetas, tablas, diálogos y placa del ícono.'),('radius-2xl','24px','Franja del header y panel del menú.'),('radius-pill','999px','Iniciales de usuario y puntos.'))]
-T['spacing']['tokens'].append({'name':'space-12','value':'48px','usage':'Aire al final de la página.'})
-T['sizing']['tokens']+=[{'name':n,'value':v,'usage':u} for n,v,u in(('menu-ancho','308px','Menú lateral abierto.'),('menu-plegado','84px','Menú lateral plegado: solo íconos.'),('menu-opcion','48px','Alto de un módulo en el menú. Las secciones, 44px.'),('placa','80px','Placa blanca del ícono en el header; 60px en celular y 44px en la barra fija.'),('franja-solape','52px','Cuánto baja la franja por detrás del contenido.'),('header-accion','48px','Alto de los botones del header.'),('corte-cajon','900px','A este ancho o menos, el menú es un cajón.'),('corte-celular','600px','A este ancho o menos, la ruta muestra un nivel y el botón secundario queda en ícono.'))]
-T['shadow']['tokens']+=[{'name':'shadow-acceso','value':'0 1px 2px rgba(5, 42, 118, 0.05), 0 6px 16px rgba(5, 42, 118, 0.05)','usage':'Tarjetas de acceso.'},{'name':'shadow-barra','value':'0 6px 20px rgba(5, 42, 118, 0.22)','usage':'Barra fija del header.'}]
-for g in T['type']['groups']:
-    if g['name']=='Títulos': g['styles'].insert(0,{'name':'titulo-header','fontSize':'34px','lineHeight':'42px','fontWeight':600,'sample':'Recepción de muestras','usage':'Título de la página en la franja. 30/38 en tableta y 24/30 en celular. Uno por pantalla.'})
+exec(open('../estetica-r01/valores.py').read())
 os.makedirs(P,exist_ok=True);W('tokens.json',json.dumps(T,ensure_ascii=False,indent=1))
-# ---------- componentes heredados de NisaLab
-for c in('Boton','Campo','Dialogo','Carga','EstadoMuestra','IdMuestra','ResultadoAnalisis','TablaResultados'):
-    s=open(f'../nabi-design-system/components/{c}/preview.html').read()
-    g={'Boton':'Controles','Campo':'Controles','Dialogo':'Avisos y diálogos','Carga':'Avisos y diálogos','EstadoMuestra':'Datos','IdMuestra':'Datos','ResultadoAnalisis':'Datos','TablaResultados':'Datos'}[c]
-    s=re.sub(r'group="[^"]*"',f'group="{g}"',s,count=1)
-    a,b=('var(--radius-sm,6px)','var(--radius-lg,12px)') if c in('Boton','Campo') else('var(--radius-lg,12px)','var(--radius-xl,18px)')
-    s=s.replace(a,b)
-    if c=='ResultadoAnalisis': s=s.replace('</style>','@media(max-width:600px){body,body>*{flex-wrap:wrap!important;grid-template-columns:minmax(0,1fr)!important}}</style>',1)
-    if c=='Dialogo': s=s.replace('height=760','height=800');s=re.sub(r'(\.btn\{[^}]*?)var\(--radius-sm,6px\)',r'\1var(--radius-lg,12px)',s)
-    W(f'components/{c}/preview.html',s);W(f'components/{c}/README.md',(lambda t:t.replace('Radio `radius-sm`','Radio `radius-lg`').replace('radio `radius-md`. Etiqueta','radio `radius-lg`. Etiqueta'))(open(f'../nabi-design-system/components/{c}/README.md').read()))
+# ---------- estética: nisa.css, guía y piezas base (../estetica-r01)
+sys.dont_write_bytecode=True
+import importlib.util as iu
+def carga_(n,f): sp=iu.spec_from_file_location(n,f);m=iu.module_from_spec(sp);sp.loader.exec_module(m);return m
+est=carga_('est','../estetica-r01/gen.py');cb=carga_('cb','../cabeceras-r01/cab.py');gl_=cb.glifo('secciones-r01','bitacora-bebidas').replace('class="gl"','class="glifo"')
+est.todo(T,C['s-bitacora-bebidas'],gl_,L);ND=lambda g,h,w,x,c='':f'<!-- @dsCard group="{g}" height={h} width={w} -->\n'+est.pag(T,'Nisa Nabani',x,'body{padding:24px;box-sizing:border-box}'+c)
+W('components/Estetica/preview.html','<!-- @dsCard group="Fundamentos" height=8500 width=1112 -->\n'+open('../estetica-r01/guia.html').read());W('components/Estetica/README.md',open('../estetica-r01/ESTETICA.md').read());shutil.copy('../estetica-r01/nisa.css',P+'/nisa.css')
+FL='.f{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.f+.f{margin-top:16px}'
+W('components/Boton/preview.html',ND('Controles',250,760,f'<div class="nn-tarjeta"><div class="f">{est.BT}</div><div class="f"><button class="nn-b principal" disabled style="opacity:.55;cursor:default">No disponible</button><button class="nn-b principal">{est.MAS}Con ícono</button></div></div>',FL))
+W('components/Boton/README.md',"""# Boton
+
+`nn-b`, con `principal` o `peligro`. Medidas y colores: ver «Botones» en Estetica.
+
+- Una acción principal por vista. Dice verbo y objeto: «Dar visto bueno», «Registrar muestra».
+- `peligro` solo para lo que no se puede deshacer, y siempre dentro de una confirmación.
+- El lima no se usa fuera del header.
+- 44 px de alto; con la clase `alto`, 48, cuando va junto a un campo.
+- Al cargar conserva su ancho: ver Carga.
+""")
+W('components/Campo/preview.html',ND('Controles',250,1000,f'<div class="nn-tarjeta"><div style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">{est.CA}</div></div>'))
+W('components/Campo/README.md',"""# Campo
+
+`nn-campo` con un `<span>` para el nombre y `nn-c` para el control. Medidas: ver «Campos» en Estetica.
+
+- **Medición:** clase `valor`. Google Sans Code 18, a la derecha. Usa `inputmode="decimal"` y acepta coma o punto.
+- **Error:** `aria-invalid="true"` y un `nn-error` unido con `aria-describedby`. Dice qué se espera: «Debe estar entre 0 y 100».
+- **Calculado:** `nn-calculado`, en un `<output>`. No recibe el foco.
+- La unidad va junto al nombre o dentro, a la derecha.
+""")
+W('components/TablaResultados/preview.html',ND('Datos',300,900,f'<div class="nn-tarjeta" style="padding:0;overflow:auto" tabindex="0" role="region" aria-label="Resultados">{est.TA}</div>'))
+W('components/TablaResultados/README.md',"""# TablaResultados
+
+`nn-tabla` dentro de una `nn-tarjeta` sin relleno. Medidas: ver «Tablas y listas» en Estetica.
+
+- Resultados a la derecha, con los decimales del método, para que el punto quede en columna.
+- La unidad acompaña al resultado en `nn-uni`.
+- Por debajo del límite se escribe `<0.10`, nunca 0. `---` es solo «no se solicitó».
+- El estado lleva ícono y palabra.
+- En celular la tabla se desliza de lado; una captura larga pasa a un bloque por parámetro (ver Bitacora).
+""")
+W('components/ResultadoAnalisis/preview.html',ND('Datos',230,760,f'<div class="g">'+''.join(f'<div class="nn-panel"><h3 class="nn-h3">{n}</h3><p style="margin:4px 0 8px;font:var(--nn-t-valor-grande);color:var(--nn-{c})">{v} <span class="nn-uni">{u}</span></p>{e}</div>' for n,v,u,c,e in(('Alcohol','46.30','% vol.','primary',f'<span class="nn-es conforme">{est.OK}Cumple</span>'),('Furfural','6.20','mg/100 mL','fuera-texto',f'<span class="nn-es fuera">{est.X}Fuera de límite</span>')))+'</div>','.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}'))
+W('components/ResultadoAnalisis/README.md',"""# ResultadoAnalisis
+
+El resultado principal de un parámetro, en un `nn-panel`.
+
+- Valor en `valor-grande`; unidad en `unidad`; nombre en `grupo`.
+- Fuera del límite cambia el color del valor y además lo dice la etiqueta.
+- Igual al límite cumple: ver EvaluacionNorma.
+""")
+W('components/IdMuestra/preview.html',ND('Datos',110,640,'<div class="f">'+''.join(f'<span class="i"><span class="nn-suave">{a}</span> <b>{b}</b></span>' for a,b in(('Muestra','EJ-0118'),('Informe','EJ-INF-0042')))+'</div>',FL+'.i{display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--nn-border);border-radius:var(--nn-radius-lg);background:#fff}.i b{font:var(--nn-t-folio);color:var(--nn-primary)}'))
+W('components/IdMuestra/README.md',"""# IdMuestra
+
+Folio con su nombre, para no confundir dos números distintos.
+
+- Nombre en `ayuda`; folio en `folio`, azul.
+- «Folio NisaNabani» y «Folio de ingreso» siempre llevan su nombre.
+- Los folios de las muestras son inventados.
+""")
+_o=open('../nabi-design-system/components/EstadoMuestra/preview.html').read();_p=re.findall(r'<span class="et" style="color:var\(--(\w+),#\w+\)">(<svg.*?</svg>)(No pagada|Pago parcial|Pagada)</span>',_o);_u=re.search(r'<span class="ur">(<svg.*?</svg>)Urgente',_o)[1];assert len(_p)==3
+W('components/PagoPrioridad/preview.html',ND('Datos',100,640,'<div class="f">'+''.join(f'<span class="et" style="color:var(--nn-{c})">{i}{t}</span>' for c,i,t in _p)+f'<span class="et" style="background:var(--nn-pera);border-color:transparent;color:var(--nn-primary)">{_u}Urgente</span></div>',FL+'.et{display:inline-flex;gap:6px;align-items:center;padding:3px 11px 3px 8px;border:1.5px solid;border-radius:8px;background:#fff;font:var(--nn-t-estado)}.et svg{width:16px;height:16px}'))
+W('components/PagoPrioridad/README.md',"""# PagoPrioridad
+
+Pago y urgencia de una muestra. Tienen otra forma para no confundirse con EstatusMuestra, que va en píldora.
+
+| Etiqueta | Color | Cuándo |
+|---|---|---|
+| No pagada | `fuera` | Sin pagos registrados |
+| Pago parcial | `alerta` | Queda saldo |
+| Pagada | `conforme` | Saldo en cero |
+| Urgente | `pera` con texto `primary` | Va primero |
+
+Cortesía es un estatus de la muestra: ver EstatusMuestra.
+""")
 # ---------- app shell
 def shell(h,w,ruta,extra=''): return f'<!-- @dsCard group="App shell" height={h} width={w} -->\n'+SH.replace('let H=location.hash.slice(2);',f"let H=location.hash.slice(2)||'{ruta}';{extra}")
 W('components/AppShell/preview.html',shell(820,1360,'s/6-2'))
@@ -61,7 +119,7 @@ W('components/AppShell/README.md','''# AppShell
 Marco de todas las pantallas: menú lateral, header, barra fija y contenido. La muestra funciona: abre módulos y secciones, pliega el menú y baja por la tabla.
 
 - **Rejilla:** margen de 16 px, menú de `menu-ancho`, separación de 16 px y contenido. Plegado, el menú mide `menu-plegado`.
-- **Orden:** menú, header, contenido. El contenido empieza `franja-solape` antes de que termine la franja, así la primera tarjeta la cruza.
+- **Orden:** menú, header, contenido. El azul del header se difumina 260 px por detrás del contenido, así todo se lee como una sola pieza.
 - **Alineación:** el texto del header y el contenido comparten el mismo margen: 32 px en computadora, 16 px en celular.
 - **Tableta y celular** (`corte-cajon`, 900 px): el menú es un cajón. Se cierra con X, Esc o tocando fuera; el foco entra al cajón y vuelve al botón.
 - **Al cambiar de página:** el foco va al título y cambia el nombre de la pestaña.
@@ -97,7 +155,7 @@ Dice dónde estás y qué puedes hacer aquí. Es la misma pieza en todos los niv
 | Sección | Separador | Principal › Módulo |
 | Registro | Hoja | Principal › Módulo › Sección |
 
-- **Franja:** `linear-gradient(100deg, primary-hover, franja)`, `radius-2xl`, borde inferior limpio. Sin desvanecido.
+- **Franja:** `linear-gradient(100deg, primary-hover, franja)`, `radius-2xl`, solo arriba. Abajo se difumina.
 - **Ruta:** termina en el nivel de arriba. El título ya dice dónde estás; repetirlo sobra.
 - **Título:** `titulo-header` en blanco, el mismo nombre que en el menú. Es el único `h1`.
 - **Descripción:** opcional, una línea en `on-franja`. Si solo repite el título, no va.
@@ -147,7 +205,7 @@ W('components/TarjetaAcceso/README.md','''# TarjetaAcceso
 Entrada a una sección desde la portada de su módulo.
 
 - Ícono a color de 56 px y nombre en 600. Toda la tarjeta es el enlace.
-- `surface`, borde `border`, `radius-xl` y `shadow-acceso`. Al pasar el cursor, el borde cambia a `primary`.
+- `surface`, borde `border`, `radius-xl` y `shadow-tarjeta`. Al pasar el cursor, el borde cambia a `primary`.
 - Columnas de 270 px como mínimo; en celular, una sola.
 ''')
 FO=[('m-aguas-alimentos','Carpeta','Módulo'),('s-bitacora-aguas','Separador','Sección'),('r-agua','Hoja','Registro')]
@@ -177,14 +235,13 @@ _d=os.getcwd();_s=iu.spec_from_file_location('es','../estatus-r01/gen.py');es=iu
 W('components/EstatusMuestra/preview.html',pre('Datos',150,1000,'<div class="fe">'+''.join(map(es.et,es.ST))+'</div><div class="fe" style="margin-top:20px;color:var(--az)">'+''.join(es.svg(k,' width="28" height="28"') for k in es.ST)+'</div>','.fe{display:flex;flex-wrap:wrap;gap:12px 16px}.e{display:inline-flex;gap:7px;align-items:center;border-radius:99px;padding:4px 13px 4px 9px;font-weight:500;font-size:14px;line-height:22px}.e svg{width:18px;height:18px}'))
 W('components/EstatusMuestra/README.md','''# EstatusMuestra
 
-Los seis valores del filtro de estatus del sistema. Propuesta, sin aprobar.
+Los seis valores del filtro de estatus del sistema. Aprobado el 31 de diciembre de 2026.
 
 | Valor | Estatus | Texto | Fondo |
 |---|---|---|---|
 '''+''.join(f'| {k} | {v[1]} | `{v[2]}` | `{v[3]}` |\n' for k,v in es.ST.items())+'''
 - Siempre ícono y palabra. A 18 px en etiquetas y filtros.
 - «Todos» es una opción del filtro, no un estatus.
-- **Por resolver:** `EstadoMuestra` trata Cortesía como pago y no tiene Ingresada; el filtro del sistema trata ambas como estatus.
 ''')
 W('components/DocumentosMuestra/preview.html','<!-- @dsCard group="Datos" height=780 width=1330 -->\n'+open('../documentos-r05/documentos.html').read().replace('</style>','main>header,.ot{display:none}main{padding:24px 16px;gap:24px}</style>',1))
 W('components/DocumentosMuestra/README.md','''# DocumentosMuestra
@@ -208,7 +265,7 @@ def parte(g,h,quita): return f'<!-- @dsCard group="{g}" height={h} width=1140 --
 W('components/Carga/preview.html',parte('Avisos y diálogos',900,'s-ventanas'))
 W('components/Carga/README.md','''# Carga
 
-Seis formas de esperar, según cuánto dura y qué se sabe. Propuesta; reemplaza al símbolo Colonia.
+Seis formas de esperar, según cuánto dura y qué se sabe. Aprobado el 31 de diciembre de 2026; reemplaza al símbolo Colonia.
 
 | Espera | Se muestra |
 |---|---|
@@ -225,7 +282,7 @@ Seis formas de esperar, según cuánto dura y qué se sabe. Propuesta; reemplaza
 W('components/Ventanas/preview.html',parte('Avisos y diálogos',1180,'s-cargas'))
 W('components/Ventanas/README.md','''# Ventanas
 
-Lo que se abre encima de la página. Propuesta; conserva la anatomía de `Dialogo` y renueva material y movimiento.
+Lo que se abre encima de la página. Aprobado el 31 de diciembre de 2026.
 
 | Pieza | Cuándo | Se cierra con |
 |---|---|---|
@@ -251,7 +308,7 @@ EV=open('../evaluacion-r01/evaluacion.html').read()
 W('components/EvaluacionNorma/preview.html','<!-- @dsCard group="Avisos y diálogos" height=820 width=1200 -->\n'+EV.replace('</style>','main{padding:24px 16px;gap:28px}main>header h1,main>header p,#s-regla{display:none}</style>',1))
 W('components/EvaluacionNorma/README.md','''# EvaluacionNorma
 
-Ventana que compara cada resultado de una muestra con los límites de su norma. Propuesta, sin aprobar.
+Ventana que compara cada resultado de una muestra con los límites de su norma. Aprobado el 31 de diciembre de 2026.
 
 1. **Lee:** la marca recorre la escala mientras llegan los datos.
 2. **Evalúa:** un parámetro a la vez; la marca se detiene en el valor y la fila dice el resultado.
@@ -270,7 +327,7 @@ BI=open('../bitacora-r03/bitacora.html').read()
 W('components/Bitacora/preview.html','<!-- @dsCard group="Datos" height=1040 width=980 -->\n'+BI.replace('</style>','main{padding:20px 16px 40px}main>h1{display:none}</style>',1))
 W('components/Bitacora/README.md','''# Bitacora
 
-Formulario de una bitácora de análisis, en página o en ventana. Propuesta, sin aprobar.
+Formulario de una bitácora de análisis, en página o en ventana. Aprobado el 31 de diciembre de 2026.
 
 | Momento | Se ve | Acciones |
 |---|---|---|
@@ -296,7 +353,7 @@ MB=open('../modulo-bitacoras-r02/modulo.html').read()
 W('components/ModuloBitacoras/preview.html','<!-- @dsCard group="Datos" height=1260 width=1360 -->\n'+MB)
 W('components/ModuloBitacoras/README.md','''# ModuloBitacoras
 
-Pantalla de bitácoras de una división: buscar un folio, ver qué falta y abrir cada bitácora. Propuesta, sin aprobar.
+Pantalla de bitácoras de una división: buscar un folio, ver qué falta y abrir cada bitácora. Aprobado el 31 de diciembre de 2026.
 
 - Vive dentro de AppShell, en Bebidas alcohólicas > Bitácoras. Usa su HeaderPagina: placa con el ícono de la bitácora, título, código y revisión. «Actualizar» va en el header.
 - **Folios de hoy** en dos grupos: pendientes y completas. Cada rayita es una bitácora; llena, aprobada.
@@ -312,7 +369,7 @@ mi=lambda k,n:f'<img src="data:image/svg+xml;base64,{base64.b64encode(open(f"../
 W('components/InsigniaMembresia/preview.html',pre('Datos',236,1000,'<ul class="fm">'+''.join(f'<li>{mi(k,96)}<b>{t}</b></li>' for k,t in(('hierro-1','Hierro 1'),('cobre-6','Cobre 6'),('bronce-11','Bronce 11'),('plata-16','Plata 16'),('oro-21','Oro 21'),('platino-26','Platino 26'),('diamante','Diamante')))+'</ul><p class="ch">'+''.join(f'<span>{mi(k+"-chico",28)}{t}</span>' for k,t in(('hierro-3','Hierro 3'),('plata-17','Plata 17'),('oro-24','Oro 24')))+'</p>','.fm{display:flex;flex-wrap:wrap;gap:16px 30px}.fm li{display:grid;justify-items:center;gap:6px}.fm b,.ch{color:var(--az);font-weight:600}.ch{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0}.ch span{display:flex;gap:8px;align-items:center}'))
 W('components/InsigniaMembresia/README.md',"""# InsigniaMembresia
 
-Nivel de membresía de un cliente. Propuesta, sin aprobar. Solo para bebidas alcohólicas.
+Nivel de membresía de un cliente. Aprobado el 31 de diciembre de 2026. Solo para bebidas alcohólicas.
 
 - **Hexágono:** membresía. **Metal:** familia. **Agave:** suma pencas con cada familia. **Número:** nivel.
 - 30 niveles en siete familias; Diamante lleva una gema en lugar de número.
@@ -322,7 +379,7 @@ Nivel de membresía de un cliente. Propuesta, sin aprobar. Solo para bebidas alc
 - No se muestra en aguas, alimentos ni suelos.
 """)
 W('components/Cover/preview.html','<!-- @dsCard height=288 -->\n'+pre('',0,0,'<div class="cv"><div><h1>Nisa Nabani</h1><p>Sistema de diseño y app shell del laboratorio</p></div><div class="ci">'+''.join(I(k,84) for k in('m-aguas-alimentos','s-recepcion-muestras','s-bitacora-suelos','s-ficha-aguas','m-calidad','r-destilacion'))+'</div></div>','html,body{height:100%}.cv{min-height:288px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:32px 48px;color:#fff;background:linear-gradient(100deg,var(--n1),var(--n2))}.cv h1{font:600 44px/52px Poppins,sans-serif}.cv p{color:#DCE5FA;font-size:18px;line-height:26px;margin-top:6px}.ci{display:grid;grid-template-columns:repeat(3,84px);gap:14px;background:#fff;padding:18px;border-radius:24px}@media(max-width:700px){.ci{grid-template-columns:repeat(6,1fr);gap:8px;padding:12px}.ci img{width:36px;height:36px}.cv{padding:24px}.cv h1{font-size:32px;line-height:40px}}',0).split('\n',1)[1])
-shutil.copy('README.src.md',P+'/README.md');shutil.copy('../nabi-design-system/valores.md',P+'/valores.md')
+shutil.copy('README.src.md',P+'/README.md');shutil.copy('valores.src.md',P+'/valores.md')
 # ---------- íconos como recursos
 G={'Modulos':[(f'{m["c"][2:]}.svg',f'../modulos-r01/svg/{m["c"][2:]}.svg') for m in M],'Secciones':[(f'{k[2:]}.svg',f'../secciones-r01/svg/{k[2:]}.svg') for k in C if k[0]=='s'],'Registros':[(f'{k[2:]}.svg',f'../registros-r01/svg/{k[2:]}.svg') for k in C if k[0]=='r'],'Areas':[(f,f'../areas-final/svg/{f}') for f in('bebidas.svg','aguas.svg','alimentos.svg','suelos.svg')]}
 json.dump([[g,n,os.path.abspath(f)] for g,l in G.items() for n,f in l],open('assets-subir.json','w'),ensure_ascii=False)

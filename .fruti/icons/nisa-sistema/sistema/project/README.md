@@ -2,7 +2,9 @@
 
 Sistema de administración del laboratorio: recepción de muestras, bitácoras, fichas, informes, calidad, clientes y cobranza. Se usa durante toda la jornada, sobre todo en computadora. La interfaz es clara y densa: se escanea, se compara y se captura.
 
-Estado: **propuesta del 31 de diciembre de 2026**. Los íconos están aprobados; el header y el app shell esperan visto bueno.
+Estado: **aprobado el 31 de diciembre de 2026**.
+
+**Para replicarlo en el sistema real**, empezar por el componente `Estetica`: trae la receta, todos los valores y la guía visual. `nisa.css` tiene lo mismo en código, listo para usar.
 
 ## Principios
 
@@ -16,7 +18,7 @@ Estado: **propuesta del 31 de diciembre de 2026**. Los íconos están aprobados;
 
 Cuatro piezas, siempre en este orden: `MenuLateral`, `HeaderPagina`, `BarraFija` y contenido. `AppShell` las muestra juntas y funciona.
 
-La franja azul marca el inicio de la página. El contenido la cruza 52 px para que se lean como una sola pieza. No se repite ni se usa en tarjetas.
+La franja azul marca el inicio de la página. Se difumina 260 px hacia abajo, por detrás del contenido, para que se lean como una sola pieza. No se repite ni se usa en tarjetas.
 
 ## Color
 
@@ -32,11 +34,11 @@ Mínimos: 4.5:1 en texto y 3:1 en íconos y bordes de campos.
 
 - **Poppins** para todo lo que se lee: títulos, menú, botones y texto.
 - **Google Sans Code** para lo que se mide, se compara o se copia: folios, resultados y límites. Ver «Valores y resultados».
-- Peso 600 en títulos y botones, 400 en texto. Mayúscula solo al inicio.
+- Peso 600 en títulos y botones, 500 en nombres de campo, 400 en texto. Mínimo 14 px. Mayúscula solo al inicio.
 
 ## Forma y espacio
 
-El radio crece con el tamaño: 8 en etiquetas, 12 en botones y campos, 18 en tarjetas, 24 en la franja y el menú. Margen interior de página: 32 px en computadora y 16 px en celular.
+El radio crece con el tamaño: 12 en botones y campos, 18 en tarjetas, 24 en menú, header y ventanas. Las etiquetas de estado son píldoras. Margen interior de página: 32 px en computadora y 16 px en celular.
 
 ## Lenguaje
 
@@ -46,13 +48,11 @@ Español directo. Los botones llevan verbo y objeto. El título de la página es
 
 A color desde 24 px en header, portadas y tarjetas; de línea desde 20 px en el menú. Se asignan por número con `iconos.json`. No se recolorean ni se deforman.
 
-El hexágono es de las membresías de bebidas alcohólicas (`InsigniaMembresia`, propuesta).
+El hexágono es de las membresías de bebidas alcohólicas (`InsigniaMembresia`).
 
 ## Origen
 
-- Colores, tipografía, estados, campos, diálogo, carga y tabla de resultados vienen del sistema **NisaLab** (noviembre de 2026).
-- **Cambia respecto a NisaLab:** el título de página ahora lleva ícono y va sobre la franja; los radios son mayores; botones y campos pasan de 6 a 12 px.
-- El menú, el header y la barra fija parten de la pantalla Principal actual.
+Los colores base y las letras vienen del sistema **NisaLab** (noviembre de 2026). Tamaños de letra, alturas, esquinas y sombras **cambiaron**: valen los de aquí. Ejemplos: el texto pasa de 14 a 15 px, los botones de 40 a 44 y las esquinas de botón de 6 a 12.
 
 ## Por confirmar
 

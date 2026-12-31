@@ -1,4 +1,4 @@
-# Header del shell · Nisa Nabani · r02 (propuesta 2026-12-31, sin aprobar)
+# Header del shell · Nisa Nabani · r02 (APROBADO 2026-12-31)
 
 Auditoría de estilo y color sobre r01. Cambios:
 - Franja #021C52 → #0A3690, del azul de marca (antes grisácea), con borde limpio en lugar de desvanecido.

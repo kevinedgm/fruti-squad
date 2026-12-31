@@ -1,6 +1,6 @@
 # Carga
 
-Seis formas de esperar, según cuánto dura y qué se sabe. Propuesta; reemplaza al símbolo Colonia.
+Seis formas de esperar, según cuánto dura y qué se sabe. Aprobado el 31 de diciembre de 2026; reemplaza al símbolo Colonia.
 
 | Espera | Se muestra |
 |---|---|

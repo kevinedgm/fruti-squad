@@ -1,6 +1,6 @@
 # Bitacora
 
-Formulario de una bitácora de análisis, en página o en ventana. Propuesta, sin aprobar.
+Formulario de una bitácora de análisis, en página o en ventana. Aprobado el 31 de diciembre de 2026.
 
 | Momento | Se ve | Acciones |
 |---|---|---|

@@ -18,7 +18,7 @@ Los nombres de parámetro (pH, Plomo, Coliformes totales), los métodos (NMX-AA-
 - **Decimales:** los que reporta el método, nunca los que da el cálculo. El punto es el separador decimal.
 - **Alineación:** en tablas, valores a la derecha; con cifras de ancho fijo los decimales quedan en columna.
 - **Debajo del límite:** `< 0.002` (menor que el LD), no `0` ni «ND» a secas; si el informe usa ND, `ND (LD 0.002)`.
-- **Unidad:** separada del valor por un espacio, en `text-muted` en tablas; en la ficha, el valor en `valor-xl` y la unidad en `valor`.
+- **Unidad:** separada del valor por un espacio, en `text-muted` en tablas; en un panel, el valor en `valor-grande` y la unidad en `unidad`.
 - **Notación científica:** `1.2 × 10³`, con signo de multiplicar real y superíndice; nunca `1.2E3` en la interfaz.
 - **Rangos:** guion medio con espacios: `6.5 – 8.5`.
 - **Estado:** el color nunca va solo. Fuera de especificación lleva icono, texto «Fuera» y el valor en `fuera`; conforme lleva icono y texto «Conforme».
@@ -27,7 +27,9 @@ Los nombres de parámetro (pH, Plomo, Coliformes totales), los métodos (NMX-AA-
 
 | Estilo | Uso |
 |---|---|
-| `valor-xl` 32/36 | Resultado protagonista en la ficha de un parámetro |
-| `valor` 14/20 | Resultados en tablas y tarjetas |
-| `valor-sm` 12/16 | Especificación, LD/LC, incertidumbre |
-| `folio` 13/18 | Muestra, lote, certificado |
+| `valor-grande` 38/46 | Resultado principal de un panel |
+| `folio-grande` 28/36 | Folio que encabeza una tarjeta |
+| `valor` 18/26 | Mediciones que se capturan o revisan |
+| `resultado` 16/24 | Resultados en listas y tablas |
+| `folio` 15/24 | Folios, códigos y fechas |
+| `unidad` 14/22 | Unidad, incertidumbre y límites |

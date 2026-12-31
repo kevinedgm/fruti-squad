@@ -1,9 +1,9 @@
 # Boton
 
-Botón de acción: el primario va en azul real; los destructivos en borde «fuera».
+`nn-b`, con `principal` o `peligro`. Medidas y colores: ver «Botones» en Estetica.
 
-- `primary`: «primary» con texto en «surface» (blanco). Una acción principal por vista: Liberar resultados, Registrar muestra, Emitir certificado.
-- `secondary`: fondo «surface», borde «border-control», texto «primary». `ghost`: solo texto en «primary». `danger`: borde y texto «fuera», siempre con confirmación y motivo.
-- 40 px de alto (`control-h`), 44 px en táctil. Radio `radius-lg`. Texto `button` en Poppins. Foco: anillo de 2 px en «primary» (en «pera» sobre azul).
-- El pera no es color de botón.
-- El consumidor provee: verbo + objeto, estado de carga (con la animación de carga a 16 px) y `aria-disabled`.
+- Una acción principal por vista. Dice verbo y objeto: «Dar visto bueno», «Registrar muestra».
+- `peligro` solo para lo que no se puede deshacer, y siempre dentro de una confirmación.
+- El lima no se usa fuera del header.
+- 44 px de alto; con la clase `alto`, 48, cuando va junto a un campo.
+- Al cargar conserva su ancho: ver Carga.
