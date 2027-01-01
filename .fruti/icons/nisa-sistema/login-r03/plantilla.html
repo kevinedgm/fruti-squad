@@ -1,0 +1,53 @@
+<style>
+body{margin:0}[hidden]{display:none!important}
+.demo{height:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border-bottom:1px solid var(--nn-border)}.demo .nn-b[aria-pressed=true]{background:var(--nn-primary);color:#fff}
+.lg{position:relative;isolation:isolate;min-height:max(600px,calc(100svh - 64px));overflow:hidden}
+.logo{width:max-content;color:var(--nn-text-muted);font:var(--nn-t-estado)}.logo img{display:block;height:52px;width:auto}
+.lg h1{margin:0;font:600 38px/46px var(--nn-poppins);color:var(--nn-primary);letter-spacing:-.01em}.lg form{display:grid;gap:20px}.lg form .nn-b{width:100%}
+.pw{position:relative}.pw .nn-c{padding-right:56px}.pw .nn-ib{position:absolute;right:2px;bottom:2px;color:var(--nn-primary)}.pw .nn-ib:hover{background:var(--nn-primary-soft)}
+.en{justify-self:center;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--nn-primary);font:500 15px/24px var(--nn-poppins);text-underline-offset:4px;border-radius:12px}
+
+/* 1 · Trazo: el resultado de un cromatógrafo cruza la pantalla */
+.t{background:#fff}
+.t .f{position:relative;width:360px;margin-left:clamp(48px,8vw,128px);padding:48px 0 190px}.t .logo{margin-bottom:56px}.t h1{margin-bottom:28px}
+.t .g{position:absolute;z-index:-1;inset:0}.t .g svg{width:100%;height:100%;display:block}
+.t.corre .ln{animation:ln 2.2s cubic-bezier(.5,0,.3,1) both}
+@keyframes ln{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}
+
+/* 2 · Menisco: vidrio graduado de cerca */
+.m{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#fff}
+.m .g{position:relative;overflow:hidden;background:#E4EAF6}.m .g svg{position:absolute;inset:0;width:100%;height:100%}
+.m .liq{transition:transform 1.6s var(--nn-salida)}.m.corre .liq{transform:translateY(-250px)}
+.m .f{display:grid;align-content:center;justify-content:center;grid-template-columns:minmax(0,360px);padding:40px 32px}.m .logo{margin-bottom:48px}.m h1{margin-bottom:28px}
+
+/* 3 · Turno: sin dibujo; la hora y el saludo */
+.h{background:var(--nn-bg);display:grid;grid-template-rows:auto 1fr;padding:40px max(clamp(20px,6vw,96px),calc(50% - 620px))}
+.h::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:100%;background:linear-gradient(100deg,var(--nn-primary-hover),var(--nn-franja));--m:linear-gradient(#000 52%,rgba(0,0,0,.95) 56%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.5) 71%,rgba(0,0,0,.2) 81%,rgba(0,0,0,.05) 90%,transparent 96%);-webkit-mask:var(--m);mask:var(--m)}
+.h .logo{padding:14px 18px;border-radius:16px;background:#fff}.h .logo img{height:44px}
+.h .q{align-self:center;display:grid;gap:44px;padding-bottom:40px}
+.h .s{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;color:#fff}.h h1{color:#fff;font-size:clamp(40px,6vw,80px);line-height:1.08;letter-spacing:-.025em}
+.h .r{margin:0;font:400 17px/25px var(--nn-poppins);color:var(--nn-on-franja)}.h .r b{display:block;color:#fff;font:400 44px/50px var(--nn-codigo);letter-spacing:-.02em}
+.h .k{background:#fff;border-radius:24px;padding:28px 32px 16px;box-shadow:var(--nn-shadow-flota)}.h form{grid-template-columns:1fr 1fr 180px;align-items:end;gap:8px 20px}.h .en{grid-column:2;justify-self:start;margin-left:-8px}
+
+@media(max-width:1180px){.t .f{width:310px;margin-left:40px}}
+@media(max-width:860px){.lg h1{font-size:30px;line-height:38px}.demo .nn-b{padding-inline:12px}.logo img{height:44px}
+ .t .f{width:auto;margin:0;padding:28px 20px 210px}.t .logo{margin-bottom:32px}.t .g{inset:auto 0 0;height:220px}.t h1{margin-bottom:22px}
+ .m{grid-template-columns:minmax(0,1fr);grid-template-rows:200px 1fr}.m .f{align-content:start;grid-template-columns:minmax(0,1fr);padding:28px 20px}.m .logo{margin-bottom:28px}.m h1{margin-bottom:22px}.m.corre .liq{transform:translateY(-150px)}
+ .h{padding:20px 16px}.h .q{align-self:start;gap:24px;padding:36px 0 24px}.h h1{font-size:40px;line-height:46px}.h .r b{font-size:30px;line-height:38px}.h .k{padding:24px 20px 12px}.h form{grid-template-columns:minmax(0,1fr);gap:18px}.h .en{grid-column:auto;justify-self:center;margin:0}}
+@media(prefers-reduced-motion:reduce){.lg *{animation:none!important;transition:none!important}}
+</style>
+<nav class="demo" aria-label="Propuestas"><button class="nn-b" data-v="t">1. Trazo</button><button class="nn-b" data-v="m">2. Menisco</button><button class="nn-b" data-v="h">3. Turno</button></nav>
+<main class="lg t" id="t"><div class="g" aria-hidden="true"><!--TRAZO--></div><div class="f"><div class="logo"><!--LOGO--></div><h1>Iniciar sesión</h1><!--F--></div></main>
+<main class="lg m" id="m" hidden><div class="g" aria-hidden="true"><!--MENISCO--></div><div class="f"><div class="logo"><!--LOGO--></div><h1>Iniciar sesión</h1><!--F--></div></main>
+<main class="lg h" id="h" hidden><div class="logo"><!--LOGO--></div><div class="q"><div class="s"><h1 id="sa">Buenos días</h1><p class="r"><b id="ho"></b><span id="fe"></span></p></div><div class="k"><!--F--></div></div></main>
+<script>
+const $$=s=>[...document.querySelectorAll(s)],IC=/*IC*/,el=i=>document.getElementById(i);
+const corre=m=>{m.classList.remove('corre');void m.offsetWidth;m.classList.add('corre')};
+const ver=v=>{for(const k of'tmh'){el(k).hidden=k!=v;el(k).classList.remove('corre')}if(v=='t')corre(el('t'));$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};
+$$('[data-v]').forEach(b=>b.onclick=()=>ver(b.dataset.v));
+const reloj=()=>{const d=new Date(),h=d.getHours();el('sa').textContent=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';el('ho').textContent=d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',hour12:false});el('fe').textContent=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})};reloj();setInterval(reloj,5000);
+$$('.pw .nn-ib').forEach(b=>{const i=b.parentNode.querySelector('input'),p=()=>{const o=i.type=='text';b.innerHTML=o?IC.no:IC.si;b.setAttribute('aria-label',o?'Ocultar contraseña':'Mostrar contraseña')};p();b.onclick=()=>{i.type=i.type=='text'?'password':'text';p();i.focus()}});
+$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const b=f.querySelector('.principal'),m=f.closest('main');if(b.getAttribute('aria-busy')=='true')return;b.setAttribute('aria-busy','true');b.textContent='Entrando…';corre(m);setTimeout(()=>{b.removeAttribute('aria-busy');b.textContent='Entrar';if(m.id!='t')m.classList.remove('corre')},2400)});
+$$('.en').forEach(a=>a.onclick=e=>e.preventDefault());
+ver('t');
+</script>
