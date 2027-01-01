@@ -1,0 +1,57 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header de las ventanas · Nisa Nabani</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap">
+<style>/*NISA*/</style><style>
+body{margin:0}.pg{max-width:1360px;margin:auto;padding:32px 24px 64px}.pg>h1{margin:0;font:600 30px/38px var(--nn-poppins);color:var(--nn-primary)}.intro{margin:6px 0 22px;max-width:68ch;color:var(--nn-text-muted)}
+.casos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.casos [aria-pressed=true]{background:var(--nn-primary);border-color:var(--nn-primary);color:#fff}
+.tres{display:grid;grid-template-columns:minmax(0,680px) 390px;justify-content:center;gap:40px;align-items:start}.op-t{display:flex;align-items:center;gap:12px;margin-bottom:14px;min-height:44px}.op-t h2{flex:1;margin:0;font:600 18px/26px var(--nn-poppins);color:var(--nn-primary)}
+@media(max-width:1130px){.tres{grid-template-columns:minmax(0,680px)}.op+.op{max-width:390px}}@media(max-width:700px){.op:first-child .v{display:none}.op:first-child .op-t h2{display:none}}
+/* ventana: la muestra y el diálogo real usan la misma pieza; responde a su propio ancho */
+.v{container-type:inline-size;position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff;box-shadow:var(--nn-shadow-ventana);--a:var(--nn-primary-hover);--b:var(--nn-franja);--sub:var(--nn-on-franja)}
+.v.pe{--a:#5E0F09;--b:#9C2017;--sub:#FFE1DC}.muestra{max-height:600px}
+dialog{border:0;padding:0;background:none;width:min(680px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:visible;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .18s,transform .28s var(--nn-salida),overlay .28s allow-discrete,display .28s allow-discrete}dialog.chica{width:min(500px,calc(100vw - 32px))}
+dialog[open]{opacity:1;transform:none}@starting-style{dialog[open]{opacity:0;transform:translateY(16px) scale(.97)}}dialog::backdrop{background:rgba(2,20,60,.5);backdrop-filter:blur(3px)}dialog .v{max-height:min(720px,calc(100dvh - 32px))}
+.h{position:relative;isolation:isolate;flex:none;color:#fff}.h h3{margin:0;font:600 22px/28px var(--nn-poppins);text-wrap:balance;outline:0;overflow-wrap:anywhere}.h p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--sub)}.h .nn-ib{position:absolute;right:10px;top:10px}.h .nn-ib:hover{background:rgba(255,255,255,.16)}.h :focus-visible{outline-color:#fff}
+.fo{display:inline-block;padding:3px 12px;border-radius:7px;background:#fff;color:var(--nn-primary);font:500 15px/22px var(--nn-codigo)}.pe .fo{color:#7A150E}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.c{flex:1 1 auto;min-height:0;overflow:auto;padding:22px 24px 26px}.pie{flex:none;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--nn-border);background:var(--nn-surface-soft)}
+.campos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.campos .nn-c{width:100%;box-sizing:border-box}
+dl{margin:0;display:grid;gap:14px}dt{font-size:14px;line-height:20px;color:var(--nn-text-muted)}dd{margin:0;font-weight:500}.c ul{margin:0;padding-left:20px;display:grid;gap:10px}.c ul b{font-weight:600}
+@container(min-width:600px){.h h3{font-size:26px;line-height:32px}}
+.h,.h *{transition:padding .18s,min-height .18s,opacity .18s}
+/* A · Difuminado */
+.A{background:var(--nn-bg)}.A .h::before{content:"";position:absolute;z-index:-1;inset:0 0 -180px;background:linear-gradient(100deg,var(--a),var(--b));--m:linear-gradient(to top,transparent,rgba(0,0,0,.05) 25px,rgba(0,0,0,.2) 58px,rgba(0,0,0,.5) 99px,rgba(0,0,0,.8) 137px,rgba(0,0,0,.95) 162px,#000 180px);-webkit-mask:var(--m);mask:var(--m)}.A .c,.A .pie{position:relative}
+.A .h{display:flex;align-items:center;gap:20px;min-height:136px;box-sizing:border-box;padding:32px 68px 28px 32px}.A .placa{flex:none;width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center}.A .placa img{width:50px;height:50px}
+.lin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px}.lin b{font:500 17px/26px var(--nn-codigo);color:#fff}.A .h .nn-ib{top:14px;right:14px}
+.A .c{padding:0 20px 8px}.A .blanca{background:#fff;border-radius:18px;padding:28px;box-shadow:var(--nn-shadow-tarjeta)}.A .pie{border:0;background:none;padding:16px 20px 20px}
+.campos{gap:26px 24px}.doc{margin:28px 0 0;font-size:14px;line-height:20px;color:var(--nn-text-muted)}dl{gap:22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.c ul{gap:14px}.c .clave{margin:0 0 16px;font-weight:600;color:var(--nn-fuera-texto)}
+@container(max-width:599px){.A .h{gap:16px;padding:26px 60px 24px 20px;min-height:116px}.A .placa{width:56px;height:56px;border-radius:16px}.A .placa img{width:44px;height:44px}.A .c{padding-inline:12px}.A .blanca{padding:24px 20px}.A .pie{padding-inline:12px}.A .pie .nn-b{flex:1 1 auto}}
+.A.min .h::before{bottom:0;-webkit-mask:none;mask:none}.A.min .h{min-height:72px;padding-block:12px}.A.min .placa{width:44px;height:44px;border-radius:12px}.A.min .placa img{width:36px;height:36px}.A.min .c{padding-top:12px}.A.min .h>div{display:flex;align-items:center;gap:14px;flex:1}.A.min .lin{margin:0;flex:none}.A.min .lin .nn-es{display:none}.A.min .h h3{flex:0 1 auto}.A.min .nn-ib{top:14px}
+.min .h h3{font-size:18px;line-height:28px;min-height:44px;display:flex;align-items:center;text-wrap:nowrap}.min .h h3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.min .h h3{min-width:0}.A .h>div{min-width:0}
+/* entrada, una sola vez */
+dialog[open] .g1,dialog[open] .placa{animation:e1 .5s var(--nn-salida) backwards}dialog[open] .g2{animation:e2 .5s .14s cubic-bezier(.3,1.5,.5,1) backwards;transform-box:fill-box;transform-origin:50% 100%}dialog[open] .eti{animation:e1 .42s .08s var(--nn-salida) backwards}@keyframes e1{from{transform:translateY(34px);opacity:0}}@keyframes e2{from{transform:translateY(20px) scale(.6);opacity:0}}
+@media(max-width:700px){.pg{padding-inline:16px}dialog,dialog.chica{width:100vw;margin:auto 0 0}dialog .v{border-radius:24px 24px 0 0;max-height:94dvh}.pie .nn-b{flex:1 1 auto;padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="nisa"><main class="pg"><h1>Header de las ventanas</h1><p class="intro">Ícono, título y folio. Lo demás pasó al contenido. En «Título largo», desplaza los campos para ver cómo se reduce. Datos de ejemplo.</p>
+<div class="casos" role="group" aria-label="Tipo de ventana"></div><div class="tres"></div></main><dialog aria-labelledby="dt"></dialog>
+<script>
+const G=/*GLIFOS*/,X='<svg class="nn-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const OPS=[['Computadora'],['Celular']];
+const CASOS={cap:{n:'Capturar',ic:'bita',t:'% Alcohol por volumen',p:'BIT-02-01, Rev. 01',f:'EJ-0118',campos:[['Lectura 1, % vol.','46.28'],['Lectura 2, % vol.','46.32'],['Temperatura, °C','']]},
+con:{n:'Consultar',ic:'mues',t:'Agua potable',p:'Cliente de ejemplo A',f:'EJ-0117',est:'En proceso'},
+irr:{n:'No se puede deshacer',ic:'canc',pe:1,t:'Cancelar la muestra',p:'No se puede deshacer.',f:'EJ-0116'},
+lar:{n:'Título largo',ic:'bita',t:'Determinación de metanol y alcoholes superiores por cromatografía de gases',p:'BIT-02-02, Rev. 01',f:'EJ-0115',campos:[['Metanol 1','131.20'],['Metanol 2','132.60'],['Isobutanol 1','40.10'],['Isobutanol 2','40.30'],['Propanol 1',''],['Propanol 2',''],['Isoamílico 1',''],['Isoamílico 2',''],['Furfural 1',''],['Furfural 2','']]}};
+let n=0;
+function ventana(o,k,real){const d=CASOS[k],g=G[d.ic],pe=d.pe?' pe':'',h=real?'id="dt" tabindex="-1" autofocus':'',est=d.est?`<span class="nn-es">${d.est}</span>`:'',x=`<button class="nn-ib" data-x aria-label="Cerrar">${X}</button>`;
+ const H=`<header class="h"><span class="placa"><img src="${g.img}" alt=""></span><div><h3 ${h}><span>${d.t}</span></h3><div class="lin"><b>${d.f}</b>${est}</div></div>${x}</header>`;
+ const cu=d.campos?`<div class="campos">${d.campos.map(([e,v])=>`<label class="nn-campo"><span>${e}</span><input class="nn-c valor" inputmode="decimal" value="${v}"></label>`).join('')}</div><p class="doc">${d.p}</p>`:k=='con'?'<dl><div><dt>Cliente</dt><dd>Cliente de ejemplo A</dd></div><div><dt>Ingresó</dt><dd>12 de enero, 10:40</dd></div><div><dt>Responsable</dt><dd>Ana R.</dd></div><div><dt>Parámetros</dt><dd>5 solicitados, 2 con resultado</dd></div><div><dt>Entrega</dt><dd>19 de enero</dd></div></dl>':'<p class="clave">No se puede deshacer.</p><ul><li>Sale de la lista de trabajo del laboratorio.</li><li>Sus 2 resultados capturados ya no se pueden editar.</li><li>El folio <b>no se vuelve a usar</b>.</li></ul>';
+ const pi=d.campos?'<button class="nn-b" data-x>Guardar borrador</button><button class="nn-b principal" data-fin>Terminar captura</button>':k=='con'?'<button class="nn-b" data-x>Cerrar</button><button class="nn-b principal" data-x>Ver resultados</button>':'<button class="nn-b" data-x>Conservar</button><button class="nn-b peligro" data-x>Cancelar muestra</button>';
+ const e=document.createElement('section');e.className=`v ${o}${pe}${real?'':' muestra'}`;e.innerHTML=`${H}<div class="c" ${d.campos&&d.campos.length>6?'tabindex="0" role="group" aria-label="Datos"':''}><div class="blanca">${cu}</div></div><div class="pie">${pi}</div>`;
+ const I=[...e.querySelectorAll('input')],lleno=i=>i.value.trim()!==''&&isFinite(i.value.replace(',','.'));
+ I.forEach(i=>i.addEventListener('input',()=>{i.removeAttribute('aria-invalid')}));
+ // El header se compacta solo si sobra contenido de verdad: así no rebota entre los dos tamaños
+ const c=e.querySelector('.c');c.addEventListener('scroll',()=>{const m=e.classList.contains('min');if(!m&&c.scrollTop>28&&c.scrollHeight-c.clientHeight>170)e.classList.add('min');else if(m&&c.scrollTop<2)e.classList.remove('min')});
+ e.addEventListener('click',ev=>{if(ev.target.closest('[data-x]')&&real)D.close();if(ev.target.closest('[data-fin]')){const f=I.filter(i=>!lleno(i));f.forEach(i=>i.setAttribute('aria-invalid','true'));f[0]?f[0].focus():real&&D.close()}});
+ return e}
+const D=document.querySelector('dialog'),T=document.querySelector('.tres'),K=document.querySelector('.casos');
+function pinta(k){K.innerHTML=Object.entries(CASOS).map(([i,c])=>`<button class="nn-b" aria-pressed="${i==k}" data-k="${i}">${c.n}</button>`).join('');T.replaceChildren(...OPS.map(([t],i)=>{const s=document.createElement('section');s.className='op';s.innerHTML=`<div class="op-t"><h2>${t}</h2>${i?"":`<button class="nn-b">Abrir ventana</button>`}</div>`;s.append(ventana("A",k));if(!i)s.querySelector('.op-t button').onclick=()=>{D.className=CASOS[k].pe?'chica':'';D.replaceChildren(ventana('A',k,1));D.showModal()};return s}))}
+K.onclick=e=>{const b=e.target.closest('[data-k]');if(b){pinta(b.dataset.k);K.querySelector(`[data-k=${b.dataset.k}]`).focus()}};pinta('cap');
+</script></body></html>
