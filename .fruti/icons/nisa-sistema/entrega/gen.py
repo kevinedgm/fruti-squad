@@ -19,3 +19,6 @@ for g in J.values():
 assert (len(J['modulos']),len(J['secciones']))==(11,51)
 for f in('INSTRUCCIONES.md','IconoMenu.vue'): cp(D+'/'+f,out)
 cp(sys.argv[2],out+'/LICENCIA-LUCIDE.txt');shutil.make_archive(out,'zip',sys.argv[1],'iconos-nisanabani');print({k:len(glob.glob(f'{out}/{k}/**/*.svg',recursive=True)) for k in('menu','modulos','secciones','registros','documentos')})
+# el mismo paquete en un solo archivo de texto, para el artifact del sistema de diseño
+T={os.path.relpath(f,out):open(f,encoding='utf-8').read() for f in sorted(glob.glob(out+'/**/*',recursive=True)) if os.path.isfile(f) and not f.endswith('guia.html')}
+os.makedirs(R+'/sistema/project/entrega',exist_ok=True);json.dump(T,open(R+'/sistema/project/entrega/paquete.json','w',encoding='utf-8'),ensure_ascii=False,indent=0);print('paquete',len(T),os.path.getsize(R+'/sistema/project/entrega/paquete.json'))

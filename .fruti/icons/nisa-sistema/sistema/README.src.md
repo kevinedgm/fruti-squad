@@ -4,7 +4,9 @@ Sistema de administración del laboratorio: recepción de muestras, bitácoras, 
 
 Estado: **aprobado el 31 de diciembre de 2026**.
 
-**Para replicarlo en el sistema real**, empezar por la sección **Estética de Nisa Nabani**: trae la receta y todos los valores. El componente `Estetica` los muestra dibujados. `nisa.css` tiene lo mismo en código, listo para usar.
+**Para llevarlo al sistema real**, empezar por la sección **Implementación** (`implementacion.md`): orden de trabajo, archivos y qué no tocar.
+
+**Para consultar el diseño**, ver la sección **Estética de Nisa Nabani**: trae la receta y todos los valores. El componente `Estetica` los muestra dibujados. `nisa.css` tiene lo mismo en código, listo para usar.
 
 ## Principios
 
