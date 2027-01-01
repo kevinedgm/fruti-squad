@@ -1,0 +1,65 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header de las ventanas · Nisa Nabani</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap">
+<style>/*NISA*/</style><style>
+body{margin:0}.pg{max-width:1360px;margin:auto;padding:32px 24px 64px}.pg>h1{margin:0;font:600 30px/38px var(--nn-poppins);color:var(--nn-primary)}.intro{margin:6px 0 22px;max-width:68ch;color:var(--nn-text-muted)}
+.casos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.casos [aria-pressed=true]{background:var(--nn-primary);border-color:var(--nn-primary);color:#fff}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}.op-t{display:flex;align-items:center;gap:12px;margin-bottom:6px}.op-t h2{flex:1;margin:0;font:600 20px/28px var(--nn-poppins);color:var(--nn-primary)}.op>p{margin:0 0 16px;min-height:72px;color:var(--nn-text-muted)}
+@media(max-width:1050px){.tres{grid-template-columns:minmax(0,520px);justify-content:center;gap:44px}.op>p{min-height:0}}
+/* ventana: la muestra y el diálogo real usan la misma pieza; responde a su propio ancho */
+.v{container-type:inline-size;position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#fff;box-shadow:var(--nn-shadow-ventana);--a:var(--nn-primary-hover);--b:var(--nn-franja);--sub:var(--nn-on-franja)}
+.v.pe{--a:#5E0F09;--b:#9C2017;--sub:#FFE1DC}.muestra{height:600px}
+dialog{border:0;padding:0;background:none;width:min(680px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:visible;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .18s,transform .28s var(--nn-salida),overlay .28s allow-discrete,display .28s allow-discrete}dialog.chica{width:min(500px,calc(100vw - 32px))}
+dialog[open]{opacity:1;transform:none}@starting-style{dialog[open]{opacity:0;transform:translateY(16px) scale(.97)}}dialog::backdrop{background:rgba(2,20,60,.5);backdrop-filter:blur(3px)}dialog .v{max-height:min(720px,calc(100dvh - 32px))}
+.h{position:relative;isolation:isolate;flex:none;color:#fff}.h h3{margin:0;font:600 22px/28px var(--nn-poppins);text-wrap:balance;outline:0;overflow-wrap:anywhere}.h p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--sub)}.h .nn-ib{position:absolute;right:10px;top:10px}.h .nn-ib:hover{background:rgba(255,255,255,.16)}.h :focus-visible{outline-color:#fff}
+.fo{display:inline-block;padding:3px 12px;border-radius:7px;background:#fff;color:var(--nn-primary);font:500 15px/22px var(--nn-codigo)}.pe .fo{color:#7A150E}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.c{flex:1 1 auto;min-height:0;overflow:auto;padding:22px 24px 26px}.pie{flex:none;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--nn-border);background:var(--nn-surface-soft)}
+.campos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.campos .nn-c{width:100%;box-sizing:border-box}
+dl{margin:0;display:grid;gap:14px}dt{font-size:14px;line-height:20px;color:var(--nn-text-muted)}dd{margin:0;font-weight:500}.c ul{margin:0;padding-left:20px;display:grid;gap:10px}.c ul b{font-weight:600}
+@container(min-width:600px){.h h3{font-size:26px;line-height:32px}}
+.h,.h *{transition:padding .18s,min-height .18s,opacity .18s}
+/* A · Difuminado */
+.A{background:var(--nn-bg)}.A .h::before{content:"";position:absolute;z-index:-1;inset:0 0 -180px;background:linear-gradient(100deg,var(--a),var(--b));--m:linear-gradient(to top,transparent,rgba(0,0,0,.05) 25px,rgba(0,0,0,.2) 58px,rgba(0,0,0,.5) 99px,rgba(0,0,0,.8) 137px,rgba(0,0,0,.95) 162px,#000 180px);-webkit-mask:var(--m);mask:var(--m)}.A .c,.A .pie{position:relative}
+.A .h{display:flex;align-items:center;gap:16px;min-height:148px;box-sizing:border-box;padding:22px 60px 18px 24px}.A .placa{flex:none;width:68px;height:68px;border-radius:18px;background:#fff;display:grid;place-items:center}.A .placa img{width:54px;height:54px}.A .c{padding:0 16px 20px}.A .blanca{background:#fff;border:1px solid var(--nn-border);border-radius:18px;padding:20px;box-shadow:var(--nn-shadow-tarjeta)}
+.A.min .h::before{bottom:0;-webkit-mask:none;mask:none}.A.min .h{min-height:72px;padding-block:10px}.A.min .placa{width:44px;height:44px;border-radius:12px}.A.min .placa img{width:36px;height:36px}.A.min .c{padding-top:12px}
+/* B · Escena */
+.B .h{overflow:hidden;min-height:176px;box-sizing:border-box;padding:24px 156px 42px 24px;background:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.3px) 0 0/14px 14px,linear-gradient(120deg,var(--a),var(--b))}
+.B .gl{position:absolute;z-index:-1;right:22px;bottom:-14px;width:124px;height:129px}.B .av{position:absolute;left:24px;right:164px;bottom:18px;display:flex;gap:5px}.B .gl.al{bottom:18px;width:104px;height:108px}.B .av i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.28);transition:background .25s}.B .av i.si{background:var(--nn-pera)}
+@container(min-width:600px){.B .h{padding-right:230px}.B .gl{right:76px}.B .av{right:232px}}
+.B.min .h{min-height:72px;padding:12px 60px 22px 24px}.B.min .gl{opacity:0}.B.min .av{bottom:10px;right:24px}
+/* C · Etiqueta */
+.C .h{padding:22px 60px 62px 24px;background:linear-gradient(100deg,var(--a),var(--b))}.C .eti{position:relative;z-index:2;flex:none;margin:-44px 16px 0;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(5,42,118,.08),0 12px 28px -8px rgba(2,28,82,.3);display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.C .eti img{width:44px;height:44px}.C .eti div{flex:1;min-width:0}.C .eti small,.C .eti .der small{display:block;font-size:14px;line-height:20px;color:var(--nn-text-muted)}.C .eti b{font:500 24px/30px var(--nn-codigo);color:var(--nn-primary);white-space:nowrap}.C .eti .der{flex:none;text-align:right}.C .eti .der b{font-size:20px}.C.pe .eti b{color:#7A150E}.C .c{padding-top:20px}
+.C.min .h{padding:12px 60px 40px 24px}.C.min .eti{margin-top:-30px;padding-block:8px}.C.min .eti img,.C.min .eti small{display:none}.C.min .eti b{font-size:18px;line-height:26px}
+.min .h h3{font-size:18px;line-height:28px;min-height:44px;display:flex;align-items:center;text-wrap:nowrap}.min .h h3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.min .h p,.min .h .meta{display:none}.min .h h3{min-width:0}.A .h>div{min-width:0}
+/* entrada, una sola vez */
+dialog[open] .g1,dialog[open] .placa{animation:e1 .5s var(--nn-salida) backwards}dialog[open] .g2{animation:e2 .5s .14s cubic-bezier(.3,1.5,.5,1) backwards;transform-box:fill-box;transform-origin:50% 100%}dialog[open] .eti{animation:e1 .42s .08s var(--nn-salida) backwards}@keyframes e1{from{transform:translateY(34px);opacity:0}}@keyframes e2{from{transform:translateY(20px) scale(.6);opacity:0}}
+@media(max-width:700px){.pg{padding-inline:16px}dialog,dialog.chica{width:100vw;margin:auto 0 0}dialog .v{border-radius:24px 24px 0 0;max-height:94dvh}.pie .nn-b{flex:1 1 auto;padding-inline:12px}.A .h{padding-left:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="nisa"><main class="pg"><h1>Header de las ventanas</h1><p class="intro">Tres direcciones con el mismo contenido. Escribe en los campos y desplaza «Título largo» para ver cómo responde cada header. Datos de ejemplo.</p>
+<div class="casos" role="group" aria-label="Tipo de ventana"></div><div class="tres"></div></main><dialog aria-labelledby="dt"></dialog>
+<script>
+const G=/*GLIFOS*/,X='<svg class="nn-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const OPS={A:['A · Difuminado','El mismo header de las páginas, en pequeño: placa blanca con ícono y azul que se pierde detrás del contenido.'],B:['B · Escena','El ícono sale en grande sobre puntos de laboratorio. Abajo, una barra muestra cuántos datos van.'],C:['C · Etiqueta','La etiqueta del frasco cuelga del header con el folio y el dato que se está formando.']};
+const CASOS={cap:{n:'Capturar',ic:'bita',t:'% Alcohol por volumen',p:'BIT-02-01, Rev. 01',f:'EJ-0118',campos:[['Lectura 1, % vol.','46.28'],['Lectura 2, % vol.','46.32'],['Temperatura, °C','']]},
+con:{n:'Consultar',ic:'mues',t:'Agua potable',p:'Cliente de ejemplo A',f:'EJ-0117',est:'En proceso'},
+irr:{n:'No se puede deshacer',ic:'canc',pe:1,t:'Cancelar la muestra',p:'No se puede deshacer.',f:'EJ-0116'},
+lar:{n:'Título largo',ic:'bita',t:'Determinación de metanol y alcoholes superiores por cromatografía de gases',p:'BIT-02-02, Rev. 01',f:'EJ-0115',campos:[['Metanol 1','131.20'],['Metanol 2','132.60'],['Isobutanol 1','40.10'],['Isobutanol 2','40.30'],['Propanol 1',''],['Propanol 2',''],['Isoamílico 1',''],['Isoamílico 2',''],['Furfural 1',''],['Furfural 2','']]}};
+let n=0;
+function ventana(o,k,real){const d=CASOS[k],g=G[d.ic],pe=d.pe?' pe':'',h=real?'id="dt" tabindex="-1" autofocus':'',est=d.est?`<span class="nn-es">${d.est}</span>`:'',x=`<button class="nn-ib" data-x aria-label="Cerrar">${X}</button>`,tit=`<h3 ${h}><span>${d.t}</span></h3><p>${d.p}</p>`,meta=`<div class="meta"><span class="fo">${d.f}</span>${est}</div>`;
+ const H={A:`<header class="h"><span class="placa"><img src="${g.img}" alt=""></span><div>${tit}${meta}</div>${x}</header>`,
+ B:`<header class="h">${tit}${meta}${g.gl}${d.campos?`<div class="av" role="img">${d.campos.map(()=>'<i></i>').join('')}</div>`:''}${x}</header>`,
+ C:`<header class="h">${tit}${x}</header><div class="eti"><img src="${g.img}" alt=""><div><small>Folio</small><b>${d.f}</b></div>${d.campos?'<div class="der" data-vivo></div>':est}</div>`}[o];
+ const cu=d.campos?`<div class="campos">${d.campos.map(([e,v])=>`<label class="nn-campo"><span>${e}</span><input class="nn-c valor" inputmode="decimal" value="${v}"></label>`).join('')}</div>`:k=='con'?'<dl><div><dt>Ingresó</dt><dd>12 de enero, 10:40</dd></div><div><dt>Responsable</dt><dd>Ana R.</dd></div><div><dt>Parámetros</dt><dd>5 solicitados, 2 con resultado</dd></div><div><dt>Entrega</dt><dd>19 de enero</dd></div></dl>':'<ul><li>Sale de la lista de trabajo del laboratorio.</li><li>Sus 2 resultados capturados ya no se pueden editar.</li><li>El folio <b>no se vuelve a usar</b>.</li></ul>';
+ const pi=d.campos?'<button class="nn-b" data-x>Guardar borrador</button><button class="nn-b principal" data-fin>Terminar captura</button>':k=='con'?'<button class="nn-b" data-x>Cerrar</button><button class="nn-b principal" data-x>Ver resultados</button>':'<button class="nn-b" data-x>Conservar</button><button class="nn-b peligro" data-x>Cancelar muestra</button>';
+ const e=document.createElement('section');e.className=`v ${o}${pe}${real?'':' muestra'}`;e.innerHTML=`${H}<div class="c" ${d.campos&&d.campos.length>6?'tabindex="0" role="group" aria-label="Datos"':''}><div class="blanca">${cu}</div></div><div class="pie">${pi}</div>`;
+ const I=[...e.querySelectorAll('input')],lleno=i=>i.value.trim()!==''&&isFinite(i.value.replace(',','.'));
+ const vivo=()=>{if(!I.length)return;const L=I.filter(lleno).length,a=e.querySelector('.av'),c=e.querySelector('[data-vivo]');if(a){a.setAttribute('aria-label',`${L} de ${I.length} datos capturados`);[...a.children].forEach((s,i)=>s.classList.toggle('si',lleno(I[i])))}
+  if(c)c.innerHTML=k=='cap'&&lleno(I[0])&&lleno(I[1])?`<small>Promedio</small><b>${((+I[0].value.replace(',','.')+ +I[1].value.replace(',','.'))/2).toFixed(2)} %</b>`:`<small>Capturados</small><b>${L} de ${I.length}</b>`};
+ I.forEach(i=>i.addEventListener('input',()=>{i.removeAttribute('aria-invalid');vivo()}));vivo();
+ // El header se compacta solo si sobra contenido de verdad: así no rebota entre los dos tamaños
+ const c=e.querySelector('.c');c.addEventListener('scroll',()=>{const m=e.classList.contains('min');if(!m&&c.scrollTop>28&&c.scrollHeight-c.clientHeight>170)e.classList.add('min');else if(m&&c.scrollTop<2)e.classList.remove('min')});
+ e.addEventListener('click',ev=>{if(ev.target.closest('[data-x]')&&real)D.close();if(ev.target.closest('[data-fin]')){const f=I.filter(i=>!lleno(i));f.forEach(i=>i.setAttribute('aria-invalid','true'));f[0]?f[0].focus():real&&D.close()}});
+ return e}
+const D=document.querySelector('dialog'),T=document.querySelector('.tres'),K=document.querySelector('.casos');
+function pinta(k){K.innerHTML=Object.entries(CASOS).map(([i,c])=>`<button class="nn-b" aria-pressed="${i==k}" data-k="${i}">${c.n}</button>`).join('');T.replaceChildren(...Object.entries(OPS).map(([o,[t,p]])=>{const s=document.createElement('section');s.className='op';s.innerHTML=`<div class="op-t"><h2>${t}</h2><button class="nn-b" aria-label="Abrir ${t}">Abrir</button></div><p>${p}</p>`;s.append(ventana(o,k));s.querySelector('.op-t button').onclick=()=>{D.className=CASOS[k].pe?'chica':'';D.replaceChildren(ventana(o,k,1));D.showModal()};return s}))}
+K.onclick=e=>{const b=e.target.closest('[data-k]');if(b){pinta(b.dataset.k);K.querySelector(`[data-k=${b.dataset.k}]`).focus()}};pinta('cap');
+</script></body></html>
