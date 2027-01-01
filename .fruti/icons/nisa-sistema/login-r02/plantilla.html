@@ -1,0 +1,39 @@
+<style>
+body{margin:0}[hidden]{display:none!important}
+.demo{height:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border-bottom:1px solid var(--nn-border)}.demo .nn-b[aria-pressed=true]{background:var(--nn-primary);color:#fff}
+.lg{position:relative;isolation:isolate;min-height:max(580px,calc(100svh - 64px));display:grid;overflow:hidden}
+.logo{width:132px;height:48px;border-radius:12px;border:1px dashed var(--nn-border-control);background:#fff;color:var(--nn-text-muted);display:grid;place-items:center;font:var(--nn-t-estado)}
+.lg h1{margin:0;font:600 30px/38px var(--nn-poppins);color:var(--nn-primary)}.lg form{display:grid;gap:20px}.lg form .nn-b{width:100%}
+.pw{position:relative}.pw .nn-c{padding-right:56px}.pw .nn-ib{position:absolute;right:2px;bottom:2px;color:var(--nn-primary)}.pw .nn-ib:hover{background:var(--nn-primary-soft)}
+.en{justify-self:center;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--nn-primary);font:500 15px/24px var(--nn-poppins);text-underline-offset:4px;border-radius:12px}
+/* A · la ventana aprobada, sola */
+.a{place-content:center;justify-items:center;gap:28px;padding:32px 16px;background:var(--nn-bg)}
+.a .v{width:min(440px,calc(100vw - 32px));border-radius:24px;background:var(--nn-bg);overflow:hidden;container-type:inline-size;box-shadow:var(--nn-shadow-flota)}.a .v h1{color:#fff;font-size:26px;line-height:32px}.a .nn-vc{padding-bottom:20px}
+/* B · formulario abierto y muro de íconos */
+.b{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:#fff}
+.b .f{display:flex;flex-direction:column;padding:40px 48px}.b .f>div:last-child{width:100%;max-width:380px;margin:auto;padding:24px 0 56px}.b h1{font-size:38px;line-height:46px;margin-bottom:32px}
+.muro{position:relative;margin:16px 16px 16px 0;border-radius:24px;overflow:hidden;background:linear-gradient(100deg,var(--nn-primary-hover),var(--nn-franja))}
+.mu{position:absolute;left:50%;top:50%;display:grid;grid-template-columns:repeat(5,148px);gap:20px;transform:translate(-50%,-50%)}.mu>div{display:grid;gap:20px;align-content:start}.mu>div:nth-child(even){margin-top:-84px}
+.mu span{width:148px;height:148px;border-radius:34px;background:#fff;display:grid;place-items:center}.mu img{width:116px;height:116px;display:block}
+/* C · la pantalla es el recipiente */
+.c{place-items:center;padding:32px 16px;background:linear-gradient(#021C52,#0A3690)}
+.c .logo{position:absolute;left:32px;top:32px;border:0}.c .h{width:100%;max-width:420px;box-sizing:border-box;padding:36px;border-radius:24px;background:#fff;box-shadow:var(--nn-shadow-flota)}.c h1{margin-bottom:26px}
+.ag{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:100%;transform:translateY(calc(100% - var(--n,38%)));transition:transform 1.2s var(--nn-salida)}.ag svg{position:absolute;left:0;top:0;width:200%;height:110px;display:block}.ag i{position:absolute;inset:109px 0 0}
+.ag.x{--n:46%}.ag.x svg{animation:va 22s linear infinite}.ag.y svg{animation:va 15s linear infinite reverse}.lg.sube .ag{--n:112%}@keyframes va{to{transform:translateX(-50%)}}
+@media(max-width:860px){.b{grid-template-columns:minmax(0,1fr);grid-template-rows:190px 1fr}.muro{order:-1;margin:0;border-radius:0 0 24px 24px}.mu{grid-template-columns:repeat(5,92px);gap:14px}.mu>div{gap:14px}.mu>div:nth-child(even){margin-top:-53px}.mu span{width:92px;height:92px;border-radius:22px}.mu img{width:72px;height:72px}.b .f{padding:24px 20px}.b .f>div:last-child{margin:0 auto;padding:28px 0}.b h1{font-size:30px;line-height:38px;margin-bottom:24px}
+ .c{align-content:start;justify-items:center;gap:28px}.c .logo{position:static}.c .h{padding:28px 22px}.demo .nn-b{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.ag,.ag svg{animation:none!important;transition:none}}
+</style>
+<nav class="demo" aria-label="Propuestas"><button class="nn-b" data-v="a">A. Ventana</button><button class="nn-b" data-v="b">B. Íconos</button><button class="nn-b" data-v="c">C. Nivel</button></nav>
+<main class="lg a" id="a"><div class="logo">Logo</div><div class="v"><div class="nn-vh"><span class="nn-placa"><img src="/*PL*/" alt=""></span><div><h1>Iniciar sesión</h1></div></div><div class="nn-vc"><div class="nn-hoja"><!--F--></div></div></div></main>
+<main class="lg b" id="b" hidden><div class="f"><div class="logo">Logo</div><div><h1>Iniciar sesión</h1><!--F--></div></div><div class="muro" aria-hidden="true"><div class="mu"><!--MU--></div></div></main>
+<main class="lg c" id="c" hidden><div class="ag x"><!--OLA1--></div><div class="ag y"><!--OLA2--></div><div class="logo">Logo</div><div class="h"><h1>Iniciar sesión</h1><!--F--></div></main>
+<script>
+const $$=s=>[...document.querySelectorAll(s)],IC=/*IC*/;
+const ver=v=>{for(const k of'abc')document.getElementById(k).hidden=k!=v;$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};
+$$('[data-v]').forEach(b=>b.onclick=()=>ver(b.dataset.v));
+$$('.pw .nn-ib').forEach(b=>{const i=b.parentNode.querySelector('input'),p=()=>{const o=i.type=='text';b.innerHTML=o?IC.no:IC.si;b.setAttribute('aria-label',o?'Ocultar contraseña':'Mostrar contraseña')};p();b.onclick=()=>{i.type=i.type=='text'?'password':'text';p();i.focus()}});
+$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const b=f.querySelector('.principal'),m=f.closest('main');if(b.getAttribute('aria-busy')=='true')return;b.setAttribute('aria-busy','true');b.textContent='Entrando…';m.classList.add('sube');setTimeout(()=>{b.removeAttribute('aria-busy');b.textContent='Entrar';m.classList.remove('sube')},2200)});
+$$('.en').forEach(a=>a.onclick=e=>e.preventDefault());
+ver('a');
+</script>

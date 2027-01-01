@@ -1,4 +1,4 @@
-# Inicio de sesión · Nisa Nabani · r01 (propuesta 2027-01-01, sin aprobar)
+# Inicio de sesión · Nisa Nabani · r01 (no gustó, sigue en ../login-r02)
 
 `python3 gen.py` → `login.html`. Reemplaza en estilo a `../nabi-login-r02`; conserva su flujo.
 - Azul que se difumina, hoja blanca y el matraz aprobado en `../cargas-overlays-r02`.
