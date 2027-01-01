@@ -13,7 +13,7 @@ Los archivos se leen de este artifact con la lista de archivos y la lectura por 
 
 ## Obtener los archivos
 
-`project/entrega/paquete.json` trae en texto los íconos, `nisa.css`, `nisa.js`, la pantalla de ejemplo y las instrucciones de íconos. Guardarlo y extraerlo en una carpeta nueva, fuera del código:
+`project/entrega/paquete.json` trae en texto los íconos, `nisa.css`, `nisa.js`, la pantalla de ejemplo y las instrucciones de íconos. Pesa casi 500 KB: **pedirlo como archivo guardado en disco** (en la lectura de archivos, con `paths` y no con `path`), no como texto en la conversación. Si no se puede, pedir al usuario el archivo `iconos-nisanabani.zip`, que trae lo mismo. Después, extraerlo en una carpeta nueva, fuera del código:
 
 ```bash
 python3 - paquete.json nisa-entrega <<'PY'
