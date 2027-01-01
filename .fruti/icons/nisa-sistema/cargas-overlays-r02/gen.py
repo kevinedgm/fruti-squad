@@ -12,7 +12,7 @@ s=re.sub(r'\{\{([a-z0-9-]+)\}\}',ic,s)
 import importlib.util as iu
 sp=iu.spec_from_file_location('es','../estatus-r01/gen.py');es=iu.module_from_spec(sp);D=os.getcwd();sp.loader.exec_module(es);os.chdir(D)
 s=s.replace('/*ESTATUS*/',json.dumps({k:[v[1],v[2],v[3],es.svg(k,' class="i"')] for k,v in es.ST.items()},ensure_ascii=False))
-import sys;sys.path.insert(0,'../cabeceras-r01');import cab
-for k,v in {'nueva':('secciones-r01','recepcion-muestras',False,' al'),'anular':('secciones-r01','file-exclamation-point',True),'ver':('modulos-r01','muestras'),'hace':('secciones-r01','file-pen-line')}.items(): s=s.replace(f'/*GL-{k}*/',cab.glifo(*v))
-s=s.replace('/*CAB*/',cab.CSS)
+import sys;sys.path.insert(0,'../cabeceras-r03');import cab
+for k,v in {'nueva':('secciones-r01','recepcion-muestras'),'anular':('secciones-r01','file-exclamation-point'),'ver':('modulos-r01','muestras'),'hace':('secciones-r01','file-pen-line')}.items(): s=s.replace(f'/*GL-{k}*/',cab.placa(*v))
+s=s.replace('/*CAB*/',cab.CSS).replace('/*CAB-JS*/',cab.JS)
 open('cargas-overlays.html','w').write(s)

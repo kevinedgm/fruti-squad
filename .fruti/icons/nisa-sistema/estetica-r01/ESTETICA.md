@@ -8,7 +8,7 @@ Fondo gris azulado, tarjetas blancas con esquinas amplias y sombra casi invisibl
 
 ## Las siete reglas que hacen el estilo
 
-1. **El color fuerte vive arriba.** El azul ocupa el header y los encabezados de ventana. Lo demás es blanco sobre gris claro.
+1. **El color fuerte vive arriba.** El azul ocupa el header de la página y el de las ventanas. Lo demás es blanco sobre gris claro.
 2. **El lima se usa una vez.** Es el botón principal del header. También aparece dentro de los íconos y en el módulo abierto del menú.
 3. **La esquina crece con el tamaño.** 12 en botones y campos, 18 en tarjetas, 24 en menú, header y ventanas.
 4. **La sombra es azul, no negra.** Entre más flota la pieza, más grande y más difusa.
@@ -86,9 +86,27 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 ## Ventanas
 
 - Hasta 880 px de ancho, esquina de 24. Detrás, velo `rgba(2,20,60,.5)` con desenfoque de 3 px.
-- **Encabezado** azul `#052A76` liso, mínimo 136 px, con el dibujo del ícono grande (140 px) que se corta abajo. Rojo `#7A150E` solo si la acción no se puede deshacer.
-- **Folio** en etiqueta blanca con letra de código.
-- **Pie** `#F8FAFD` con línea arriba; botones a la derecha y el principal al final.
+- **Header** con tres cosas: placa blanca de 64 px con ícono de 50, título y folio. Mínimo 136 px de alto, relleno 32 × 68 × 28 × 32. Mismo degradado azul de las páginas; por detrás del contenido baja 180 px hasta volverse transparente.
+- **Rojo** `#5E0F09` a `#9C2017` solo si la acción no se puede deshacer. La advertencia va en la primera línea del contenido.
+- **Folio** en blanco, letra de código 17/26, debajo del título y sin caja.
+- **Contenido** en una hoja blanca con esquina de 18 y relleno de 28, sobre el fondo `#F2F4F8`. El código del formato va al final, en gris.
+- **Pie** sin línea ni fondo; botones a la derecha y el principal al final.
+- **Estructura:**
+
+```html
+<dialog class="nn-ventana" aria-labelledby="t">
+  <div class="nn-vh"> <!-- + «peligro» si no se puede deshacer -->
+    <span class="nn-placa"><img src="icono.svg" alt=""></span>
+    <div><h2 id="t">Título</h2><div class="nn-linea"><b>Folio</b></div></div>
+    <button class="nn-ib" data-nn-cierra aria-label="Cerrar">…</button>
+  </div>
+  <div class="nn-vc"><div class="nn-hoja">Contenido <p class="nn-doc">Código del formato</p></div></div>
+  <div class="nn-vp">Botones</div>
+</dialog>
+```
+
+- **Al desplazar** el header baja a 72 px: placa de 44, título de 18 en un renglón y el folio. Lo hace `nisa.js`.
+- **Si la ventana mide menos de 600 px de ancho:** mínimo 116 px, placa de 56, título 22/28, hoja con relleno 24 × 20.
 - **A 700 px o menos** sube desde abajo, a todo el ancho, con esquinas solo arriba.
 
 ## Tablas y listas
@@ -99,7 +117,7 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 
 ## Movimiento
 
-- Lo que entra frena suave: `cubic-bezier(.2,.8,.2,1)`. Nada rebota, salvo el detalle lima del encabezado de ventana.
+- Lo que entra frena suave: `cubic-bezier(.2,.8,.2,1)`. Nada rebota.
 - Con «reducir movimiento» activado en el equipo, todo queda quieto.
 
 ## Íconos
@@ -143,7 +161,7 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 | `--nn-franja-borde` | `#9DB2EA` | Contorno del botón secundario y flechas de la ruta sobre la franja. 5.1:1. |
 | `--nn-icono-menu` | `#4A5B8C` | Íconos de línea inactivos del menú. 6.6:1 sobre blanco. |
 | `--nn-icono-pestana` | `#6F8FD6` | Pestaña de los íconos de carpeta, separador y hoja. Solo dentro del ícono. |
-| `--nn-surface-soft` | `#F8FAFD` | Pie de ventanas y tira de firmas. Separa sin otra línea. |
+| `--nn-surface-soft` | `#F8FAFD` | Tira de firmas y renglón al pasar el cursor. |
 | `--nn-menu-texto` | `#333C58` | Texto de las opciones del menú en reposo. |
 | `--nn-menu-hover` | `#F1F4FB` | Opción del menú al pasar el cursor. |
 | `--nn-franja-subrayado` | `#8FA6E3` | Subrayado de los enlaces de la ruta. |
@@ -152,14 +170,15 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 | `--nn-aviso-texto` | `#4A3400` | Texto corrido sobre «alerta-soft». |
 | `--nn-fuera-texto` | `#8F1A11` | Mensajes de error y texto sobre «fuera-soft». |
 | `--nn-fuera-hover` | `#8F1A11` | Botón rojo al pasar el cursor. |
-| `--nn-peligro-franja` | `#7A150E` | Encabezado de ventana, solo si la acción no se puede deshacer. |
+| `--nn-peligro-inicio` | `#5E0F09` | Inicio del degradado rojo del header de ventana. Solo si la acción no se puede deshacer. |
+| `--nn-peligro-franja` | `#9C2017` | Final de ese degradado. Blanco encima: 8.0:1. |
 
 ### Texto
 
 | Variable | Letra | Tamaño/renglón | Peso | Uso |
 |---|---|---|---|---|
 | `--nn-t-titulo-header` | Poppins | 34/42 | 600 | Título de la página. 30/38 desde 1180 px de ancho hacia abajo y 24/30 en celular. Uno por pantalla. |
-| `--nn-t-titulo-ventana` | Poppins | 26/32 | 600 | Título de ventana. 22/28 en celular. |
+| `--nn-t-titulo-ventana` | Poppins | 26/32 | 600 | Título de ventana. 22/28 si la ventana mide menos de 600 px de ancho y 18/24 al reducirse. |
 | `--nn-t-titulo-barra` | Poppins | 18/24 | 600 | Título en la barra fija. |
 | `--nn-t-seccion` | Poppins | 17/22 | 600 | Título de bloque dentro de una ventana o formulario. |
 | `--nn-t-grupo` | Poppins | 16/23 | 600 | Título de un renglón o grupo de una lista. |
@@ -180,7 +199,7 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 
 | Variable | Valor | Uso |
 |---|---|---|
-| `--nn-radius-sm` | `7px` | Etiqueta blanca del folio en las ventanas. |
+| `--nn-radius-sm` | `7px` | Etiquetas rectangulares pequeñas. |
 | `--nn-radius-md` | `10px` | Gráficas pequeñas dentro de un panel. |
 | `--nn-radius-lg` | `12px` | Botones, campos, folios y opciones del menú. |
 | `--nn-radius-aviso` | `14px` | Avisos dentro de la página. |

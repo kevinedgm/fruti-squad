@@ -42,8 +42,8 @@ os.makedirs(P,exist_ok=True);W('tokens.json',json.dumps(T,ensure_ascii=False,ind
 sys.dont_write_bytecode=True
 import importlib.util as iu
 def carga_(n,f): sp=iu.spec_from_file_location(n,f);m=iu.module_from_spec(sp);sp.loader.exec_module(m);return m
-est=carga_('est','../estetica-r01/gen.py');cb=carga_('cb','../cabeceras-r01/cab.py');gl_=cb.glifo('secciones-r01','bitacora-bebidas').replace('class="gl"','class="glifo"')
-est.todo(T,C['s-bitacora-bebidas'],gl_,L);ND=lambda g,h,w,x,c='':f'<!-- @dsCard group="{g}" height={h} width={w} -->\n'+est.pag(T,'Nisa Nabani',x,'body{padding:24px;box-sizing:border-box}'+c)
+est=carga_('est','../estetica-r01/gen.py')
+est.todo(T,C['s-bitacora-bebidas'],L);ND=lambda g,h,w,x,c='':f'<!-- @dsCard group="{g}" height={h} width={w} -->\n'+est.pag(T,'Nisa Nabani',x,'body{padding:24px;box-sizing:border-box}'+c)
 W('components/Estetica/preview.html','<!-- @dsCard group="Fundamentos" height=4000 width=1112 -->\n'+open('../estetica-r01/guia.html').read());shutil.copy('../estetica-r01/ESTETICA.md',P+'/estetica.md');W('components/Estetica/README.md','''# Estetica
 
 Guía visual: todos los colores, letras, esquinas, sombras, espacios y piezas base, dibujados con `nisa.css`.
@@ -306,9 +306,11 @@ Lo que se abre encima de la página. Aprobado el 31 de diciembre de 2026.
 - Nunca una ventana sobre otra: la duda de descartar aparece en el pie de la misma ventana.
 - El aviso se pausa con el puntero o el foco y se mueve dentro de la ventana abierta; fuera quedaría sin poder tocarse.
 - Hasta 600 px las ventanas suben desde abajo y los avisos van arriba.
-- **Encabezado:** fondo azul de marca y el dibujo del ícono de la sección en grande, cortado por abajo. Es el mismo dibujo del ícono aprobado, no una ilustración nueva. Al abrir entra primero la pieza blanca y luego la lima, una sola vez.
-- Encabezado rojo solo en lo que no se puede deshacer. La búsqueda no lleva: ahí manda el campo.
-- Folio o código de muestra: etiqueta blanca, como la del frasco.
+- **Header:** placa blanca con ícono, título y folio. Nada más; el estatus se agrega solo al consultar. El azul se difumina por detrás del contenido, igual que en las páginas (aprobado el 1 de enero de 2027).
+- El contenido va en una hoja blanca. Ahí dentro van el cliente, las instrucciones y, al final, el código del formato.
+- Header rojo solo en lo que no se puede deshacer, y «No se puede deshacer» abre el contenido. La búsqueda no lleva header: ahí manda el campo.
+- Al desplazar, el header baja a 72 px y conserva el folio. Solo si sobran más de 170 px de contenido, para que no rebote.
+- `EvaluacionNorma` conserva su header: ahí va la gráfica del análisis.
 - Entrada de 260 ms; velo `rgba(2,20,60,.5)` con desenfoque de 3 px; radio 24.
 ''')
 EV=open('../evaluacion-r01/evaluacion.html').read()
@@ -344,7 +346,7 @@ Formulario de una bitácora de análisis, en página o en ventana. Aprobado el 3
 | Con visto bueno | Solo lectura | Reabrir bitácora, con motivo |
 
 - Bloqueada se lee como documento: sin cajas ni candados.
-- Arriba siempre: ensayo, muestra, código, revisión y vigencia. Debajo, quién capturó y quién dio el visto bueno.
+- Header: ensayo y folio de la muestra. La hoja abre con quién capturó y quién dio el visto bueno, y cierra con código, revisión y vigencia.
 - Alcohol: repetibilidad = lectura mayor menos menor. La caja blanca es la tolerancia; cada línea, una lectura.
 - Metanol y otros: repetibilidad = diferencia entre las dos mediciones, dividida entre su promedio, en %. El máximo se elige solo, según el parámetro y su promedio.
 - Igual al máximo cumple.

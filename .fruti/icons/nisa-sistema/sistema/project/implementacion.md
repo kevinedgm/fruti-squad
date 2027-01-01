@@ -29,6 +29,8 @@ PY
 
 `INSTRUCCIONES.md` explica dónde va cada ícono. `estetica/ejemplo.html` es una pantalla armada solo con `nisa.css`.
 
+**Cambio del 1 de enero de 2027:** el header de las ventanas ahora lleva solo placa, título y folio, con el azul difuminado. Si ya se bajó un paquete anterior, sustituir `nisa.css` y `nisa.js`, y cambiar la estructura de las ventanas según «Ventanas» en `estetica.md`.
+
 ## Antes de cambiar código
 
 1. Averiguar con qué está hecho el sistema: lenguaje, plantillas, estilos actuales y cómo se compila. No darlo por hecho: lo que aquí aparece en PHP o Vue es ejemplo.

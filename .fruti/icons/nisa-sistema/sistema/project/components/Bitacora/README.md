@@ -10,7 +10,7 @@ Formulario de una bitácora de análisis, en página o en ventana. Aprobado el 3
 | Con visto bueno | Solo lectura | Reabrir bitácora, con motivo |
 
 - Bloqueada se lee como documento: sin cajas ni candados.
-- Arriba siempre: ensayo, muestra, código, revisión y vigencia. Debajo, quién capturó y quién dio el visto bueno.
+- Header: ensayo y folio de la muestra. La hoja abre con quién capturó y quién dio el visto bueno, y cierra con código, revisión y vigencia.
 - Alcohol: repetibilidad = lectura mayor menos menor. La caja blanca es la tolerancia; cada línea, una lectura.
 - Metanol y otros: repetibilidad = diferencia entre las dos mediciones, dividida entre su promedio, en %. El máximo se elige solo, según el parámetro y su promedio.
 - Igual al máximo cumple.

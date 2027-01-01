@@ -1,5 +1,12 @@
 // Nisa Nabani · comportamiento mínimo del marco. Opcional: sin este archivo la estética se ve igual en computadora.
 (() => {
+  // Header de ventana: se reduce al desplazar, solo si sobra contenido de verdad
+  document.addEventListener('scroll', e => {
+    const c = e.target, h = c.matches?.('.nn-vc') && c.parentNode.querySelector('.nn-vh');
+    if (!h) return;
+    if (!h.classList.contains('min')) { if (c.scrollTop > 28 && c.scrollHeight - c.clientHeight > 170) h.classList.add('min'); }
+    else if (c.scrollTop < 2) h.classList.remove('min');
+  }, true);
   const app = document.querySelector('.nn-app'), cab = document.querySelector('.nn-cab'), barra = document.querySelector('.nn-barra');
   if (!app) return;
   // Barra fija: aparece cuando el header sale de la pantalla

@@ -11,7 +11,7 @@ usa('fuera-soft','Fondo de la etiqueta de rechazo o cancelación.')
 usa('alerta','Marcadores e íconos de alerta. 5.5:1 sobre blanco.')
 usa('alerta-soft','Fondo de la etiqueta «Regresada» y de los avisos.')
 T['color']['tokens']+=t_((
- ('surface-soft','#F8FAFD','Pie de ventanas y tira de firmas. Separa sin otra línea.'),
+ ('surface-soft','#F8FAFD','Tira de firmas y renglón al pasar el cursor.'),
  ('menu-texto','#333C58','Texto de las opciones del menú en reposo.'),
  ('menu-hover','#F1F4FB','Opción del menú al pasar el cursor.'),
  ('franja-subrayado','#8FA6E3','Subrayado de los enlaces de la ruta.'),
@@ -20,8 +20,8 @@ T['color']['tokens']+=t_((
  ('aviso-texto','#4A3400','Texto corrido sobre «alerta-soft».'),
  ('fuera-texto','#8F1A11','Mensajes de error y texto sobre «fuera-soft».'),
  ('fuera-hover','#8F1A11','Botón rojo al pasar el cursor.'),
- ('peligro-franja','#7A150E','Encabezado de ventana, solo si la acción no se puede deshacer.')))
-T['radius']['tokens']=t_((('radius-sm','7px','Etiqueta blanca del folio en las ventanas.'),('radius-md','10px','Gráficas pequeñas dentro de un panel.'),('radius-lg','12px','Botones, campos, folios y opciones del menú.'),('radius-aviso','14px','Avisos dentro de la página.'),('radius-xl','18px','Tarjetas, tablas, paneles, menús flotantes y placa del ícono.'),('radius-2xl','24px','Menú lateral, header y ventanas.'),('radius-pill','99px','Etiquetas de estado y barras de avance.')))
+ ('peligro-inicio','#5E0F09','Inicio del degradado rojo del header de ventana. Solo si la acción no se puede deshacer.'),('peligro-franja','#9C2017','Final de ese degradado. Blanco encima: 8.0:1.')))
+T['radius']['tokens']=t_((('radius-sm','7px','Etiquetas rectangulares pequeñas.'),('radius-md','10px','Gráficas pequeñas dentro de un panel.'),('radius-lg','12px','Botones, campos, folios y opciones del menú.'),('radius-aviso','14px','Avisos dentro de la página.'),('radius-xl','18px','Tarjetas, tablas, paneles, menús flotantes y placa del ícono.'),('radius-2xl','24px','Menú lateral, header y ventanas.'),('radius-pill','99px','Etiquetas de estado y barras de avance.')))
 T['spacing']['tokens']=t_((('space-1','4px','Entre renglones de una misma lista.'),('space-2','8px','Ícono y texto; entre folios.'),('space-3','12px','Entre botones.'),('space-4','16px','Entre tarjetas; márgenes en celular; entre campos.'),('space-5','20px','Relleno vertical de tarjeta.'),('space-6','24px','Relleno horizontal de tarjeta; entre ícono y título del header.'),('space-7','28px','Relleno de ventana y separación entre sus bloques.'),('space-8','32px','Márgenes del header y del contenido en computadora.'),('space-12','48px','Aire al final de la página.')))
 T['sizing']['tokens']=t_((('control','44px','Alto mínimo de botones y de todo lo que se toca.'),('control-alto','48px','Alto de campos, del botón junto a un campo y de los botones del header.'),('icono','20px','Ícono de línea en botones y secciones. 22px en módulos del menú y 16px en etiquetas.'),('placa','80px','Placa blanca del header, con ícono de 64px. En celular 60 y 48; en la barra fija 44 y 36.'),('menu-ancho','308px','Menú lateral abierto.'),('menu-plegado','84px','Menú lateral plegado: solo íconos.'),('menu-opcion','48px','Alto de un módulo en el menú. Las secciones, 44px.'),('difuminado','260px','Cuánto baja el azul del header por detrás del contenido. 200px desde 900px de ancho hacia abajo.'),('corte-cajon','900px','A este ancho o menos, el menú es un cajón.'),('corte-hoja','700px','A este ancho o menos, la ventana sube desde abajo como hoja.'),('corte-celular','600px','A este ancho o menos, la ruta muestra un nivel y el botón secundario queda en ícono.')))
 T['shadow']['tokens']=t_((('shadow-tarjeta','0 1px 2px rgba(5, 42, 118, 0.05), 0 6px 16px rgba(5, 42, 118, 0.05)','Tarjetas y tablas. Casi no se ve: solo despega el blanco del fondo.'),('shadow-campo','inset 0 1px 1px rgba(20, 27, 51, 0.05)','Campos: se sienten apenas hundidos.'),('shadow-barra','0 6px 20px rgba(5, 42, 118, 0.22)','Barra fija del header.'),('shadow-flota','0 0 0 1px rgba(5, 42, 118, 0.06), 0 2px 6px rgba(5, 42, 118, 0.08), 0 28px 64px -16px rgba(2, 28, 82, 0.38)','Menús flotantes, ayudas y avisos emergentes.'),('shadow-ventana','0 28px 64px -16px rgba(2, 28, 82, 0.45)','Ventanas. El −16px esconde la sombra a los lados y la deja caer abajo.')))
@@ -31,7 +31,7 @@ P_='"Poppins", system-ui, sans-serif';G_='"Google Sans Code", ui-monospace, mono
 T['type']={'fonts':[],'families':{'poppins':P_,'codigo':G_},'groups':[
  {'name':'Títulos','family':'poppins','note':'Poppins 600. En azul «primary» sobre blanco; en blanco sobre azul.','styles':[
   e_('titulo-header',34,42,600,'Recepción de muestras','Título de la página. 30/38 desde 1180 px de ancho hacia abajo y 24/30 en celular. Uno por pantalla.'),
-  e_('titulo-ventana',26,32,600,'% Alcohol por volumen','Título de ventana. 22/28 en celular.'),
+  e_('titulo-ventana',26,32,600,'% Alcohol por volumen','Título de ventana. 22/28 si la ventana mide menos de 600 px de ancho y 18/24 al reducirse.'),
   e_('titulo-barra',18,24,600,'Recepción de muestras','Título en la barra fija.'),
   e_('seccion',17,22,600,'Lecturas','Título de bloque dentro de una ventana o formulario.'),
   e_('grupo',16,23,600,'Metanol y alcoholes superiores','Título de un renglón o grupo de una lista.')]},
