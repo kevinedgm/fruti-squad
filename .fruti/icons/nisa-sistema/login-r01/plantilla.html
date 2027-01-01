@@ -1,0 +1,73 @@
+<style>
+body{margin:0}
+.nn-login{--alto:calc(100svh - 64px);position:relative;isolation:isolate;min-height:max(600px,var(--alto));padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+/* Mismo azul del header: sólido arriba, se difumina detrás de la hoja */
+.nn-login::before{content:"";position:absolute;z-index:-1;inset:16px;border-radius:24px;background:linear-gradient(100deg,var(--nn-primary-hover),var(--nn-franja));-webkit-mask:var(--m);mask:var(--m);--f:calc(100% - var(--nn-difuminado));
+ --m:linear-gradient(#000 var(--f),rgba(0,0,0,.95) calc(var(--f) + var(--nn-difuminado)*0.1),rgba(0,0,0,.8) calc(var(--f) + var(--nn-difuminado)*0.24),rgba(0,0,0,.5) calc(var(--f) + var(--nn-difuminado)*0.45),rgba(0,0,0,.2) calc(var(--f) + var(--nn-difuminado)*0.68),rgba(0,0,0,.05) calc(var(--f) + var(--nn-difuminado)*0.86),transparent)}
+.nn-login::after{content:"";position:absolute;z-index:-1;inset:16px;border-radius:24px;background:linear-gradient(100deg,var(--nn-primary-hover),var(--nn-franja));opacity:0;transition:opacity .5s}
+.logo{position:absolute;left:48px;top:48px;width:132px;height:52px;border-radius:12px;background:#fff;color:var(--nn-text-muted);display:grid;place-items:center;font:var(--nn-t-estado)}
+.lado{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(var(--nn-difuminado) - 12px);padding-top:110px}
+.matraz{height:clamp(200px,calc(var(--alto) - 390px),400px);aspect-ratio:44/48;display:block;transition:transform .7s var(--nn-salida)}
+.nivel{transform:translateY(calc(var(--n,12)*1px));transition:transform .8s var(--nn-salida)}
+.bu{opacity:0}
+.verifica .ola{animation:ola 1.1s linear infinite}.verifica .bu{animation:bu 1.1s ease-in infinite}.verifica .bu+.bu{animation-delay:.45s}
+@keyframes ola{to{transform:translateX(-24px)}}@keyframes bu{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-15px)}}
+.centro{display:grid;place-items:center;padding:32px}
+.hoja{width:100%;max-width:448px;background:#fff;border-radius:24px;padding:40px;box-shadow:var(--nn-shadow-flota);transition:opacity .3s,transform .4s var(--nn-salida)}
+.hoja h1{margin:0 0 28px;font:600 30px/38px var(--nn-poppins);color:var(--nn-primary);outline:0}.hoja h1+.tx{margin:-16px 0 24px}.tx{margin:0;text-wrap:pretty}
+.hoja form{display:grid;gap:20px}.hoja .nn-b{width:100%}
+.pw{position:relative}.pw .nn-c{padding-right:56px}.pw .nn-ib{position:absolute;right:2px;bottom:2px;color:var(--nn-primary)}.pw .nn-ib:hover{background:var(--nn-primary-soft)}
+.pie{display:flex;justify-content:center}.en{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border:0;background:none;color:var(--nn-primary);font:500 15px/24px var(--nn-poppins);text-decoration:underline;text-underline-offset:4px;cursor:pointer;border-radius:12px}.en:hover{text-decoration-thickness:2px}
+.al{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--nn-alerta-soft);color:var(--nn-aviso-texto)}.al.mal{background:var(--nn-fuera-soft);color:var(--nn-fuera-texto)}.al .nn-i{margin-top:2px}.al b{font-weight:600;display:block}
+.nota{margin:6px 0 0;display:flex;gap:8px;font:var(--nn-t-ayuda);color:var(--nn-on-alerta-soft)}.nn-error{margin:6px 0 0}[hidden]{display:none!important}
+.hoja .nn-b[aria-disabled=true]{background:var(--nn-primary-soft);border-color:var(--nn-primary-soft);color:var(--nn-text-muted);cursor:not-allowed}
+.abre{position:absolute;left:0;right:0;top:calc(50% + 120px);text-align:center;color:#fff;font:600 22px/28px var(--nn-poppins);margin:0;opacity:0;transition:opacity .3s .3s}
+.dentro::after{opacity:1}.dentro .hoja{opacity:0;transform:translateY(16px);pointer-events:none}.dentro .abre{opacity:1}
+.entra .matraz{animation:sube .6s var(--nn-salida)}.entra .hoja{animation:sube .5s var(--nn-salida)}@keyframes sube{from{opacity:0;transform:translateY(20px)}}
+@media(max-width:900px){.nn-login{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;padding:0;min-height:var(--alto)}.nn-login::before,.nn-login::after{inset:0;border-radius:0}.nn-login::before{bottom:auto;height:480px}
+ .logo{left:16px;top:16px;width:84px;height:40px}.lado{padding:22px 0 24px}.matraz{height:132px}.centro{place-items:start center;padding:0 16px 32px}.hoja{padding:28px 22px}.hoja h1{font-size:26px;line-height:32px;margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){.nn-login *,.nn-login::after{animation:none!important;transition:none!important}}
+.demo{height:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;font:var(--nn-t-ayuda);color:var(--nn-text-muted)}.demo select{min-height:44px;padding:0 12px;border:1px solid var(--nn-border-control);border-radius:12px;background:#fff;color:var(--nn-text);font:var(--nn-t-cuerpo)}
+</style>
+<main class="nn-login entra" id="ac">
+<div class="logo">Logo</div>
+<div class="lado" aria-hidden="true"><svg class="matraz" id="mz" viewBox="14 12 44 48"><defs><clipPath id="fc"><path d="M30 17h12v15.500l11.200 18.300a4.700 4.700 0 0 1-4 7.200H22.800a4.700 4.700 0 0 1-4-7.200L30 32.500z"/></clipPath></defs><path d="M30 17h12v15.500l11.200 18.300a4.700 4.700 0 0 1-4 7.200H22.800a4.700 4.700 0 0 1-4-7.200L30 32.500z" fill="#fff"/><g clip-path="url(#fc)"><g class="nivel"><path class="ola" d="M8 42q6-3.500 12 0t12 0 12 0 12 0 12 0 12 0 12 0V94H8z" fill="#C2D225"/></g><circle class="bu" cx="31" cy="52" r="2.300" fill="#052A76"/><circle class="bu" cx="41" cy="53" r="1.700" fill="#052A76"/></g><path d="M27 15.500h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="centro"><div class="hoja">
+<section id="v-entrar"><h1 tabindex="-1">Iniciar sesión</h1><form id="f" novalidate>
+<div id="al" role="alert" hidden></div>
+<div><label class="nn-campo"><span>Correo</span><input class="nn-c" id="co" name="username" type="email" autocomplete="username" spellcheck="false" aria-describedby="e-co"></label><p class="nn-error" id="e-co" hidden></p></div>
+<div><div class="pw"><label class="nn-campo"><span>Contraseña</span><input class="nn-c" id="pa" name="password" type="password" autocomplete="current-password" aria-describedby="e-pa mayus"></label><button class="nn-ib" type="button" id="ojo" aria-label="Mostrar contraseña"></button></div><p class="nn-error" id="e-pa" hidden></p><p class="nota" id="mayus" role="status" hidden>Las mayúsculas están activadas.</p></div>
+<button class="nn-b principal alto" id="ir">Entrar</button><div class="pie"><button class="en" type="button" id="ol">Olvidé mi contraseña</button></div></form></section>
+<section id="v-recupera" hidden><h1 tabindex="-1">Recuperar contraseña</h1><p class="tx">Te enviaremos un enlace para crear una nueva.</p><form id="g" novalidate><div><label class="nn-campo"><span>Correo</span><input class="nn-c" id="cr" type="email" autocomplete="username" spellcheck="false" aria-describedby="e-cr"></label><p class="nn-error" id="e-cr" hidden></p></div><button class="nn-b principal alto">Enviar enlace</button><div class="pie"><button class="en" type="button" data-vuelve>Volver</button></div></form></section>
+<section id="v-enviado" hidden><h1 tabindex="-1">Revisa tu correo</h1><p class="tx">Si <b id="cu"></b> tiene una cuenta, recibirá el enlace en unos minutos.</p><button class="nn-b alto" type="button" data-vuelve>Volver a iniciar sesión</button></section>
+</div></div>
+<p class="abre" id="abre" role="status"></p>
+</main>
+<div class="demo"><label for="de">Ver estado</label><select id="de"><option value="inicio">Inicio</option><option value="mal">No coincide</option><option value="bloq">Cuenta bloqueada</option><option value="red">Sin conexión</option><option value="recupera">Recuperar contraseña</option><option value="enviado">Enlace enviado</option><option value="dentro">Entrando</option></select></div>
+<script>
+const $=s=>document.querySelector(s),ac=$('#ac'),co=$('#co'),pa=$('#pa'),al=$('#al'),ir=$('#ir'),IC=/*IC*/;let ocupado=false,sinRed=false,t=[];
+const luego=(f,ms)=>t.push(setTimeout(f,ms)),correoMal=v=>!v.trim()?'Escribe tu correo.':/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())?'':'Falta algo en el correo. Ejemplo: nombre@laboratorio.mx';
+// El líquido cuenta campos completos, nunca letras: no revela el largo de la contraseña
+const nivel=n=>$('.nivel').style.setProperty('--n',n),llena=()=>{if(!ocupado)nivel(12-(correoMal(co.value)?0:7)-(pa.value?6:0))};
+const err=(i,m)=>{const e=$('#e-'+i.id);e.textContent=m;e.hidden=!m;m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');return!!m};
+const aviso=(h,mal)=>{al.hidden=!h;al.className='al'+(mal?' mal':'');al.innerHTML=h?IC.al+'<div>'+h+'</div>':''};
+const ver=v=>{for(const s of['entrar','recupera','enviado'])$('#v-'+s).hidden=s!=v};
+const ojo=v=>{pa.type=v?'text':'password';$('#ojo').innerHTML=v?IC.no:IC.si;$('#ojo').setAttribute('aria-label',v?'Ocultar contraseña':'Mostrar contraseña')};
+const boton=x=>{ocupado=x;ir.textContent=x?'Entrando…':'Entrar';ir.setAttribute('aria-busy',x);ac.classList.toggle('verifica',x)};
+const red=x=>{sinRed=x;x?ir.setAttribute('aria-disabled','true'):ir.removeAttribute('aria-disabled');aviso(x?'<b>Sin conexión</b>Revisa la red. Lo que escribiste no se borra.':'')};
+function falla(k){boton(false);if(k=='bloq'){aviso('<b>Cuenta bloqueada por 15 minutos</b>Hubo 5 intentos fallidos. Sistemas puede desbloquearla antes.',true);ir.setAttribute('aria-disabled','true');llena();ir.focus()}else{aviso('El correo o la contraseña no coinciden.',true);llena();pa.focus();pa.select()}}
+function pasa(){const m=$('#mz'),r=m.getBoundingClientRect(),a=ac.getBoundingClientRect();ac.classList.add('dentro','verifica');$('.hoja').inert=true;m.style.transform=`translate(${a.left+a.width/2-r.left-r.width/2}px,${a.top+a.height/2-30-r.top-r.height/2}px) scale(${200/r.height})`;nivel(-16);$('#abre').textContent='Abriendo Principal'}
+function entra(k){if(ocupado||ir.getAttribute('aria-disabled'))return;aviso('');const a=err(co,correoMal(co.value)),b=err(pa,pa.value?'':'Escribe tu contraseña.');if(a||b)return(a?co:pa).focus();ojo(false);boton(true);nivel(-8);luego(()=>k?falla(k):pasa(),1500)}
+$('#f').onsubmit=e=>{e.preventDefault();entra()};
+co.oninput=()=>{if(!correoMal(co.value))err(co,'');llena()};co.onblur=()=>{if(co.value)err(co,correoMal(co.value))};pa.oninput=()=>{err(pa,'');llena()};
+pa.onkeydown=pa.onkeyup=e=>{$('#mayus').hidden=!e.getModifierState?.('CapsLock')};pa.onblur=()=>{$('#mayus').hidden=true};
+$('#ojo').onclick=()=>{ojo(pa.type=='password');pa.focus()};
+const abre=v=>{ver(v);$('#v-'+v+' h1').focus()};
+$('#ol').onclick=()=>{$('#cr').value=co.value;abre('recupera')};$('#g').onsubmit=e=>{e.preventDefault();const c=$('#cr');if(err(c,correoMal(c.value)))return c.focus();$('#cu').textContent=c.value.trim();abre('enviado')};$('#cr').oninput=()=>err($('#cr'),'');
+document.querySelectorAll('[data-vuelve]').forEach(b=>b.onclick=()=>{ver('entrar');co.focus()});
+addEventListener('offline',()=>red(true));addEventListener('online',()=>red(false));
+// —— solo demo
+function inicio(){t.forEach(clearTimeout);t=[];boton(false);ac.classList.remove('dentro','entra');$('.hoja').inert=false;$('#mz').style.transform='';$('#abre').textContent='';red(false);err(co,'');err(pa,'');err($('#cr'),'');ojo(false);ver('entrar')}
+$('#de').onchange=e=>{const v=e.target.value;inicio();const c=v=='inicio'?'':'laura@laboratorio.mx';co.value=c;pa.value=c&&'ejemplo1';$('#cr').value=c;$('#cu').textContent=c;llena();if(v=='mal'||v=='bloq')entra(v);if(v=='dentro')entra();if(v=='red')red(true);if(v=='recupera'||v=='enviado')ver(v)};
+ojo(false);llena();if(matchMedia('(pointer:fine)').matches)co.focus();
+</script>
