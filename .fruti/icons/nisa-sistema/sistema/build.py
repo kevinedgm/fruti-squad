@@ -294,7 +294,7 @@ Lo que se abre encima de la página. Aprobado el 31 de diciembre de 2026.
 | Pieza | Cuándo | Se cierra con |
 |---|---|---|
 | Ventana de trabajo | Capturar algo corto | Cerrar, Cancelar, Esc; si hay datos, pregunta |
-| Confirmación | Solo lo que no se puede deshacer | «Conservar» o Esc |
+| Diálogo de mensaje | Decidir algo o enterarse antes de seguir: ver `DialogoMensaje` | La salida o Esc |
 | Panel lateral | Consultar un registro | Cerrar, Esc, clic fuera |
 | Búsqueda | Llegar a un folio con «/» | Elegir, Esc, clic fuera |
 | Menú de fila y filtro | Acciones u opciones | Elegir, Esc, clic fuera |
@@ -305,13 +305,45 @@ Lo que se abre encima de la página. Aprobado el 31 de diciembre de 2026.
 - `<dialog>` y `popover` nativos: el navegador encierra el foco, atiende Esc y lo devuelve.
 - Nunca una ventana sobre otra: la duda de descartar aparece en el pie de la misma ventana.
 - El aviso se pausa con el puntero o el foco y se mueve dentro de la ventana abierta; fuera quedaría sin poder tocarse.
-- Hasta 600 px las ventanas suben desde abajo y los avisos van arriba.
+- Hasta 600 px las ventanas suben desde abajo y los avisos van arriba. Los diálogos de mensaje quedan al centro.
 - **Header:** placa blanca con ícono, título y folio. Nada más; el estatus se agrega solo al consultar. El azul se difumina por detrás del contenido, igual que en las páginas (aprobado el 1 de enero de 2027).
 - El contenido va en una hoja blanca. Ahí dentro van el cliente, las instrucciones y, al final, el código del formato.
-- Header rojo solo en lo que no se puede deshacer, y «No se puede deshacer» abre el contenido. La búsqueda no lleva header: ahí manda el campo.
+- Header rojo solo si la ventana captura algo y la acción no se puede deshacer. Para solo confirmar va `DialogoMensaje`. La búsqueda no lleva header: ahí manda el campo.
 - Al desplazar, el header baja a 72 px y conserva el folio. Solo si sobran más de 170 px de contenido, para que no rebote.
 - `EvaluacionNorma` conserva su header: ahí va la gráfica del análisis.
 - Entrada de 260 ms; velo `rgba(2,20,60,.5)` con desenfoque de 3 px; radio 24.
+''')
+# ---------- diálogos de mensaje (../mensajes-r04)
+MJ=json.load(open('../mensajes-r04/mensajes.json'));cl={'azul':'','exito':' exito','alerta':' alerta','error':' error','fin':' error'}
+def msj(m,i=None):
+    d=i is not None;se=open(f"../mensajes-r04/svg/{m['senal']}.svg").read();tx=re.sub(r'<span class="n"( data-seg)?>(.*?)</span>',r'<b\1>\2</b>',m['texto'])
+    f=lambda k:' autofocus' if d and (m.get('foco','si')==k) else ''
+    c=se+(f'<h2 id="m{i}t">' if d else '<h2>')+m['titulo']+'</h2><div'+(f' id="m{i}d"' if d else '')+'>'+(f'<p class="nn-clave">{m["clave"]}</p>' if m.get('clave') else '')+f'<p>{tx}</p></div><div class="nn-mp"><button class="nn-b" data-x{f("no")}>{m["no"]}</button><button class="nn-b {"peligro" if m["tipo"]=="fin" else "principal"}" data-x{f("si")}>{m["si"]}</button></div>'
+    return f'<dialog class="nn-mensaje{cl[m["tipo"]]}" id="m{i}" role="alertdialog" aria-labelledby="m{i}t" aria-describedby="m{i}d">{c}</dialog>' if d else f'<div class="nn-mensaje{cl[m["tipo"]]}" style="width:100%;margin:0" inert>{c}</div>'
+W('components/DialogoMensaje/preview.html',ND('Avisos y diálogos',1500,920,'<div class="gm">'+''.join(f'<section><header><h3 class="nn-h3">{m["uso"]}</h3><button class="nn-b" data-o="{i}" aria-label="Abrir: {m["uso"]}">Abrir</button></header>{msj(m)}</section>' for i,m in enumerate(MJ))+'</div>'+''.join(msj(m,i) for i,m in enumerate(MJ))+'''<script>
+let reloj;document.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(e.target.closest('dialog [data-x]'))e.target.closest('dialog').close();if(!o)return;const d=document.getElementById('m'+o.dataset.o),c=d.querySelector('[data-seg]');d.showModal();clearInterval(reloj);if(c){let s=60;c.textContent='1:00';reloj=setInterval(()=>{if(!d.open||--s<0)return clearInterval(reloj);c.textContent='0:'+String(s).padStart(2,'0')},1000)}});
+</script>''','.gm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),400px));gap:36px 40px;justify-content:center}.gm header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.gm .nn-mensaje{box-shadow:var(--nn-shadow-tarjeta)}@media(max-width:600px){body{padding:16px!important}}'))
+W('components/DialogoMensaje/README.md','''# DialogoMensaje
+
+`nn-mensaje`: un mensaje que interrumpe. Aprobado el 2 de enero de 2027. Medidas y estructura: ver «Diálogos de mensaje» en la sección Estética.
+
+| Uso | Cuándo |
+|---|---|
+| Éxito | El resultado trae un siguiente paso, como «Ver informe» |
+| Confirmación | La acción firma o cambia el trabajo de otra persona |
+| Advertencia | Se puede seguir, pero falta algo |
+| Error | La acción falló. Dice qué quedó a salvo y ofrece «Reintentar» |
+| Acción irreversible | No hay forma de regresar |
+| Información | Algo impide trabajar como siempre |
+| Sesión por cerrarse | Falta un minuto; lleva cuenta regresiva |
+
+- **No se usa** para un resultado común («Cambios guardados»: va en el aviso de `Ventanas`), para errores de un campo (van junto al campo) ni para capturar datos (va una ventana).
+- El título dice qué pasó o qué se pregunta. El texto, la consecuencia, en una o dos frases.
+- Los botones dicen la acción: «Reintentar», no «Aceptar». Siempre son dos, y uno es la salida.
+- Botón rojo solo en lo irreversible. Ahí «No se puede deshacer» va primero y el foco empieza en la salida.
+- Esc equivale a la salida segura, nunca a cerrar sesión ni a continuar con datos incompletos.
+- Nunca se abre sobre otra ventana: esa se cierra primero.
+- Falta probarlo con lector de pantalla. Folios, correos y personas son inventados.
 ''')
 EV=open('../evaluacion-r01/evaluacion.html').read()
 W('components/EvaluacionNorma/preview.html','<!-- @dsCard group="Avisos y diálogos" height=820 width=1200 -->\n'+EV.replace('</style>','main{padding:24px 16px;gap:28px}main>header h1,main>header p,#s-regla{display:none}</style>',1))

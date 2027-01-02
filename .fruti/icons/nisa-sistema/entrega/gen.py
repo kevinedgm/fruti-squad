@@ -10,6 +10,7 @@ os.makedirs(out+'/estetica')
 for f in('ESTETICA.md','nisa.css','nisa.js','ejemplo.html','guia.html'): cp(f'{R}/estetica-r01/{f}',out+'/estetica/')
 sys.path.insert(0,R+'/modulos-r01')
 import importlib.util as iu;sp=iu.spec_from_file_location('m',R+'/modulos-r01/gen.py');m=iu.module_from_spec(sp);sp.loader.exec_module(m)
+shutil.copytree(R+'/mensajes-r04/svg',out+'/estetica/senales')
 M=json.load(open(R+'/menu-r01/menu.json'))['menu']
 J={'modulos':{str(x['modulo']):{'nombre':x['nombre'],'menu':x['icono'],'color':f"modulos/{m.IDS[x['modulo']]}.svg"} for x in M},'secciones':{s['seccion']:{'nombre':s['nombre'],'menu':s['icono'],'color':f"secciones/{s['icono']}.svg"} for x in M for s in x['secciones']}}
 json.dump(J,open(out+'/iconos.json','w'),ensure_ascii=False,indent=2)

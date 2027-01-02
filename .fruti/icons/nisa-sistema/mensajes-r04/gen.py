@@ -29,3 +29,12 @@ U='https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&fa
 s=open('plantilla.html').read().replace('/*MENSAJES*/',json.dumps(M,ensure_ascii=False))
 css=open('../estetica-r01/nisa.css').read()
 open('mensajes.html','w').write(f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diálogos de mensaje · Nisa Nabani</title><link rel="stylesheet" href="{U}"><style>{css}</style>'+s.replace('<div class="barra"','</head><body class="nisa"><div class="barra"',1)+'</body></html>')
+# Para el sistema: señales sueltas con su color (svg/) y los textos (mensajes.json)
+CO={'exito':('#1E7A43','#8CCB9B','#fff'),'azul':('#0A3690','#9DB2EA','#fff'),'alerta':('#F4B61A','#E0A100','#3A2900'),'error':('#B42318','#F0A39B','#fff'),'fin':('#B42318','#F0A39B','#fff')}
+NO={'exito':'exito','pregunta':'confirmacion','alerta':'advertencia','error':'error','fin':'irreversible','info':'informacion','reloj':'sesion'}
+os.makedirs('svg',exist_ok=True);SA=[]
+for m,k in zip(M,('exito','pregunta','alerta','error','fin','info','reloj')):
+    c,d,g=CO[m['tipo']]
+    v=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="overflow:visible" width="64" height="64" aria-hidden="true" focusable="false"><path d="{F[k]}" transform="translate(9 5)" fill="{d}"/><path d="{F[k]}" fill="{c}"/>'+''.join(f'<path class="nn-trazo" pathLength="1" d="{x}" fill="none" stroke="{g}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' for x in L[k])+'</svg>'
+    open(f'svg/{NO[k]}.svg','w').write(v);SA.append({**{a:b for a,b in m.items() if a!='senal'},'senal':NO[k]})
+json.dump(SA,open('mensajes.json','w'),ensure_ascii=False,indent=1)

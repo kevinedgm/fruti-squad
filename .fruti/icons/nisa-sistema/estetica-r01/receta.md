@@ -87,7 +87,7 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 
 - Hasta 880 px de ancho, esquina de 24. Detrás, velo `rgba(2,20,60,.5)` con desenfoque de 3 px.
 - **Header** con tres cosas: placa blanca de 64 px con ícono de 50, título y folio. Mínimo 136 px de alto, relleno 32 × 68 × 28 × 32. Mismo degradado azul de las páginas; por detrás del contenido baja 180 px hasta volverse transparente.
-- **Rojo** `#5E0F09` a `#9C2017` solo si la acción no se puede deshacer. La advertencia va en la primera línea del contenido.
+- **Rojo** `#5E0F09` a `#9C2017` solo si en la ventana se captura algo y la acción no se puede deshacer. Para solo confirmar se usa un diálogo de mensaje.
 - **Folio** en blanco, letra de código 17/26, debajo del título y sin caja.
 - **Contenido** en una hoja blanca con esquina de 18 y relleno de 28, sobre el fondo `#F2F4F8`. El código del formato va al final, en gris.
 - **Pie** sin línea ni fondo; botones a la derecha y el principal al final.
@@ -108,6 +108,37 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 - **Al desplazar** el header baja a 72 px: placa de 44, título de 18 en un renglón y el folio. Lo hace `nisa.js`.
 - **Si la ventana mide menos de 600 px de ancho:** mínimo 116 px, placa de 56, título 22/28, hoja con relleno 24 × 20.
 - **A 700 px o menos** sube desde abajo, a todo el ancho, con esquinas solo arriba.
+
+## Diálogos de mensaje
+
+Aprobados el 2 de enero de 2027. Son para decidir algo o enterarse antes de seguir; no llevan campos ni header.
+
+- 400 px de ancho, esquina de 20, relleno de 24 (22 × 18 en celular). Siempre al centro, también en celular.
+- Señal de 64 px, título 20/27 peso 600, texto 15/23, todo centrado. El tono de fondo se desvanece a blanco en 128 px.
+- Botones en una fila: salida a la izquierda, acción principal a la derecha. Si no caben, se apilan.
+- Cada señal tiene silueta propia, para que no dependa del color.
+
+| Uso | Clase | Señal | Botón principal |
+|---|---|---|---|
+| Éxito | `exito` | `exito.svg` | azul |
+| Confirmación | (sin clase) | `confirmacion.svg` | azul |
+| Advertencia | `alerta` | `advertencia.svg` | azul |
+| Error | `error` | `error.svg` | azul |
+| Acción irreversible | `error` | `irreversible.svg` | rojo |
+| Información | (sin clase) | `informacion.svg` | azul |
+| Sesión por cerrarse | (sin clase) | `sesion.svg` | azul |
+
+```html
+<dialog class="nn-mensaje error" role="alertdialog" aria-labelledby="t" aria-describedby="d">
+  <svg>…</svg> <!-- señal, en línea para que el trazo se anime -->
+  <h2 id="t">¿Cancelar la muestra?</h2>
+  <div id="d"><p class="nn-clave">No se puede deshacer.</p><p><b>EJ-0116</b> pasará a Cancelada y dejará de procesarse.</p></div>
+  <div class="nn-mp"><button class="nn-b" autofocus>Conservar</button><button class="nn-b peligro">Cancelar muestra</button></div>
+</dialog>
+```
+
+- **Foco al abrir:** en la acción principal; si no se puede deshacer, en la salida.
+- **Esc** equivale a la salida, nunca a la acción. Si Esc cierra la sesión o continúa con datos incompletos, está mal.
 
 ## Tablas y listas
 
@@ -132,3 +163,4 @@ El estatus de la muestra tiene sus seis colores propios: ver `EstatusMuestra`.
 - Lima como texto sobre blanco: no se lee.
 - Una tarjeta dentro de otra tarjeta. Para agrupar por dentro se usa el panel `#E8EDF7`.
 - Bordes de color en un lado de la tarjeta, degradados en botones o más de un botón principal.
+- Un diálogo para un resultado común, como «Cambios guardados»: eso va en el aviso pequeño.

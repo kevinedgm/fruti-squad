@@ -31,6 +31,8 @@ PY
 
 **Cambio del 1 de enero de 2027:** el header de las ventanas ahora lleva solo placa, título y folio, con el azul difuminado. Si ya se bajó un paquete anterior, sustituir `nisa.css` y `nisa.js`, y cambiar la estructura de las ventanas según «Ventanas» en `estetica.md`.
 
+**Cambio del 2 de enero de 2027:** los mensajes (éxito, confirmación, advertencia, error, información) tienen su propio diálogo, `DialogoMensaje`, con la clase `nn-mensaje`. Las confirmaciones dejan de usar la ventana con header rojo. Hay que sustituir `nisa.css`; las siete señales están en `estetica/senales/`.
+
 ## Antes de cambiar código
 
 1. Averiguar con qué está hecho el sistema: lenguaje, plantillas, estilos actuales y cómo se compila. No darlo por hecho: lo que aquí aparece en PHP o Vue es ejemplo.
@@ -62,6 +64,7 @@ Un cambio por pantalla, en su propia rama o commit, para poder regresar.
 | Listas y resultados | `TablaResultados`, `ResultadoAnalisis`, `IdMuestra` |
 | Estados | `EstatusMuestra`, `PagoPrioridad`, `DocumentosMuestra`, `InsigniaMembresia` |
 | Ventanas, menús, avisos y esperas | `Ventanas`, `Carga` |
+| Éxito, confirmación, advertencia y error | `DialogoMensaje` |
 | Bitácoras y comparación con la norma | `ModuloBitacoras`, `Bitacora`, `EvaluacionNorma` |
 
 ## Lo que no se toca

@@ -40,6 +40,11 @@
   --nn-fuera-hover:#8F1A11;
   --nn-peligro-inicio:#5E0F09;
   --nn-peligro-franja:#9C2017;
+  --nn-mensaje-exito-tono:#D5EDD9;
+  --nn-mensaje-exito-texto:#0B4A2A;
+  --nn-mensaje-alerta-tono:#FFF0C2;
+  --nn-mensaje-error-tono:#FDDEDA;
+  --nn-mensaje-error-texto:#7A150E;
   /* radius */
   --nn-radius-sm:7px;
   --nn-radius-md:10px;
@@ -221,6 +226,22 @@
 /* Reducido: nisa.js pone «min» al desplazar el contenido */
 .nn-vh.min{min-height:72px;padding-block:12px}.nn-vh.min::before{bottom:0;-webkit-mask:none;mask:none}.nn-vh.min .nn-placa{width:44px;height:44px;border-radius:var(--nn-radius-lg)}.nn-vh.min .nn-placa img{width:36px;height:36px}.nn-vh.min>div{display:flex;align-items:center;gap:14px}.nn-vh.min h2{min-width:0;font-size:18px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nn-vh.min .nn-linea{flex:none;margin:0}.nn-vh.min .nn-linea>:not(b){display:none}.nn-vh.min~.nn-vc{padding-top:12px}
 @media(forced-colors:active){.nn-vh::before{display:none}}
+
+/* —— Diálogo de mensaje: señal al centro. Azul sin clase; «exito», «alerta» o «error» cambian el tono —— */
+.nn-mensaje{--tono:var(--nn-on-franja);--titulo:var(--nn-primary);position:relative;box-sizing:border-box;border:0;padding:24px;max-width:none;max-height:calc(100dvh - 32px);width:min(400px,calc(100vw - 32px));margin:auto;border-radius:20px;overflow:auto;background:linear-gradient(var(--tono),var(--nn-surface) 128px);color:var(--nn-text);text-align:center;box-shadow:var(--nn-shadow-ventana)}
+.nn-mensaje.exito{--tono:var(--nn-mensaje-exito-tono);--titulo:var(--nn-mensaje-exito-texto)}
+.nn-mensaje.alerta{--tono:var(--nn-mensaje-alerta-tono);--titulo:var(--nn-aviso-texto)}
+.nn-mensaje.error{--tono:var(--nn-mensaje-error-tono);--titulo:var(--nn-mensaje-error-texto)}
+.nn-mensaje>svg,.nn-mensaje>img{display:block;width:64px;height:64px;margin:0 auto 14px;overflow:visible}
+.nn-mensaje h2{margin:0 0 4px;font:600 20px/27px var(--nn-poppins);color:var(--titulo);text-wrap:balance}
+.nn-mensaje p{margin:0;font:400 15px/23px var(--nn-poppins);text-wrap:pretty}.nn-mensaje p.nn-clave{font-weight:600}
+.nn-mensaje p b{font:500 15px/23px var(--nn-codigo);white-space:nowrap}
+.nn-mp{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.nn-mp .nn-b{flex:1 1 0;min-width:max-content;padding-inline:14px}
+.nn-mensaje::backdrop{background:rgba(2,20,60,.5);backdrop-filter:blur(3px)}
+.nn-mensaje[open]{animation:nn-entra .2s var(--nn-salida)}.nn-mensaje[open] .nn-trazo{stroke-dasharray:1;animation:nn-traza .4s .12s ease-out backwards}
+@keyframes nn-entra{from{opacity:0;transform:translateY(8px)}}@keyframes nn-traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:600px){.nn-mensaje{padding:22px 18px 18px}}
+@media(forced-colors:active){.nn-mensaje{border:1px solid}}
 
 /* —— Lo que flota —— */
 .nn-flota{padding:8px;border:0;border-radius:var(--nn-radius-xl);background:var(--nn-surface);box-shadow:var(--nn-shadow-flota)}

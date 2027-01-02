@@ -1,0 +1,67 @@
+[
+ {
+  "tipo": "exito",
+  "uso": "Éxito",
+  "titulo": "Informe enviado",
+  "texto": "El informe de <span class=\"n\">EJ-0117</span> se envió a contacto@ejemplo.com.",
+  "no": "Ver informe",
+  "si": "Listo",
+  "senal": "exito"
+ },
+ {
+  "tipo": "azul",
+  "uso": "Confirmación",
+  "titulo": "¿Dar visto bueno?",
+  "texto": "La bitácora <span class=\"n\">90118</span> quedará firmada con tu nombre. Para corregirla habrá que reabrirla.",
+  "no": "Cancelar",
+  "si": "Dar visto bueno",
+  "senal": "confirmacion"
+ },
+ {
+  "tipo": "alerta",
+  "uso": "Advertencia",
+  "titulo": "Faltan 2 muestras por capturar",
+  "texto": "<span class=\"n\">EJ-0118</span> y <span class=\"n\">EJ-0121</span> no tienen resultados. Si continúas, el informe saldrá sin ellas.",
+  "no": "Continuar sin ellas",
+  "si": "Capturar",
+  "senal": "advertencia"
+ },
+ {
+  "tipo": "error",
+  "uso": "Error",
+  "titulo": "No se pudo enviar el informe",
+  "texto": "El servidor de correo no respondió. El informe sigue guardado.",
+  "no": "Cerrar",
+  "si": "Reintentar",
+  "senal": "error"
+ },
+ {
+  "tipo": "fin",
+  "uso": "Acción irreversible",
+  "titulo": "¿Cancelar la muestra?",
+  "clave": "No se puede deshacer.",
+  "texto": "<span class=\"n\">EJ-0116</span> pasará a Cancelada y dejará de procesarse.",
+  "no": "Conservar",
+  "si": "Cancelar muestra",
+  "foco": "no",
+  "senal": "irreversible"
+ },
+ {
+  "tipo": "azul",
+  "uso": "Información",
+  "titulo": "La bitácora está en uso",
+  "texto": "Ana R. la está editando. Puedes verla, pero no hacer cambios.",
+  "no": "Cerrar",
+  "si": "Ver bitácora",
+  "senal": "informacion"
+ },
+ {
+  "tipo": "azul",
+  "uso": "Sesión por cerrarse",
+  "titulo": "¿Sigues ahí?",
+  "texto": "Tu sesión se cerrará en <span class=\"n\" data-seg>1:00</span>. Lo que capturaste está guardado.",
+  "no": "Cerrar sesión",
+  "si": "Seguir trabajando",
+  "senal": "sesion"
+ }
+]
