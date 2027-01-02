@@ -1,0 +1,64 @@
+<style>
+body{margin:0}
+.barra{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--nn-border)}.barra .nn-b[aria-pressed=true]{background:var(--nn-primary);color:#fff}
+main{max-width:1280px;margin:auto;padding:36px 20px 80px}
+main h1{margin:0 0 6px;font:var(--nn-t-titulo-header);color:var(--nn-primary)}main>p{margin:0 0 32px;max-width:62ch;color:var(--nn-text-muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:36px 32px}
+.gal section{display:grid;gap:12px;align-content:start;min-width:0}.gal header{display:flex;align-items:center;justify-content:space-between;gap:12px}.gal h2.k{margin:0;font:var(--nn-t-grupo)}
+.cua{display:grid;place-items:center;min-height:380px;padding:28px 16px;border-radius:24px;background:#8089A3}
+.gal .m{box-shadow:var(--nn-shadow-ventana)}
+
+/* Colores por tipo: a→b degradado, c señal, g trazo, s tono claro, t texto */
+.m{--a:#021C52;--b:#0A3690;--c:#0A3690;--g:#fff;--s:#DCE5FA;--d:#9DB2EA;--t:#052A76}
+.m.exito{--a:#0B4A2A;--b:#1E7A43;--c:#1E7A43;--s:#D5EDD9;--d:#8CCB9B;--t:#0B4A2A}
+.m.alerta{--a:#FFD25A;--b:#F4B61A;--c:#F4B61A;--g:#3A2900;--s:#FFF0C2;--d:#E0A100;--t:#4A3400}
+.m.error,.m.fin{--a:#5E0F09;--b:#9C2017;--c:#B42318;--s:#FDDEDA;--d:#F0A39B;--t:#7A150E}
+
+/* —— Base —— */
+.m{position:relative;isolation:isolate;box-sizing:border-box;width:min(480px,100%);border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--nn-bg);color:var(--nn-text);text-align:left}
+.m h2{margin:0;font:600 24px/31px var(--nn-poppins);text-wrap:balance;outline:0}.m p{margin:0;font:400 16px/25px var(--nn-poppins);text-wrap:pretty}.m .n{font:500 16px/25px var(--nn-codigo);white-space:nowrap}
+.m .clave{font-weight:600;color:var(--nn-fuera-texto);margin-bottom:4px}
+.m .pi{display:flex;flex-wrap:wrap;gap:12px}.m .se{display:block;flex:none}.m .se svg{display:block;width:100%;height:100%;overflow:visible}.m .som{display:none}
+dialog.m{width:min(480px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;box-shadow:var(--nn-shadow-ventana)}dialog.m[open]{overflow:auto}
+dialog.m::backdrop{background:rgba(2,20,60,.5);backdrop-filter:blur(3px)}
+
+/* A · El header aprobado, con el color del mensaje */
+.va .m{--nada:0}.va .top{position:relative;isolation:isolate;display:flex;align-items:center;gap:20px;min-height:128px;box-sizing:border-box;padding:28px 28px 24px;color:#fff}.va .m.alerta .top{color:#2E2100}
+.va .top::before{content:"";position:absolute;z-index:-1;inset:0 0 -150px;background:linear-gradient(100deg,var(--a),var(--b));--w:linear-gradient(to top,transparent,rgba(0,0,0,.05) 21px,rgba(0,0,0,.2) 48px,rgba(0,0,0,.5) 82px,rgba(0,0,0,.8) 114px,rgba(0,0,0,.95) 135px,#000 150px);-webkit-mask:var(--w);mask:var(--w)}
+.va .se{box-sizing:border-box;width:72px;height:72px;padding:14px;border-radius:20px;background:#fff}.va .cu{position:relative;margin:0 16px;padding:24px;border-radius:18px;background:#fff;box-shadow:var(--nn-shadow-tarjeta)}.va .pi{position:relative;justify-content:flex-end;padding:16px}
+
+/* B · Señal grande al centro */
+.vb .m{width:min(420px,100%);background:#fff;text-align:center;padding:36px 32px 32px}.vb dialog.m{width:min(420px,calc(100vw - 32px))}
+.vb .m::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:210px;background:linear-gradient(var(--s),#fff)}
+.vb .se{width:112px;height:112px;margin:0 auto 24px}.vb .som{display:block}.vb .cu{margin:8px 0 28px}.vb .pi{flex-direction:column-reverse}.vb .pi .nn-b{width:100%;min-height:48px}
+
+/* C · Franja lateral: el difuminado aprobado, de izquierda a derecha */
+.vc .m{width:min(560px,100%);background:#fff;display:grid;grid-template-columns:108px minmax(0,1fr);column-gap:36px;padding:32px 32px 28px 0}.vc dialog.m{width:min(560px,calc(100vw - 32px))}.vc dialog.m:not([open]){display:none}
+.vc .m::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:206px;background:linear-gradient(var(--a),var(--b));--w:linear-gradient(to right,#000 40%,rgba(0,0,0,.93) 46%,rgba(0,0,0,.72) 54%,rgba(0,0,0,.38) 65%,rgba(0,0,0,.12) 78%,transparent);-webkit-mask:var(--w);mask:var(--w)}
+.vc .top{display:contents}.vc .se{grid-row:1/4;width:60px;height:60px;justify-self:end;align-self:start}.vc .se .f{fill:#fff}.vc .se .l{stroke:var(--b)}.vc .m.alerta .se .f{fill:#3A2900}.vc .m.alerta .se .l{stroke:#FFD25A}
+.vc .m h2{padding-left:20px;color:var(--nn-primary)}.vc .cu{padding-left:20px;margin-top:8px}.vc .pi{justify-content:flex-end;margin-top:28px}
+.vb .m h2{color:var(--t)}
+
+/* Señales */
+.f{fill:var(--c)}.l{fill:none;stroke:var(--g);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}.som{fill:var(--d)}
+dialog[open] .se{animation:se .45s var(--nn-salida) backwards}dialog[open] .l{stroke-dasharray:1;animation:tr .45s .18s ease-out backwards}dialog[open]{animation:en .28s var(--nn-salida)}
+@keyframes se{from{transform:scale(.6);opacity:0}}@keyframes tr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes en{from{opacity:0;transform:translateY(16px) scale(.97)}}
+
+@media(max-width:600px){.cua{padding:20px 12px;min-height:0}.m .pi .nn-b{flex:1 1 auto;min-height:48px;padding-inline:12px}
+ .va .top{padding:24px 20px 20px;gap:16px;min-height:112px}.va .se{width:60px;height:60px;padding:12px;border-radius:17px}.va .cu{margin:0 12px;padding:20px}.va .pi{padding:14px 12px 12px}.m h2{font-size:21px;line-height:28px}.vb .m{padding:28px 20px 20px}
+ .vc .m{grid-template-columns:64px minmax(0,1fr);column-gap:14px;padding:24px 20px 20px 0}.vc .m::before{width:118px}.vc .se{width:40px;height:40px}.vc .pi{grid-column:1/3;padding-left:20px;margin-top:24px}.vc .se{grid-row:1/3}}
+@media(prefers-reduced-motion:reduce){dialog *,dialog{animation:none!important}}
+@media(forced-colors:active){.m{border:1px solid}.va .top::before,.vc .m::before{display:none}}
+</style>
+<div class="barra" role="group" aria-label="Propuestas"><button class="nn-b" data-v="va">A. Header con color</button><button class="nn-b" data-v="vb">B. Señal al centro</button><button class="nn-b" data-v="vc">C. Franja lateral</button></div>
+<main><h1>Diálogos de mensaje</h1><p>Solo cuando hay que decidir algo o enterarse antes de seguir. Si no, basta el aviso pequeño.</p><div class="gal" id="gal"></div></main>
+<div id="dl"></div>
+<script>
+const M=/*MENSAJES*/,$$=s=>[...document.querySelectorAll(s)],el=i=>document.getElementById(i);
+const dentro=(m,id)=>`<div class="top"><span class="se">${m.senal}</span><h2 ${id?`id="${id}-t"`:''}>${m.titulo}</h2></div><div class="cu" ${id?`id="${id}-d"`:''}>${m.clave?`<p class="clave">${m.clave}</p>`:''}<p>${m.texto}</p></div><div class="pi"><button class="nn-b" data-c ${m.foco=='no'&&id?'autofocus':''}>${m.no}</button><button class="nn-b ${m.tipo=='fin'?'peligro':'principal'}" data-c ${m.foco!='no'&&id?'autofocus':''}>${m.si}</button></div>`;
+el('gal').innerHTML=M.map((m,i)=>`<section><header><h2 class="k">${m.uso}</h2><button class="nn-b" data-o="${i}" aria-label="Abrir: ${m.uso}">Abrir</button></header><div class="cua" inert><div class="m ${m.tipo}">${dentro(m)}</div></div></section>`).join('');
+el('dl').innerHTML=M.map((m,i)=>`<dialog class="m ${m.tipo}" id="d${i}" role="alertdialog" aria-labelledby="d${i}-t" aria-describedby="d${i}-d">${dentro(m,'d'+i)}</dialog>`).join('');
+let reloj;const cuenta=d=>{clearInterval(reloj);const c=d.querySelector('[data-seg]');if(!c)return;let s=60;c.textContent='1:00';reloj=setInterval(()=>{if(!d.open||--s<0)return clearInterval(reloj);c.textContent='0:'+String(s).padStart(2,'0')},1000)};
+document.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),c=e.target.closest('dialog [data-c]'),v=e.target.closest('[data-v]');if(o){const d=el('d'+o.dataset.o);d.showModal();cuenta(d)}if(c)c.closest('dialog').close();if(v)ver(v.dataset.v)});
+const ver=v=>{document.body.classList.remove('va','vb','vc');document.body.classList.add(v);$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};ver('va');
+</script>
