@@ -1,0 +1,66 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Serie, inicio</title>
+<meta name="claude:search" content="Prototipo de la pantalla de inicio de Serie, una app personal de gym. Muestra la semana en rayas de conteo, el entreno de hoy y el peso con su promedio. Se puede anotar series y peso.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--volt:#D4FF1A;--gra:#15181A;--gr2:#22282B;--gr3:#37403F;--hue:#F3F6EE;--sua:#AAB3B0}
+*{box-sizing:border-box;min-width:0;margin:0}ul{list-style:none;padding:0}body{color-scheme:dark;background:#0C0E0F;color:var(--hue);font:16px/22px Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}svg{display:block}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--hue);outline-offset:3px}
+.k{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800}
+.mo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:12px 6px}.mo button{min-height:44px;padding:0 11px;border-radius:10px;font-size:15px;color:var(--sua);font-weight:500}.mo [aria-pressed=true]{background:var(--gr2);color:var(--hue)}
+.ap{position:relative;max-width:402px;min-height:calc(100dvh - 68px);margin:auto;background:var(--gra);display:flex;flex-direction:column}
+.ap>header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0;color:var(--sua);font-weight:500}.ap>header svg{width:42px;height:auto;color:var(--volt)}
+main{flex:1;padding:14px 20px 24px;display:flex;flex-direction:column;gap:22px}
+/* Semana: lo primero que se lee */
+.to{display:flex;align-items:baseline;gap:12px}.to b{font-size:88px;line-height:76px;letter-spacing:-.02em}.to span{font-size:30px;line-height:30px}.fr{color:var(--sua);margin-top:8px}
+.se{margin-top:18px;display:grid;gap:14px}.se li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;column-gap:8px}.se .d{font-weight:600}.se .hoy .d{color:var(--volt)}.se .n{text-align:right;color:var(--sua)}.ra{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--volt);min-height:34px;align-items:center}.ra svg{height:34px;width:auto}.ra .va{color:var(--gr3)}.ra i{font-style:normal;color:var(--sua)}
+.nu path:last-child{animation:n .3s cubic-bezier(.2,.8,.2,1)}@keyframes n{from{transform:translateY(-22px);opacity:0}}
+/* Hoy: el único bloque de color */
+.ho{background:var(--volt);color:var(--gra);border-radius:20px;padding:18px 18px 18px}.ho p{font-weight:500}.ho h2{font-size:38px;line-height:38px;margin:2px 0 6px;text-wrap:balance}.ho .b{width:100%;min-height:62px;margin-top:16px;border-radius:12px;background:var(--gra);color:var(--volt);font-size:27px;transition:transform .12s}.ho .b:active{transform:scale(.98)}.ho :focus-visible{outline-color:var(--gra)}
+.av{display:flex;gap:5px;margin-top:14px}.av i{flex:1;height:8px;border-radius:2px;background:rgba(21,24,26,.2);transform:skewX(-7deg)}.av .s{background:var(--gra)}
+/* Peso */
+.pe{background:var(--gr2);border-radius:20px;padding:16px 18px 18px}.pe .f{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.pe .v{font-size:44px;line-height:42px}.pe .v small{font-size:24px}.pe p{color:var(--sua)}.pe .f p{margin-bottom:4px}.pe svg{width:100%;height:74px;margin:14px 0 8px}.pe .b{min-height:48px;padding:0 18px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--volt);color:var(--volt);font-size:22px;white-space:nowrap;flex:none}.pe .b.ya{box-shadow:inset 0 0 0 1.5px #77838A;color:var(--hue)}
+nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--gra);border-top:1px solid var(--gr3);padding:6px 12px max(8px,env(safe-area-inset-bottom))}nav button{min-height:52px;font-size:14px;line-height:18px;font-weight:500;color:var(--sua);display:grid;justify-items:center;align-content:center;gap:4px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}nav [aria-current]{color:var(--volt)}
+#av{position:sticky;bottom:78px;height:0;z-index:2}#av div{position:absolute;bottom:0;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:4px 6px 4px 18px;border-radius:12px;background:var(--hue);color:var(--gra);font-weight:500}#av button{min-height:44px;padding:0 14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}#av :focus-visible{outline-color:var(--gra);outline-offset:-3px}
+dialog{width:100%;max-width:402px;margin:auto auto 0;border:0;border-radius:24px 24px 0 0;background:var(--gr2);color:var(--hue);padding:24px 20px max(24px,env(safe-area-inset-bottom))}dialog::backdrop{background:rgba(0,0,0,.66)}dialog[open]{animation:s .24s cubic-bezier(.2,.8,.2,1)}@keyframes s{from{transform:translateY(40px);opacity:0}}
+dialog h2{font-size:32px;line-height:34px}.pa{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:20px 0 6px}.pa button{height:64px;border-radius:14px;background:var(--gr3);font-size:30px;font-weight:600}.pa input{width:100%;height:84px;border:0;background:none;text-align:center;font-size:72px;line-height:84px}.er{color:#FFB3A3;min-height:22px;text-align:center}.ac{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:14px}.ac button{min-height:58px;border-radius:12px;font-size:24px;padding:0 20px;box-shadow:inset 0 0 0 1.5px #77838A}.ac .g{background:var(--volt);color:var(--gra);box-shadow:none}
+@media(min-width:720px){body{padding-bottom:40px}.ap{min-height:860px;border-radius:36px;overflow:clip;box-shadow:0 0 0 1px var(--gr3)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="mo" role="group" aria-label="Momento que se muestra"><button data-m="nuevo">Primer día</button><button data-m="antes">Antes</button><button data-m="durante">Entrenando</button><button data-m="fin">Después</button></div>
+<div class="ap"><header><span>Sábado 2 de enero</span>{{simbolo}}</header>
+<main><section aria-labelledby="t1"><h1 class="to k" id="t1"><b id="to"></b><span id="tu"></span></h1><p class="fr" id="fr"></p><ul class="se" id="se"></ul></section>
+<section class="ho" id="ho"></section>
+<section class="pe" id="pe"></section></main>
+<div id="av" role="status"></div>
+<nav aria-label="Secciones"><button aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 4.500 20M12 4l-1.500 16M18 4l-1.500 16M2 9l20 6"/></svg>Hoy</button><button data-s="Ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M3.500 9v6M17 6v12M20.500 9v6M7 12h10"/></svg>Ejercicios</button><button data-s="Progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6 5 4-3 8 10"/></svg>Progreso</button></nav></div>
+<dialog id="dp" aria-labelledby="dt"><form id="fp" novalidate><h2 class="k" id="dt">Tu peso de hoy</h2><div class="pa"><button type="button" data-p="-0.1" aria-label="Bajar 100 gramos">−</button><input class="k" id="kg" inputmode="decimal" autocomplete="off" aria-label="Peso en kilogramos" aria-describedby="er"><button type="button" data-p="0.1" aria-label="Subir 100 gramos">+</button></div><p class="er" id="er" role="alert"></p><div class="ac"><button type="button" class="k" id="no">Cancelar</button><button class="k g">Guardar peso</button></div></form></dialog>
+<script>{
+const C={{cuentas}},$=i=>document.getElementById(i),sr=n=>n+(n==1?' serie':' series');
+const RU=[['Sentadilla','70 kg × 8',4],['Press militar','35 kg × 8',4],['Peso muerto rumano','60 kg × 10',4],['Elevación lateral','8 kg × 12',3]],META=RU.reduce((a,e)=>a+e[2],0),PRE=[['Lun',14,'Pecho y tríceps'],['Mar',13,'Espalda y bíceps'],['Jue',11,'Pierna']];
+const KG=[85.4,85.9,85.2,85.6,84.9,85.3,85.0,84.6,85.1,84.7,84.3,84.9,84.2,84.5,83.9,84.4,84.0,83.6,84.1,83.5,83.8,83.3,83.7,83.0,83.4,82.9,83.2];
+let m,h,peso,en,reloj;
+const rayas=(n,nu)=>{let o='';for(let r=n;r>0;r-=5)o+=C[Math.min(r,5)-1].replace('<svg',`<svg aria-hidden="true"${nu&&r<=5?' class="nu"':''}`).replace(/ role="img" aria-label="[^"]*"/,'');return o};
+const cual=()=>{let r=h;for(const[i,e]of RU.entries()){if(r<e[2])return[i,r];r-=e[2]}return[RU.length,0]};
+function semana(nu){const P=m=='nuevo'?[]:PRE,t=P.reduce((a,d)=>a+d[1],0)+h,dias=P.length+(h==META?1:0);$('to').textContent=t;$('tu').textContent=(t==1?'serie':'series')+' esta semana';$('fr').textContent=t?`${dias} de 4 entrenos${h&&h<META?', uno en curso':''}`:'Cada serie que termines suma una raya.';
+ $('se').innerHTML=[...P,['Hoy',h]].map((d,i,a)=>`<li class="${i==a.length-1?'hoy':''}"><span class="d">${d[0]}</span><div class="ra">${d[1]?rayas(d[1],nu&&i==a.length-1):C[3].replace('<svg','<svg aria-hidden="true" class="va"').replace(/ role="img" aria-label="[^"]*"/,'')}</div><span class="n">${d[1]?sr(d[1]):'Sin empezar'}</span></li>`).join('')}
+function hoy(){const[i,r]=cual(),e=RU[i],b=$('ho');
+ if(e&&!en)b.innerHTML=`<p>Hoy toca</p><h2 class="k">Hombro y pierna</h2><p>${RU.length} ejercicios, ${META} series</p><button class="b k" id="go">Empezar</button>`;
+ else if(e)b.innerHTML=`<p>Ejercicio ${i+1} de ${RU.length}</p><h2 class="k">${e[0]}</h2><p>Serie ${r+1} de ${e[2]}. La vez pasada: ${e[1]}</p><div class="av" aria-hidden="true">${Array.from({length:e[2]},(_,k)=>`<i class="${k<r?'s':''}"></i>`).join('')}</div><button class="b k" id="ya">Terminé la serie</button>`;
+ else b.innerHTML=`<p>Terminaste</p><h2 class="k">Hombro y pierna</h2><p>${RU.length} ejercicios, ${META} series. El lunes toca Pecho y tríceps.</p>`}
+const prom=(a,i)=>{const s=a.slice(Math.max(0,i-6),i+1);return s.reduce((x,y)=>x+y)/s.length},f=n=>n.toFixed(1);
+function pes(){const K=(m=='nuevo'?[]:KG).concat(peso?[peso]:[]),b=$('pe'),n=K.length,bt=`<button class="b k ${peso?'ya':''}" id="an">${peso?'Corregir':'Anotar'}</button>`;
+ if(n<7){b.innerHTML=`<div class="f"><div><p>${n?'Peso de hoy':'Peso'}</p><div class="v k">${n?f(K[0])+' <small>kg</small>':'Sin datos'}</div></div>${bt}</div><p style="margin-top:12px">${n?'Con 7 días anotados verás tu promedio.':'Anótalo a diario, de preferencia al despertar.'}</p>`;return}
+ const A=K.map((_,i)=>i<6?null:prom(K,i)),u=A[n-1],c=u-A[n-8],lo=Math.min(...K)-.2,hi=Math.max(...K)+.2,x=i=>4+i*342/27,y=v=>4+(hi-v)/(hi-lo)*66,pa=Math.abs(c)<.05?'igual que hace 7 días':`${f(Math.abs(c))} kg ${c<0?'menos':'más'} que hace 7 días`;
+ b.innerHTML=`<p style="margin-bottom:2px">Peso, promedio de 7 días</p><div class="f"><div class="v k">${f(u)} <small>kg</small></div>${bt}</div><svg viewBox="0 0 350 74" preserveAspectRatio="none" role="img" aria-label="Peso de cuatro semanas: de ${f(A[6])} a ${f(u)} kilogramos de promedio">${K.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="2.600" fill="${i==27?'#F3F6EE':'#77838A'}"/>`).join('')}<polyline fill="none" stroke="#D4FF1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="${A.map((v,i)=>v?x(i)+','+y(v):'').join(' ')}"/></svg><p>${pa[0].toUpperCase()+pa.slice(1)}. ${peso?`Hoy: ${f(peso)} kg.`:'Falta el de hoy.'}</p>`}
+function aviso(t,des){clearTimeout(reloj);$('av').innerHTML=`<div><span></span>${des?'<button>Deshacer</button>':''}</div>`;$('av').querySelector('span').textContent=t;if(des)$('av').querySelector('button').onclick=()=>{des();quita()};reloj=setTimeout(quita,des?8000:3500)}
+const quita=()=>{clearTimeout(reloj);$('av').innerHTML=''},foco=i=>$(i)?.focus({preventScroll:true});
+function pon(v){m=v;h={nuevo:0,antes:0,durante:6,fin:META}[v];en=v=='durante';peso=v=='fin'?82.6:null;quita();semana();hoy();pes();document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==v))}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.m)pon(t.dataset.m);else if(t.id=='go'){en=true;hoy();foco('ya')}
+ else if(t.id=='ya'){h++;semana(1);hoy();foco('ya');aviso(h==META?'Entreno completo':`Serie ${h} anotada`,()=>{h--;en=true;semana();hoy();foco('ya')})}
+ else if(t.id=='an'){$('kg').value=f(peso||(m=='nuevo'?80:KG.at(-1)));$('er').textContent='';$('dp').showModal();$('kg').select()}
+ else if(t.id=='no')$('dp').close();
+ else if(t.dataset.p){const v=parseFloat($('kg').value.replace(',','.'));$('kg').value=f((isNaN(v)?80:v)+ +t.dataset.p);$('er').textContent=''}
+ else if(t.dataset.s)aviso(`${t.dataset.s}: esa pantalla aún no está diseñada`)});
+$('kg').oninput=()=>$('er').textContent='';
+$('fp').onsubmit=e=>{e.preventDefault();const v=Number($('kg').value.trim().replace(',','.'));if(!(v>=30&&v<=250)){$('er').textContent='Escribe un peso entre 30 y 250 kg.';$('kg').focus();return}const a=peso;peso=Math.round(v*10)/10;$('dp').close();pes();foco('an');aviso('Peso anotado',()=>{peso=a;pes();foco('an')})};
+pon('antes')}</script></body></html>

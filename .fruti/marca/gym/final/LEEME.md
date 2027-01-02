@@ -1,4 +1,4 @@
-# Serie · logo (r02, pendiente de aprobación)
+# Serie · logo (r02, aprobado el 2 ene 2027)
 `python3 gen.py` → `svg/` y `logo.html`. Necesita `../fuentes/BarlowCondensed-ExtraBoldItalic.ttf` (Google Fonts, licencia OFL; no se versiona).
 - **Símbolo:** cuatro rayas a 7°, la inclinación de la letra; la quinta baja 19°. Los cortes son huecos reales, así sirve sobre cualquier fondo.
 - **Vivo:** `cuenta-1` a `cuenta-5`, una raya por serie.
