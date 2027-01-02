@@ -1,0 +1,40 @@
+<style>
+body{margin:0}
+main{max-width:920px;margin:auto;padding:56px 20px 88px}
+main h1{margin:0 0 6px;font:var(--nn-t-titulo-header);color:var(--nn-text)}main>p{margin:0 0 44px;max-width:62ch;color:var(--nn-text-muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px 40px;justify-content:center}
+.gal section{max-width:420px;display:grid;gap:14px;align-content:start;min-width:0}.gal header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gal .k{margin:0;font:500 15px/22px var(--nn-poppins);color:var(--nn-text-muted)}
+.gal .m{box-shadow:0 1px 2px rgba(20,27,51,.05),0 12px 32px -12px rgba(20,27,51,.16)}
+
+/* Señal al centro. --c señal, --d su sombra, --s tono del fondo, --t título */
+.m{--c:#0A3690;--g:#fff;--s:#DCE5FA;--d:#9DB2EA;--t:#052A76;position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:420px;border:0;border-radius:24px;padding:36px 32px 32px;overflow:hidden;background:#fff;color:var(--nn-text);text-align:center}
+.m.exito{--c:#1E7A43;--s:#D5EDD9;--d:#8CCB9B;--t:#0B4A2A}.m.alerta{--c:#F4B61A;--g:#3A2900;--s:#FFF0C2;--d:#E0A100;--t:#4A3400}.m.error,.m.fin{--c:#B42318;--s:#FDDEDA;--d:#F0A39B;--t:#7A150E}
+.tono .m::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:210px;background:linear-gradient(var(--s),#fff)}
+.liso .m{--t:var(--nn-text)}
+.m .se{display:block;width:112px;height:112px;margin:0 auto 24px}.m .se svg{display:block;width:100%;height:100%;overflow:visible}
+.m h2{margin:0;font:600 24px/31px var(--nn-poppins);color:var(--t);text-wrap:balance}
+.m .cu{margin:8px 0 28px}.m p{margin:0;font:400 16px/25px var(--nn-poppins);text-wrap:pretty}
+.m .n{font:500 16px/25px var(--nn-codigo);white-space:nowrap}.m .clave{font-weight:600;color:var(--nn-fuera-texto);margin-bottom:4px}
+.m .pi{display:flex;flex-direction:column-reverse;gap:12px}.m .pi .nn-b{width:100%;min-height:48px}
+.f{fill:var(--c)}.l{fill:none;stroke:var(--g);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}.som{fill:var(--d)}
+.barra{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--nn-border)}.barra .nn-b[aria-pressed=true]{background:var(--nn-primary);color:#fff}
+
+dialog.m{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;overflow:auto;box-shadow:0 24px 64px -16px rgba(20,27,51,.32)}
+dialog.m:not([open]){display:none}dialog.m::backdrop{background:rgba(20,27,51,.4)}
+dialog.m[open]{animation:en .2s var(--nn-salida)}dialog[open] .l{stroke-dasharray:1;animation:tr .4s .12s ease-out backwards}@keyframes tr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes en{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){main{padding-top:36px}.m{padding:28px 20px 20px}.m h2{font-size:21px;line-height:28px}}
+@media(prefers-reduced-motion:reduce){dialog.m[open],dialog[open] .l{animation:none}}
+</style>
+<div class="barra" role="group" aria-label="Fondo del diálogo"><button class="nn-b" data-v="tono">Con tono suave</button><button class="nn-b" data-v="liso">Blanco liso</button></div>
+<main><h1>Diálogos de mensaje</h1><p>Solo cuando hay que decidir algo o enterarse antes de seguir. Si no, basta el aviso pequeño.</p><div class="gal" id="gal"></div></main>
+<div id="dl"></div>
+<script>
+const M=/*MENSAJES*/,el=i=>document.getElementById(i);
+const dentro=(m,id)=>`<div class="top"><span class="se">${m.senal}</span><h2 ${id?`id="${id}-t"`:''}>${m.titulo}</h2></div><div class="cu" ${id?`id="${id}-d"`:''}>${m.clave?`<p class="clave">${m.clave}</p>`:''}<p>${m.texto}</p></div><div class="pi"><button class="nn-b" data-c ${m.foco=='no'&&id?'autofocus':''}>${m.no}</button><button class="nn-b ${m.tipo=='fin'?'peligro':'principal'}" data-c ${m.foco!='no'&&id?'autofocus':''}>${m.si}</button></div>`;
+el('gal').innerHTML=M.map((m,i)=>`<section><header><h2 class="k">${m.uso}</h2><button class="nn-b" data-o="${i}" aria-label="Abrir: ${m.uso}">Abrir</button></header><div class="m ${m.tipo}" inert>${dentro(m)}</div></section>`).join('');
+el('dl').innerHTML=M.map((m,i)=>`<dialog class="m ${m.tipo}" id="d${i}" role="alertdialog" aria-labelledby="d${i}-t" aria-describedby="d${i}-d">${dentro(m,'d'+i)}</dialog>`).join('');
+let reloj;const cuenta=d=>{clearInterval(reloj);const c=d.querySelector('[data-seg]');if(!c)return;let s=60;c.textContent='1:00';reloj=setInterval(()=>{if(!d.open||--s<0)return clearInterval(reloj);c.textContent='0:'+String(s).padStart(2,'0')},1000)};
+document.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),c=e.target.closest('dialog [data-c]');if(o){const d=el('d'+o.dataset.o);d.showModal();cuenta(d)}if(c)c.closest('dialog').close();const v=e.target.closest('[data-v]');if(v)ver(v.dataset.v)});
+const ver=v=>{document.body.classList.remove('tono','liso');document.body.classList.add(v);document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};ver('tono');
+</script>
