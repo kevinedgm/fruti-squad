@@ -1,0 +1,9 @@
+/* —— Kit aplicado —— */
+.ic{flex:none}nav svg{stroke-width:2.25;stroke-linecap:butt}
+.cab button,.en,.bg,.qt,.tp button,.di2{display:inline-flex;align-items:center;gap:8px}.bg,.qt{justify-content:center}.cab button{gap:4px}.bg .ic{margin-left:-6px}.pa button,.ma button,.st button{display:grid;place-items:center}.ls .mv svg{width:22px;stroke-width:2.25}.di2{color:var(--sua)}
+.mp{--n:#62706C;--s:var(--volt);width:86px;height:auto}.mp.u{width:44px}.mp path,.mp ellipse{fill:var(--n)}.mp .s{fill:var(--s)}.ho .mp{--n:rgba(21,24,26,.3);--s:var(--gra)}
+.cm .mp,.ho .mp{float:right;margin:0 0 6px 14px}.cm,.ho{display:flow-root}.ho .b{clear:both}
+.ru button{grid-template-columns:minmax(0,1fr) 86px;column-gap:14px;align-content:center}.ru button>span{grid-column:1}.ru .mp{grid-area:1/2/4/3;align-self:center}
+.il{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 12px}.ho.os{background:var(--gr2);color:var(--hue)}.ho.os p{color:var(--sua)}.ho.os .il,.va0 .il{max-width:260px}.nm .k{font-size:28px;line-height:30px;color:var(--volt)}.nm{display:flex;align-items:center;gap:16px}.nm .il{width:156px;flex:none;margin:0}.cm h1{font-size:44px;line-height:42px}.pg .il{max-width:240px;margin:14px 0 8px}
+#av span{flex:1}.bw{position:relative}.bw .ic{position:absolute;left:16px;bottom:17px;color:var(--sua)}.bw .tx{padding-left:50px}
+@media(max-width:359px){.ru button{grid-template-columns:minmax(0,1fr) 70px}.mp{width:70px}.mp.u{width:38px}}

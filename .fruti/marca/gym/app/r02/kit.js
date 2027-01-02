@@ -1,0 +1,6 @@
+const IK={{iconos}},IU={{ilus}},CU={{cuerpo}};
+const ic=(i,z=24)=>`<svg class="ic" width="${z}" height="${z}" viewBox="0 0 24 24" {{at}} aria-hidden="true">${IK[i]}</svg>`,il=i=>`<svg class="il" viewBox="0 32 320 166" aria-hidden="true"><g transform="translate(13.5) skewX(-7)">${IU[i]}</g></svg>`;
+// Músculos por ejercicio: [frente, espalda]. Un ejercicio creado por la persona no tiene grupo y no pinta nada
+const gru=e=>{const g=QUE[e.n],n=e.n;return{Pierna:['pierna','pierna'],Espalda:[,'espalda'],Pecho:['pecho'],Hombro:/Face|Pájaros/.test(n)?[,'hombro']:['hombro'],'Bíceps y tríceps':/Curl/.test(n)?['brazo']:[,'brazo'],Abdomen:['abdomen']}[g]||[]};
+const fig=(v,on,x)=>`<g transform="translate(${x+14.6}) skewX(-7)"><ellipse cx="60" cy="17" rx="10" ry="13"/>${CU[v].map(([g,d])=>{const c=g&&on.includes(g)?' class="s"':'';return`<path${c} d="${d}"/><path${c} transform="matrix(-1 0 0 1 120 0)" d="${d}"/>`}).join('')}</g>`;
+function mapa(l){const G=l.map(gru),a=G.map(g=>g[0]).filter(Boolean),b=G.map(g=>g[1]).filter(Boolean);if(!a.length&&!b.length)return'';const u=l.length==1&&!(a.length&&b.length);return`<svg class="mp${u?' u':''}" viewBox="10 0 ${u?100:206} 238" aria-hidden="true">${u?fig(a.length?'frente':'espalda',a.concat(b),0):fig('frente',a,0)+fig('espalda',b,106)}</svg>`}
